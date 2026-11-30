@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>信息输入 · 排版预览</title><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block}body{background:#212123}</style></head>
+<body><iframe title="人生系统 · 信息输入排版预览"></iframe><noscript>请启用 JavaScript 以查看受保护的预览。</noscript><script>
+const frame=document.querySelector('iframe');
+let selected='new';
+let observer;
+function install(doc){
+  const chapter=doc.getElementById('learning-input');
+  const sources=chapter?.querySelector('.learn-sources');
+  if(!sources || chapter.querySelector('.ls-compare')) return false;
+  const bookRow=[...sources.children].find(row=>row.querySelector('.learn-book-group'));
+  if(!bookRow) return false;
+  const term=bookRow.querySelector('dt'), description=bookRow.querySelector('dd');
+  if(!term || !description) return false;
+  const style=doc.createElement('style');
+  style.textContent="\n#learning-input .ls-compare {display:flex;justify-content:flex-end;gap:4px;margin:0 0 12px}\n#learning-input .ls-compare button,#learning-input .ls-book-toggle{font:500 14px/1.4 system-ui,sans-serif;color:var(--soft);cursor:pointer}\n#learning-input .ls-compare button{min-height:36px;padding:6px 14px;border:1px solid var(--rule);border-radius:20px;background:transparent}\n#learning-input .ls-compare button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}\n#learning-input button:focus-visible{outline:2px solid var(--metal);outline-offset:3px}\n#learning-input .ls-book-toggle{display:none}\n#learning.studio #learning-input[data-layout=new] .learn-sources {display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:0 clamp(22px,3vw,44px);align-items:start;margin:14px 0}\n#learning.studio #learning-input[data-layout=new] .learn-sources>div{display:block;grid-column:2;min-width:0;padding:12px 0;border:0;border-bottom:1px solid var(--rule)}\n#learning.studio #learning-input[data-layout=new] .learn-sources>.ls-book-row{grid-column:1;grid-row:1/span 5;border:1px solid var(--rule);border-top:2px solid var(--metal);border-radius:4px;background:var(--surface);padding:20px}\n#learning.studio #learning-input[data-layout=new] dt {display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:600 20px/1.4 var(--serif);color:var(--ink);margin:0 0 5px}\n#learning.studio #learning-input[data-layout=new] dd {margin:0;font-size:15px;line-height:1.65;color:var(--soft)}\n#learning.studio #learning-input[data-layout=new] ul{display:block;list-style:none;margin:0;padding:0}\n#learning.studio #learning-input[data-layout=new] li{display:inline;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit}\n#learning.studio #learning-input[data-layout=new] li::before{content:none}\n#learning.studio #learning-input[data-layout=new] li+li::before{content:\" · \";position:static;background:none;color:var(--quiet)}\n#learning.studio #learning-input[data-layout=new] .ls-book-row dd>div{margin:12px 0 0}\n#learning.studio #learning-input[data-layout=new] .ls-book-row li{display:block;padding:2px 0}\n#learning.studio #learning-input[data-layout=new] .ls-book-row li+li::before{content:none}\n#learning.studio #learning-input[data-layout=new] .learn-book-group{display:block;color:var(--metal);font-size:13px;margin-bottom:3px}\n#learning.studio #learning-input[data-layout=new] .learn-aside{display:block;margin-top:15px;padding-top:9px;border-top:1px solid var(--rule);line-height:1.6}\n@media(max-width:760px){\n #learning.studio #learning-input[data-layout=new] .learn-sources{display:block;margin:4px 0 12px}\n #learning.studio #learning-input[data-layout=new] .learn-sources>div{display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:baseline;gap:0 10px;padding:10px 0}\n #learning.studio #learning-input[data-layout=new] .learn-sources>.ls-book-row{display:block;border:0;border-bottom:1px solid var(--rule);background:none;border-radius:0;padding:2px 0}\n #learning.studio #learning-input[data-layout=new] dt{font-size:16px;margin:0;line-height:1.5}\n #learning.studio #learning-input[data-layout=new] dd{font-size:14px;line-height:1.65}\n #learning.studio #learning-input[data-layout=new] .ls-book-toggle {display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;background:transparent;padding:4px 2px;color:var(--metal)}\n #learning.studio #learning-input[data-layout=new] .ls-book-toggle::after{content:\"⌄\";margin-inline-start:6px}\n #learning.studio #learning-input[data-layout=new] .ls-book-toggle[aria-expanded=true]::after{transform:rotate(180deg)}\n #learning.studio #learning-input[data-layout=new] .ls-book-row[data-open=false] dd{display:none}\n #learning.studio #learning-input[data-layout=new] .ls-book-row dd{padding:0 8px 12px}\n #learning-input .ls-compare {margin-bottom:8px}\n #learning-input .ls-compare button{min-height:40px}\n}\n";
+  doc.head.append(style);
+  bookRow.classList.add('ls-book-row');
+  const count=description.querySelectorAll('li').length;
+  const bookButton=doc.createElement('button');
+  bookButton.type='button';bookButton.className='ls-book-toggle';
+  description.id ||= 'ls-preview-books';
+  bookButton.setAttribute('aria-controls',description.id);
+  function setBookOpen(open){
+    bookRow.dataset.open=String(open);
+    bookButton.setAttribute('aria-expanded',String(open));
+    bookButton.textContent=open?'收起书单':'展开 '+count+' 本书';
+  }
+  setBookOpen(false);
+  bookButton.addEventListener('click',()=>setBookOpen(bookRow.dataset.open!=='true'));
+  term.append(bookButton);
+  const controls=doc.createElement('div');
+  controls.className='ls-compare';controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','信息输入排版预览');
+  const choices=[['old','现版'],['new','新版']];
+  function select(value){
+    selected=value;chapter.dataset.layout=value;
+    for(const button of controls.children) button.setAttribute('aria-pressed',String(button.value===value));
+  }
+  for(const [value,label] of choices){
+    const button=doc.createElement('button');
+    button.type='button';button.value=value;button.textContent=label;
+    button.addEventListener('click',()=>select(value));controls.append(button);
+  }
+  chapter.prepend(controls);select(selected);
+  return true;
+}
+function bind(){
+  observer?.disconnect();
+  let doc;
+  try{doc=frame.contentDocument}catch{return}
+  if(!doc || install(doc)) return;
+  observer=new MutationObserver(()=>{if(install(doc)) observer.disconnect()});
+  observer.observe(doc,{childList:true,subtree:true});
+}
+frame.addEventListener('load',bind);
+frame.src='../system.html#learning-input';
+</script></body></html>
