@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>生命底色 · 章节索引预览</title><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block}</style></head>
+<body><iframe title="人生系统 · 生命底色章节索引"></iframe>
+<script>
+// A lightweight adaptation of React Bits Animated List for the existing two-column chapter links.
+const frame=document.querySelector('iframe');
+const styles=`
+@media(min-width:1000px){
+ #life .life-layers.ls-glide{position:relative;isolation:isolate}
+ #life .ls-glide::before{content:"";position:absolute;pointer-events:none;z-index:-1;left:0;top:0;width:var(--gw,0);height:var(--gh,0);transform:translate(var(--gx,0),var(--gy,0));background:color-mix(in srgb,var(--paper) 89%,var(--metal));border-radius:5px;box-shadow:inset 2px 0 var(--metal);opacity:0}
+ #life .ls-glide[data-track]::before{opacity:1}
+ #life .ls-glide li a{position:relative;padding-inline:12px 33px;transform:none}
+ #life .ls-glide li a::after{content:"→";position:absolute;right:14px;top:50%;transform:translate(-3px,-50%);opacity:0;color:var(--metal)}
+ #life .ls-glide a[data-lit]{color:var(--metal)}
+ #life .ls-glide a[data-lit]::after{opacity:1;transform:translate(0,-50%)}
+ #life .ls-glide li a:focus-visible{outline:2px solid var(--metal);outline-offset:-2px;border-radius:5px}
+}
+@media(min-width:1000px) and (prefers-reduced-motion:no-preference){
+ #life .ls-glide[data-moving]::before{transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .1s}
+ #life .ls-glide li a::after{transition:opacity .12s,transform .15s}
+}`;
+function install(doc){
+ const list=doc.querySelector('#life-undertone .life-layers');if(!list)return false;
+ if(list.classList.contains('ls-glide'))return true;
+ const links=Array.from(list.querySelectorAll('a[href]'));if(links.length!==7)return false;
+ const style=doc.createElement('style');style.textContent=styles;doc.head.append(style);list.classList.add('ls-glide');
+ const win=doc.defaultView, desktop=win.matchMedia('(min-width:1000px)');
+ let lit;
+ function clear(){lit?.removeAttribute('data-lit');lit=null;list.removeAttribute('data-track');list.removeAttribute('data-moving');}
+ function mark(a){
+   if(!desktop.matches||!links.includes(a)){clear();return;}
+   const r=a.getBoundingClientRect(),b=list.getBoundingClientRect();
+   if(!r.width){clear();return;}
+   list.toggleAttribute('data-moving',Boolean(lit));lit?.removeAttribute('data-lit');lit=a;lit.setAttribute('data-lit','');
+   for(const [key,v] of Object.entries({gx:r.left-b.left,gy:r.top-b.top,gw:r.width,gh:r.height}))list.style.setProperty('--'+key,v+'px');
+   list.setAttribute('data-track','');
+ }
+ for(const a of links){
+   a.addEventListener('pointerenter',()=>mark(a));a.addEventListener('focus',()=>mark(a));
+   a.addEventListener('keydown',e=>{
+     if(!desktop.matches||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+     const i=links.indexOf(a);const n={ArrowDown:i+2,ArrowUp:i-2,ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:links.length-1}[e.key];
+     if(n===undefined)return;e.preventDefault();links[Math.max(0,Math.min(links.length-1,n))].focus();
+   });
+ }
+ list.addEventListener('pointerleave',()=>mark(doc.activeElement));list.addEventListener('focusout',e=>{if(!links.includes(e.relatedTarget))clear();});
+ if(win.ResizeObserver)new win.ResizeObserver(()=>{if(lit)mark(lit);}).observe(list);
+ return true;
+}
+let observer;
+frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{childList:true,subtree:true});});
+frame.src='../system.html#life-undertone';
+</script></body></html>
