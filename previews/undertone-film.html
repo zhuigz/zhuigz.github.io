@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>生命底色 · 七层底片预览</title><style>html,body,iframe{width:100%;height:100%;display:block;margin:0;border:0}</style></head><body><iframe title="生活 · 生命底色入口预览"></iframe><script>
+const frames=[
+ {art:'gallery/08.webp',poster:true,crop:'50% 52%',caption:'华中农业大学 · 校园主题海报',items:'山西山阴 · 华中农业大学 · 武汉足迹'},
+ {art:'life-system/morning-sunrise.webp',crop:'50% 68%',caption:'日出 · 追光者摄',items:'三级人生目标 · S级人生三观 · 人生金句'},
+ {art:'gallery/02.webp',poster:true,crop:'50% 45%',caption:'《流浪地球3》· 个人概念海报',items:'《三体》 · 汤质的茶馆 · 知行小酒馆'},
+ {art:'gallery/03.webp',crop:'50% 50%',caption:'汤圆 · 周边概念作品',items:'《Normal no more》 · 口琴 · UNO'},
+ {paper:'#e8cea8',ink:'#713b25',eyebrow:'山西家常',print:'饺子　焖面',caption:'烟火人间 · 菜单题签',items:'饺子 · 打抛饭 · 安吉白茶'},
+ {art:'gallery/01.webp',crop:'50% 57%',caption:'小米汽车 · 概念视觉',items:'小米 Civi 5 Pro · 大疆 Pocket 4 · 雅迪'},
+ {paper:'#d2d8d2',ink:'#354942',eyebrow:'同学录',print:'一路同行',caption:'社交与连接 · 纪念题签',items:'挚友 · AI 伙伴 · 数字密码'}
+];
+const filmCss="\n#life .film-desk {display:none}\n@media(min-width:1000px){\n#life-undertone:has(.film-desk) .life-layers{display:none}\n#life #life-undertone .film-desk {display:block;margin:22px 0 18px;color:var(--ink);font-family:system-ui,sans-serif}\n.film-view {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(185px,.82fr);border:1px solid var(--rule);background:var(--surface)}\n.film-negative {position:relative;min-width:0;margin:0;background:#211f21;display:grid;place-items:center;isolation:isolate}\n.film-shot{display:grid;position:relative;overflow:hidden;width:100%;height:clamp(195px,17vw,265px);place-items:center;background:var(--paper-color,#35332e)}\n.film-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--crop,50% 50%);position:absolute;inset:0}\n.film-shot img[hidden],.film-print[hidden]{display:none}\n.film-shot img[data-poster=true]{object-fit:contain;background:#222022}\n.film-caption{position:absolute;inset:auto auto 8px 10px;color:white;background:#171717dc;border-radius:2px;padding:2px 7px;font:11px/1.6 system-ui,sans-serif}\n.film-print{display:grid;align-content:center;justify-items:center;gap:12px;width:88%;height:82%;color:var(--print-ink);background:var(--paper-color);outline:1px solid currentColor;outline-offset:-10px}\n.film-print small{font:500 12px/1.4 system-ui;letter-spacing:.2em}\n.film-print b{font:600 clamp(26px,2.8vw,43px)/1.3 var(--serif);letter-spacing:.07em}\n.film-info {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:18px clamp(14px,2vw,30px);min-width:0}\n.film-counter{font:12px/1.5 ui-monospace,monospace;letter-spacing:.13em;color:var(--quiet)}\n#life .film-info h3{margin:8px 0;color:var(--ink);font:600 clamp(25px,2.55vw,39px)/1.2 var(--serif)}\n#life .film-examples{margin:0;color:var(--soft);font:15px/1.7 system-ui,sans-serif}\n#life .film-open{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:550 14px/1.4 system-ui,sans-serif;margin-top:18px;padding:5px 0;color:var(--metal);border-bottom:1px solid currentColor}\n.film-strip{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:14px 6px 8px;background:#222225;border:1px solid #49464a}\n.film-strip::before{content:\"\";position:absolute;inset:4px 8px auto;height:4px;background:repeating-linear-gradient(90deg,#beb6a9 0 7px,transparent 7px 19px);opacity:.6}\n#life .film-frame{border:0;background:transparent;color:#d7d2c9;text-align:left;padding:4px;cursor:pointer;font:12px/1.35 system-ui;min-width:0}\n.film-thumb{display:block;position:relative;height:clamp(28px,3.1vw,47px);background-color:var(--paper-color);background-image:var(--thumb,none);background-size:cover;background-position:var(--crop,center);margin-bottom:5px;filter:saturate(.65);opacity:.72}\n.film-num{position:absolute;bottom:1px;left:2px;font:10px/1.3 ui-monospace,monospace;padding:1px 3px;background:#202023d9;color:#fff}\n#life .film-frame[aria-selected=true]{color:#ffe2ae;background:#36312c}\n.film-frame[aria-selected=true] .film-thumb{outline:2px solid #e1b779;outline-offset:-2px;filter:none;opacity:1}\n.film-frame:hover .film-thumb{opacity:1}\n#life .film-frame:focus-visible,#life .film-open:focus-visible{outline:2px solid #c89350;outline-offset:2px}\n@media(prefers-reduced-motion:no-preference){.film-thumb{transition:opacity .15s,filter .15s}.film-view.show-frame .film-info {animation:film-in .2s ease-out}@keyframes film-in{from{opacity:.6;transform:translateX(3px)}to{opacity:1;transform:none}}}\n}";
+const iframe=document.querySelector('iframe');
+let observer;
+function mount(doc){
+ const list=doc.querySelector('#life-undertone .life-layers');
+ if(!list)return false;
+ if(doc.querySelector('.film-desk'))return true;
+ const links=[...list.querySelectorAll('a')];if(links.length!==frames.length)return false;
+ const style=doc.createElement('style');style.textContent=filmCss;doc.head.append(style);
+ const desk=doc.createElement('section');desk.className='film-desk';desk.setAttribute('aria-label','生命底色七层底片');
+ desk.innerHTML='<div class="film-view" role="tabpanel" id="film-panel"><figure class="film-negative"><div class="film-shot"><img alt=""><span class="film-print"><small></small><b></b></span></div><figcaption class="film-caption"></figcaption></figure><div class="film-info"><span class="film-counter"></span><h3></h3><p class="film-examples"></p><a class="film-open" target="_top">进入本章 <span aria-hidden="true">↗</span></a></div></div><div class="film-strip" role="tablist" aria-label="选择章节底片"></div>';
+ const get=s=>desk.querySelector(s),strip=get('.film-strip'),panel=get('.film-view'),shot=get('.film-shot'),pic=get('img'),print=get('.film-print');
+ const picture=f=>new URL('assets/'+f.art,doc.baseURI).href;
+ const names=links.map(a=>a.textContent.trim());
+ function show(i,remember=true){
+   const f=frames[i],buttons=[...strip.children];
+   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1});
+   panel.setAttribute('aria-labelledby',buttons[i].id);
+   desk.style.setProperty('--paper-color',f.paper||'#252427');desk.style.setProperty('--print-ink',f.ink||'#282729');
+   shot.style.setProperty('--crop',f.crop||'center');pic.hidden=!f.art;print.hidden=!!f.art;
+   if(f.art){pic.src=picture(f);pic.alt=f.caption;pic.dataset.poster=String(!!f.poster)}else{pic.removeAttribute('src');get('.film-print small').textContent=f.eyebrow;get('.film-print b').textContent=f.print;}
+   get('.film-counter').textContent=String(i+1).padStart(2,'0')+' / 07';
+   get('.film-info h3').textContent=names[i];get('.film-caption').textContent=f.caption;get('.film-examples').textContent=f.items;get('.film-open').href=links[i].href;
+   panel.classList.remove('show-frame');void panel.offsetWidth;panel.classList.add('show-frame');
+   if(remember)history.replaceState(null,'','#s'+(i+1));
+ }
+ frames.forEach((f,i)=>{
+   const b=doc.createElement('button');b.type='button';b.className='film-frame';b.id='film-tab-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','film-panel');
+   const thumb=doc.createElement('span');thumb.className='film-thumb';thumb.setAttribute('aria-hidden','true');
+   thumb.style.setProperty('--paper-color',f.paper||'#343336');if(f.art)thumb.style.setProperty('--thumb','url("'+picture(f)+'")');
+   thumb.style.setProperty('--crop',f.crop||'center');const n=doc.createElement('span');n.className='film-num';n.textContent=String(i+1).padStart(2,'0');thumb.append(n);
+   b.append(thumb,names[i]);b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{
+     const k=e.key;let next;
+     if(k==='ArrowRight')next=(i+1)%frames.length;else if(k==='ArrowLeft')next=(i+frames.length-1)%frames.length;else if(k==='Home')next=0;else if(k==='End')next=frames.length-1;else return;
+     e.preventDefault();show(next);strip.children[next].focus();
+   });strip.append(b);
+ });
+ list.before(desk);show(/^#s[1-7]$/.test(location.hash)?Number(location.hash.slice(2))-1:0,false);
+ return true;
+}
+function bind(){
+ observer?.disconnect();const doc=iframe.contentDocument;if(!doc||mount(doc))return;
+ observer=new MutationObserver(()=>{if(mount(doc))observer.disconnect()});observer.observe(doc,{childList:true,subtree:true});
+}
+iframe.addEventListener('load',bind);iframe.src='../system.html#life-undertone';
+</script></body></html>
