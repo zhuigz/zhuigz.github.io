@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>人生系统 · 桌面章节目录预览</title>
+<style>html,body,iframe{margin:0;width:100%;height:100%;display:block;border:0}</style></head>
+<body><iframe title="人生系统 · 桌面章节目录预览"></iframe>
+<script>
+/* Card Nav interaction and icon styles adapted for Life System from DavidHDev/react-bits.
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const frame=document.querySelector('iframe');
+const css=".card-nav__burger {\n  position: relative;\n  width: 18px;\n  height: 12px;\n}\n\n.card-nav__line {\n  position: absolute;\n  left: 0;\n  width: 100%;\n  height: 1.5px;\n  border-radius: 2px;\n  background: currentColor;\n  transition:\n    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),\n    top 0.5s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.card-nav__line--top {\n  top: 2.25px;\n}\n\n.card-nav__line--bottom {\n  top: 8.25px;\n}\n\n.card-nav[data-open] .card-nav__line--top {\n  top: 5.25px;\n  transform: rotate(45deg);\n}\n\n.card-nav[data-open] .card-nav__line--bottom {\n  top: 5.25px;\n  transform: rotate(-45deg);\n}\n\n.card-nav__arrow {\n  position: relative;\n  display: inline-block;\n  flex: none;\n  width: 14px;\n  height: 14px;\n  overflow: hidden;\n}\n\n.card-nav__arrow-icon {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.card-nav__arrow-icon--in {\n  transform: translate(-110%, 110%);\n}\n\n.card-nav__link:hover .card-nav__arrow-icon--out,\n.card-nav__link:focus-visible .card-nav__arrow-icon--out {\n  transform: translate(110%, -110%);\n}\n\n.card-nav__link:hover .card-nav__arrow-icon--in,\n.card-nav__link:focus-visible .card-nav__arrow-icon--in {\n  transform: translate(0, 0);\n}\n\n\n.ls-catalog{display:none}\n@media(min-width:1000px){\n  .ls-catalog{display:inline-flex;align-items:center}\n  #mobileDirectory{display:none}\n  .ls-catalog button{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:7px 13px;border-radius:6px;font:500 14px/1.35 system-ui;cursor:pointer}\n  .ls-catalog button:hover,.ls-catalog[data-open] button{border-color:var(--metal);color:var(--metal)}\n}\n#ls-catalog-panel{box-sizing:border-box;position:fixed;inset:auto;margin:0;padding:9px;width:min(755px,calc(100vw - 40px));max-height:calc(100vh - 100px);overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 18px 46px -14px #0006}\n#ls-catalog-panel:popover-open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}\n#ls-catalog-panel article{padding:16px 16px 12px;border:1px solid color-mix(in srgb,var(--rule) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--paper) 96%,var(--metal));min-width:0}\n#ls-catalog-panel h2{margin:0 0 10px;padding:0 3px 12px;border-bottom:1px solid var(--rule);font:600 23px/1.25 var(--serif);letter-spacing:.04em;color:var(--ink)}\n#ls-catalog-panel a{display:flex;align-items:center;justify-content:space-between;padding:7px 6px;border-radius:4px;font:500 15px/1.45 system-ui;text-decoration:none;color:var(--soft)}\n#ls-catalog-panel a:is(:hover,:focus-visible,[aria-current]){background:color-mix(in srgb,var(--metal) 11%,transparent);color:var(--metal)}\n#ls-catalog-panel .card-nav__arrow{font:14px/1 system-ui;color:var(--quiet)}\n#ls-catalog-panel a:focus-visible,.ls-catalog button:focus-visible{outline:2px solid var(--metal);outline-offset:1px}\n@media(prefers-reduced-motion:no-preference){\n  #ls-catalog-panel:popover-open article{animation:ls-card-enter .24s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--lag)}\n  @keyframes ls-card-enter{from{opacity:.2;transform:translateY(-7px)}to{opacity:1;transform:none}}\n}\n@media(prefers-reduced-motion:reduce){.ls-catalog *,#ls-catalog-panel *{transition:none!important}}\n";
+function install(doc){
+  const actions=doc.querySelector('.nav-actions');
+  if(!actions||!doc.getElementById('learning-internalization'))return false;
+  if(doc.getElementById('ls-catalog-panel'))return true;
+  const nav=actions.closest('nav'), win=doc.defaultView;
+  const groupLinks=[...nav.querySelectorAll('.module-view-links a')];
+  const groups=groupLinks.map(room=>{
+    const root=doc.getElementById(room.hash.slice(1));
+    const directory=root?.querySelector('.learn-nav,.life-directory');
+    return {room,links:directory?[...directory.querySelectorAll('a[href^="#"]')]:[]};
+  });
+  if(groups.length!==3||groups.some(g=>g.links.length!==3))return false;
+  const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+  const wrap=doc.createElement('div');wrap.className='ls-catalog card-nav';
+  const toggle=doc.createElement('button');toggle.type='button';toggle.setAttribute('aria-expanded','false');
+  toggle.innerHTML='<span class="card-nav__burger" aria-hidden="true"><i class="card-nav__line card-nav__line--top"></i><i class="card-nav__line card-nav__line--bottom"></i></span>目录';
+  const panel=doc.createElement('div');panel.id='ls-catalog-panel';panel.popover='auto';panel.setAttribute('role','navigation');panel.setAttribute('aria-label','章节直达');
+  toggle.setAttribute('popovertarget',panel.id);toggle.setAttribute('aria-controls',panel.id);
+  groups.forEach(({room,links},i)=>{
+    const card=doc.createElement('article');card.style.setProperty('--lag',i*35+'ms');
+    const title=doc.createElement('h2');title.textContent=room.textContent.trim();card.append(title);
+    for(const original of links){
+      const link=doc.createElement('a');link.href=original.hash;link.className='card-nav__link';link.textContent=original.textContent.trim();
+      const arrow=doc.createElement('span');arrow.className='card-nav__arrow';arrow.setAttribute('aria-hidden','true');arrow.innerHTML='<span class="card-nav__arrow-icon card-nav__arrow-icon--out">↗</span><span class="card-nav__arrow-icon card-nav__arrow-icon--in">↗</span>';
+      link.append(arrow);card.append(link);
+      link.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();panel.hidePopover();original.click();
+        const target=doc.getElementById(original.hash.slice(1));
+        win.requestAnimationFrame(()=>{const heading=target?.querySelector('h2')||target;if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});
+      });
+    }
+    panel.append(card);
+  });
+  function place(){
+    const r=toggle.getBoundingClientRect(),width=Math.min(755,win.innerWidth-40);
+    panel.style.left=Math.max(20,Math.min(win.innerWidth-width-20,r.right-width))+'px';
+    panel.style.top=(nav.getBoundingClientRect().bottom+7)+'px';
+  }
+  panel.addEventListener('beforetoggle',e=>{
+    const show=e.newState==='open';wrap.toggleAttribute('data-open',show);toggle.setAttribute('aria-expanded',String(show));
+    if(!show)return;place();
+    const active=win.location.hash;
+    for(const a of panel.querySelectorAll('a')){if(a.hash===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+  });
+  function close(){if(panel.matches(':popover-open'))panel.hidePopover();}
+  win.addEventListener('resize',()=>{if(win.innerWidth<1000)close();else if(panel.matches(':popover-open'))place();});
+  win.addEventListener('hashchange',close);
+  wrap.append(toggle,panel);actions.prepend(wrap);
+  return true;
+}
+let observer;
+frame.addEventListener('load',()=>{
+ observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;
+ observer=new MutationObserver(()=>{if(install(doc))observer.disconnect();});observer.observe(doc,{childList:true,subtree:true});
+});
+frame.src='../system.html#work-market';
+</script></body></html>
