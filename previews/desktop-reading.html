@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>沉淀内化 · 桌面阅读对照</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body><iframe title="沉淀内化 · 桌面阅读对照"></iframe><script>
+const frame=document.querySelector('iframe');
+let observer;
+function install(doc){
+  const actions=doc.querySelector('.nav-actions');
+  if(!actions || !doc.getElementById('learning-internalization'))return false;
+  if(doc.getElementById('reading-proof-control'))return true;
+  const style=doc.createElement('style');style.textContent="\n@media(min-width:1000px){\n  :root[data-reading-proof=\"wide\"] #learning.studio:has(#learning-internalization:not([hidden])) {\n    grid-template-columns:clamp(215px,18vw,255px) minmax(0,1fr);\n    column-gap:clamp(40px,3.6vw,58px);\n  }\n  [data-reading-proof=\"wide\"] #learning.studio #learning-internalization .learn-head {margin-bottom:9px}\n  [data-reading-proof=\"wide\"] #learning.studio #learning-internalization .learn-key {background:transparent;border:0;border-inline-start:2px solid var(--metal);padding:3px 0 3px 13px;margin:16px 0 8px}\n  [data-reading-proof=\"wide\"] #learning.studio #learning-internalization .learn-note {margin:8px 0 14px;line-height:1.65}\n  [data-reading-proof=\"wide\"] #learning.studio #learning-internalization .learn-practices {column-gap:32px}\n  [data-reading-proof=\"wide\"] #learning.studio #learning-internalization .learn-practices article {padding:15px 0 17px}\n  [data-reading-proof=\"wide\"] #learning.studio #learning-internalization .learn-practices article p {font-size:17px;line-height:1.7;margin:6px 0 0}\n}\n#reading-proof-control{display:inline-flex;gap:2px;background:var(--surface);border:1px solid var(--rule);padding:2px;border-radius:20px}\n#reading-proof-control button{appearance:none;border:0;padding:6px 10px;border-radius:20px;background:transparent;color:var(--soft);font:500 13px/1.4 system-ui;cursor:pointer}\n#reading-proof-control button[aria-pressed=\"true\"]{background:var(--ink);color:var(--paper)}\n#reading-proof-control button:focus-visible{outline:2px solid var(--metal);outline-offset:2px}\n@media(max-width:999px){#reading-proof-control{display:none}}\nhtml:not(:has(#learning:not([hidden]) #learning-internalization:not([hidden]))) #reading-proof-control{display:none}\n";doc.head.append(style);
+  const panel=doc.createElement('div');panel.id='reading-proof-control';panel.setAttribute('role','group');panel.setAttribute('aria-label','电脑阅读版式对照');
+  function select(choice){
+    doc.documentElement.dataset.readingProof=choice;
+    for(const b of panel.children)b.setAttribute('aria-pressed',String(b.value===choice));
+  }
+  for(const [value,label] of [['current','现版'],['wide','宽栏版']]){
+    const b=doc.createElement('button');b.type='button';b.value=value;b.textContent=label;
+    b.addEventListener('click',()=>select(value));panel.append(b);
+  }
+  actions.prepend(panel);select('wide');return true;
+}
+function bind(){
+  observer?.disconnect();const doc=frame.contentDocument;if(!doc || install(doc))return;
+  observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});
+  observer.observe(doc,{childList:true,subtree:true});
+}
+frame.addEventListener('load',bind);frame.src='../system.html#learning-internalization';
+</script></body></html>
