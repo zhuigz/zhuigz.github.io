@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>身心健康 · 照片展开对照</title><style>html,body,iframe{width:100%;height:100%;display:block;border:0;margin:0}</style></head>
+<body><iframe title="人生系统 · 身心健康交互预览"></iframe>
+<script>
+/* Adapted for the Life System website from React Bits AccordionGallery by David Haz.
+https://github.com/DavidHDev/react-bits/tree/main/src/content/Components/AccordionGallery
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const css=`
+.ls-health-compare{display:none}
+@media(min-width:1000px){
+ #life #life-health .ls-health-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+ #life #life-health .ls-health-head h2{flex:1;margin:0}
+ #life-health .ls-health-compare{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--rule);border-radius:20px;gap:2px}
+ #life-health .ls-health-compare button{font:500 13px/1.25 system-ui;color:var(--quiet);padding:6px 11px;border:0;background:transparent;border-radius:15px;cursor:pointer}
+ #life-health .ls-health-compare button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ #life-health .ls-health-compare button:focus-visible,#life-health .ag-panel:focus-visible{outline:2px solid var(--metal);outline-offset:3px}
+ #life #life-health .accordion-gallery[data-preview]{display:flex;align-items:stretch;gap:clamp(6px,.8vw,12px);--ag-height:clamp(195px,18vw,260px)}
+ #life #life-health .accordion-gallery[data-preview] .ag-panel{flex:1 1 0;min-width:0;display:grid;grid-template-rows:var(--ag-height) auto;grid-template-columns:minmax(0,1fr);margin:0;position:relative;isolation:isolate}
+ #life #life-health .accordion-gallery[data-preview] .ag-panel[data-active]{flex-grow:1.85}
+ #life #life-health .accordion-gallery[data-preview] .ag-panel img{grid-area:1/1;width:100%;height:100%;min-width:0;object-fit:cover;user-select:none;border-radius:4px}
+ #life #life-health .accordion-gallery[data-preview] .ag-panel::after{content:"";grid-area:1/1;align-self:stretch;z-index:1;border-radius:4px;pointer-events:none;background:linear-gradient(to top,rgba(12,13,16,.79),rgba(12,13,16,.22) 32%,transparent 65%)}
+ #life #life-health .accordion-gallery[data-preview] figcaption{display:contents}
+ #life #life-health .accordion-gallery[data-preview] h3{grid-area:1/1;align-self:end;z-index:2;color:#fffaf1;margin:0;padding:0 clamp(10px,1vw,16px) 13px;font:600 clamp(18px,1.55vw,24px)/1.35 var(--serif);white-space:nowrap;letter-spacing:.02em}
+ #life #life-health .accordion-gallery[data-preview] ul{grid-area:2/1;display:flex;align-content:start;align-items:start;flex-wrap:wrap;gap:2px 12px;padding:10px 1px 8px;margin:0;border-bottom:1px solid var(--rule);min-height:3.6em;color:var(--soft);font:400 clamp(13px,1vw,15px)/1.6 system-ui,sans-serif}
+ #life #life-health .accordion-gallery[data-preview] .ag-panel[data-active] ul{border-color:var(--metal)}
+}
+@media(min-width:1000px) and (prefers-reduced-motion:no-preference){
+ #life #life-health .accordion-gallery[data-preview] .ag-panel{transition:flex-grow .32s cubic-bezier(.22,1,.36,1)}
+}`;
+const frame=document.querySelector('iframe');
+function install(doc){
+ const section=doc.querySelector('#life-health'), gallery=section?.querySelector('.health-photos'), heading=section?.querySelector('h2');
+ if(!gallery||!heading)return false;
+ if(gallery.classList.contains('accordion-gallery'))return true;
+ const panels=Array.from(gallery.querySelectorAll('figure'));
+ if(panels.length!==3||panels.some(p=>!p.querySelector('h3')||!p.querySelector('img')||!p.querySelector('ul')))return false;
+ const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ const head=doc.createElement('div');head.className='ls-health-head';heading.before(head);head.append(heading);
+ const controls=doc.createElement('div');controls.className='ls-health-compare';controls.setAttribute('role','group');controls.setAttribute('aria-label','照片呈现方式');head.append(controls);
+ gallery.classList.add('accordion-gallery');
+ let preview=true,over=null;
+ const desktop=doc.defaultView.matchMedia('(min-width:1000px)');
+ function mark(panel){panels.forEach(p=>p.toggleAttribute('data-active',p===panel&&desktop.matches&&preview));}
+ function update(){
+   over=null;mark(null);gallery.toggleAttribute('data-preview',preview);
+   for(const button of controls.children)button.setAttribute('aria-pressed',String((button.value==='preview')===preview));
+   panels.forEach(p=>{if(desktop.matches&&preview)p.tabIndex=0;else p.removeAttribute('tabindex');});
+ }
+ for(const [value,label] of [['original','原版'],['preview','预览']]){
+   const button=doc.createElement('button');button.type='button';button.value=value;button.textContent=label;button.addEventListener('click',()=>{preview=value==='preview';update()});controls.append(button);
+ }
+ panels.forEach((panel,i)=>{
+   panel.classList.add('ag-panel');
+   const title=panel.querySelector('h3');if(!title.id)title.id='ls-ag-title-'+i;panel.setAttribute('aria-labelledby',title.id);
+   panel.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){over=panel;mark(panel)}});
+   panel.addEventListener('pointerleave',()=>{over=null;mark(doc.activeElement)});
+   panel.addEventListener('focus',()=>mark(panel));panel.addEventListener('blur',()=>mark(over));
+   panel.addEventListener('keydown',e=>{
+     if(!preview||!desktop.matches||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+     if(e.key==='Escape'){over=null;panel.blur();return}
+     const next={ArrowRight:Math.min(i+1,2),ArrowLeft:Math.max(i-1,0),Home:0,End:2}[e.key];
+     if(next!==undefined){e.preventDefault();panels[next].focus();}
+   });
+ });
+ desktop.addEventListener('change',update);update();return true;
+}
+let observer;
+frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{subtree:true,childList:true});});
+frame.src='../system.html#life-health';
+</script></body></html>
