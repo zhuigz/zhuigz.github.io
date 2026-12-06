@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>首页宣言 · 掠光预览</title><style>html,body,iframe{margin:0;border:0;display:block;width:100%;height:100%}</style></head><body><iframe title="首页宣言 · 现状与掠光对照"></iframe><script>
+/* Desktop adaptation of React Bits Shiny Text by David Haz.
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const frame=document.querySelector('iframe');
+function install(doc){
+ const top=doc.querySelector('#top'),line=top?.querySelector('.life-declaration strong'),actions=doc.querySelector('.nav-actions');if(!line||!actions)return false;
+ if(doc.querySelector('.shine-tools'))return true;
+ const style=doc.createElement('style');style.textContent=`
+ .shine-tools{display:none}
+ @media(min-width:1000px){
+ body:has(#top:not([hidden])) .shine-tools{display:flex;align-items:center;border-radius:6px;border:1px solid var(--rule);padding:2px;gap:1px}
+ .shine-tools button{border:0;font:500 13px/1.4 system-ui;padding:5px 10px;border-radius:4px;color:var(--quiet);background:transparent;cursor:pointer}
+ .shine-tools button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ .shine-tools button:focus-visible{outline:2px solid var(--metal);outline-offset:2px}
+ #top .life-declaration strong.shiny-text{--shine-base:#dbc8ad;--shine-mark:#fff5d5;color:var(--shine-base)}
+ [data-theme="light"] #top .life-declaration strong.shiny-text{--shine-base:#513b30;--shine-mark:#aa542a}
+ @supports(background-clip:text){
+ #top .life-declaration strong.shiny-text.shine-pass{background:linear-gradient(105deg,var(--shine-base) 39%,var(--shine-mark) 49%,var(--shine-mark) 51%,var(--shine-base) 61%) 100% 50%/260% 100% no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent}
+ }
+ }
+ @media(forced-colors:active){#top .life-declaration strong.shiny-text{background:none!important;color:CanvasText!important}}
+ `;doc.head.append(style);
+ const controls=doc.createElement('div');controls.className='shine-tools';controls.setAttribute('role','group');controls.setAttribute('aria-label','宣言效果对照');
+ const win=doc.defaultView, reduce=win.matchMedia('(prefers-reduced-motion: reduce)'),wide=win.matchMedia('(min-width:1000px)');let effect,visible=false;
+ function stop(){if(effect){effect.cancel();effect=null}line.classList.remove('shine-pass')}
+ function play(){
+   stop();if(!wide.matches||reduce.matches||!line.classList.contains('shiny-text')||!win.CSS.supports('background-clip','text')||!line.animate)return;
+   line.classList.add('shine-pass');effect=line.animate([{backgroundPosition:'100% 50%'},{backgroundPosition:'0% 50%'}],{duration:1500,easing:'ease-in-out',delay:140,fill:'both'});
+   effect.onfinish=stop;
+ }
+ function select(enabled){line.classList.toggle('shiny-text',enabled);for(const b of controls.children)b.setAttribute('aria-pressed',String((b.value==='sweep')===enabled));if(enabled&&visible)play();else stop();}
+ for(const [value,label] of [['plain','现状'],['sweep','掠光']]){const b=doc.createElement('button');b.type='button';b.value=value;b.textContent=label;b.addEventListener('click',()=>select(value==='sweep'));controls.append(b)}
+ actions.prepend(controls);select(true);
+ const observer=new win.IntersectionObserver(entries=>{const now=entries.some(e=>e.isIntersecting);if(now&&!visible)play();else if(!now)stop();visible=now});observer.observe(line);
+ const theme=new win.MutationObserver(()=>{if(visible)play()});theme.observe(doc.documentElement,{attributes:true,attributeFilter:['data-theme']});reduce.addEventListener('change',stop);wide.addEventListener('change',stop);return true;
+}
+let watcher;frame.addEventListener('load',()=>{watcher?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;watcher=new MutationObserver(()=>{if(install(doc))watcher.disconnect()});watcher.observe(doc,{childList:true,subtree:true});});frame.src='../system.html#top';
+</script></body></html>
