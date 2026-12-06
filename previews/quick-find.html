@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>人生系统 · 快速查找预览</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body><iframe title="人生系统 · 快速查找"></iframe><script>
+const frame=document.querySelector('iframe');
+function install(doc){
+ const nav=doc.querySelector('.nav-actions'), chapters=[...doc.querySelectorAll('#learning .learn-sheet[id],#work .learn-sheet[id],#life .life-block[id]')];
+ if(!nav||chapters.length!==9)return false;if(doc.querySelector('#finder-demo'))return true;
+ const win=doc.defaultView,desktop=win.matchMedia('(min-width:1000px)');
+ const style=doc.createElement('style');style.textContent=`
+ .ls-find-open{display:none}
+ @media(min-width:1000px){.ls-find-open{display:inline-flex;align-items:center;gap:9px;padding:6px 10px;cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;font:500 14px/1.4 system-ui}}
+ .ls-find-open kbd{color:var(--quiet)}
+ #finder-demo{padding:0;margin:min(15vh,110px) auto auto;width:min(540px,90vw);max-height:75vh;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 20px 75px #0005}
+ #finder-demo::backdrop{background:rgba(15,15,17,.45)}
+ #finder-demo header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
+ #finder-demo header label{color:var(--metal);font:600 13px/1.4 system-ui}
+ #finder-demo button{font-family:inherit;cursor:pointer}
+ #finder-demo header button{border:1px solid var(--rule);background:transparent;color:var(--quiet);border-radius:4px;padding:3px 7px}
+ #finder-demo input{display:block;box-sizing:border-box;border:0;background:transparent;border-bottom:1px solid var(--rule);width:100%;font:500 23px/1.5 var(--serif);color:var(--ink);outline:0;padding:4px 20px 12px}
+ #finder-demo [role=listbox]{max-height:40vh;overflow-y:auto;padding:6px;margin:0;list-style:none}
+ #finder-demo [role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:8px 13px;border-inline-start:2px solid transparent;border-radius:4px;cursor:pointer;font:500 16px/1.45 system-ui}
+ #finder-demo [aria-selected=true]{background:color-mix(in srgb,var(--metal) 12%,var(--paper));border-color:var(--metal)}
+ #finder-demo small,#finder-demo .snippet,#finder-demo footer{font:400 13px/1.55 system-ui;color:var(--quiet)}
+ #finder-demo .snippet{grid-column:1/-1}
+ #finder-demo mark{background:transparent;color:var(--metal);font-weight:650}
+ #finder-demo footer{padding:10px 20px;border-top:1px solid var(--rule)}
+ @media(prefers-reduced-motion:no-preference){#finder-demo [role=option]{transition:background-color .12s,border-color .12s}#finder-demo[open]{animation:find-in .15s ease-out}@keyframes find-in{from{opacity:.35;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+ `;doc.head.append(style);
+ const trigger=doc.createElement('button');trigger.className='ls-find-open';trigger.type='button';trigger.innerHTML='查找 <kbd>/</kbd>';trigger.setAttribute('aria-haspopup','dialog');nav.prepend(trigger);
+ const dialog=doc.createElement('dialog');dialog.id='finder-demo';dialog.setAttribute('aria-label','快速查找');dialog.innerHTML='<header><label for="find-term">快速查找</label><button type="button" aria-label="关闭">Esc</button></header><input id="find-term" type="text" role="combobox" aria-autocomplete="list" aria-controls="find-list" aria-expanded="true" autocomplete="off" placeholder="输入章节名或关键词"><ul role="listbox" aria-label="匹配条目" id="find-list"></ul><footer aria-live="polite"></footer>';doc.body.append(dialog);
+ const field=dialog.querySelector('input'),list=dialog.querySelector('ul'),status=dialog.querySelector('footer');
+ const plain=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
+ const items=[];
+ for(const section of chapters){
+   const h2=section.querySelector('h2'),group=plain(h2),room=plain(section.closest('.studio')?.querySelector('h1'));
+   items.push({title:group,where:room,text:plain(section),target:section,section,top:true});
+   const seen=new Set();
+   for(const heading of section.querySelectorAll('h3,dt')){
+     const target=heading.closest('article,figure')||heading.parentElement;if(seen.has(target))continue;seen.add(target);
+     items.push({title:plain(heading),where:room+' / '+group,text:plain(target),target,section,top:false});
+   }
+ }
+ let found=[],active=0;
+ function choose(i,scroll){active=i;Array.from(list.children).forEach((el,j)=>el.setAttribute('aria-selected',String(i===j)));const current=list.children[i];if(current){field.setAttribute('aria-activedescendant',current.id);if(scroll)current.scrollIntoView({block:'nearest'})}else field.removeAttribute('aria-activedescendant');}
+ function jump(i){const entry=found[i];if(!entry)return;dialog.close();const a=doc.createElement('a');a.href='#'+(entry.target.id||entry.section.id);a.hidden=true;doc.body.append(a);a.click();a.remove();if(entry.target!==entry.section&&!entry.target.id){entry.target.scrollIntoView({block:'center'});entry.target.tabIndex=-1;entry.target.focus({preventScroll:true});}}
+ function render(){
+   const query=field.value.trim().toLowerCase();
+   const rank=x=>x.title.toLowerCase().includes(query)?0:x.top?2:1;
+   let matches=query?items.filter(x=>(x.title+' '+x.where+' '+x.text).toLowerCase().includes(query)).sort((a,b)=>rank(a)-rank(b)):items.filter(x=>x.top);
+   if(query)matches=matches.filter(x=>!x.top||x.title.toLowerCase().includes(query)||!matches.some(y=>!y.top&&y.section===x.section));
+   found=matches;list.replaceChildren();found.forEach((x,i)=>{
+     const li=doc.createElement('li');li.setAttribute('role','option');li.id='find-option-'+i;const title=doc.createElement('span');title.textContent=x.title;const crumb=doc.createElement('small');crumb.textContent=x.where;li.append(title,crumb);
+     const at=query?x.text.toLowerCase().indexOf(query):-1;
+     if(at>=0&&!x.title.toLowerCase().includes(query)){const s=doc.createElement('span');s.className='snippet';const start=Math.max(0,at-12),end=Math.min(x.text.length,at+query.length+22);s.append((start?'…':'')+x.text.slice(start,at));const mark=doc.createElement('mark');mark.textContent=x.text.slice(at,at+query.length);s.append(mark,x.text.slice(at+query.length,end)+(end<x.text.length?'…':''));li.append(s);}
+     li.addEventListener('pointermove',()=>choose(i,false));li.addEventListener('click',()=>jump(i));list.append(li);
+   });list.scrollTop=0;choose(0,false);status.textContent=found.length?found.length+' 项　·　↑ ↓ 选择　Enter 打开':'没有找到匹配内容，换个关键词试试。';
+ }
+ function open(){if(!desktop.matches||dialog.open)return;field.value='';render();dialog.showModal();field.focus();}
+ trigger.addEventListener('click',open);dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+ field.addEventListener('input',render);field.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();jump(active)}else if(found.length&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();choose((active+(e.key==='ArrowDown'?1:-1)+found.length)%found.length,true)}});
+ doc.addEventListener('keydown',e=>{if(e.key==='/'&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable=true]')){e.preventDefault();open()}});
+ desktop.addEventListener('change',()=>{if(!desktop.matches&&dialog.open)dialog.close()});return true;
+}
+let obs;frame.addEventListener('load',()=>{obs?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;obs=new MutationObserver(()=>{if(install(doc))obs.disconnect()});obs.observe(doc,{childList:true,subtree:true});});frame.src='../system.html#top';
+</script></body></html>
