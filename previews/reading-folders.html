@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>信息输入 · 书夹对照</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body><iframe title="学习 · 书单对照"></iframe><script>
+const frame=document.querySelector('iframe');
+function install(doc){
+ const section=doc.getElementById('learning-input'),row=section?.querySelector('.ls-book-row'),actions=doc.querySelector('.nav-actions');
+ if(!row||!actions)return false;
+ if(actions.querySelector('.folder-choice'))return true;
+ const labels=[...row.querySelectorAll('.learn-book-group')];if(labels.length!==2)return false;
+ const style=doc.createElement('style');style.textContent=`
+ .folder-choice{display:none}
+ @media(min-width:1000px){
+ body:has(#learning:not([hidden]) #learning-input:not([hidden])) .folder-choice{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--rule);border-radius:6px;gap:1px}
+ .folder-choice button{padding:5px 10px;background:none;border:0;color:var(--quiet);font:500 13px/1.4 system-ui;border-radius:4px;cursor:pointer}
+ .folder-choice button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+ .folder-choice button:focus-visible{outline:2px solid var(--metal);outline-offset:2px}
+ #learning.studio #learning-input[data-folders][data-layout=new] .ls-book-row{border:0;border-radius:0;border-top:1px solid var(--rule);background:transparent;padding:10px 0 0}
+ #learning.studio #learning-input[data-folders] .ls-book-row dd>.book-file{position:relative;isolation:isolate;margin:10px 0 0;padding:0 0 5px;--file-edge:#b69566;--file-tab:#594938;--file-stock:#34302c;--file-ink:#f0d8b2}
+ #learning.studio #learning-input[data-folders] .ls-book-row dd>.book-file:nth-of-type(2){--file-edge:#7c92a4;--file-tab:#3b4854;--file-stock:#2e3237;--file-ink:#d4e5f1}
+ [data-theme=light] #learning.studio #learning-input[data-folders] .ls-book-row dd>.book-file{--file-edge:#ae8046;--file-tab:#e9d4b1;--file-stock:#f6eddf;--file-ink:#4c3317}
+ [data-theme=light] #learning.studio #learning-input[data-folders] .ls-book-row dd>.book-file:nth-of-type(2){--file-edge:#7892a4;--file-tab:#cbdbe4;--file-stock:#eaf0f2;--file-ink:#29434f}
+ #learning.studio #learning-input[data-folders] .ls-book-row .learn-book-group{position:relative;display:table;padding:4px 18px 2px 12px;margin:0;font:600 13px/1.5 system-ui;color:var(--file-ink);background:var(--file-tab);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 100%,0 100%);border-radius:3px 0 0 0}
+ #learning.studio #learning-input[data-folders] .book-file ul{position:relative;display:block;isolation:isolate;margin:0;padding:5px 12px 6px;color:var(--ink);background:var(--file-stock);border:1px solid color-mix(in srgb,var(--file-edge) 60%,var(--rule));border-radius:0 4px 4px 4px;box-shadow:0 3px 0 -1px var(--file-tab)}
+ #learning.studio #learning-input[data-folders] .book-file li{display:block;margin:0;padding:3px 0;border-bottom:1px solid color-mix(in srgb,var(--file-edge) 22%,transparent);font:500 clamp(14px,1.15vw,17px)/1.55 var(--serif)}
+ #learning.studio #learning-input[data-folders] .book-file li:last-child{border:0}
+ #learning.studio #learning-input[data-folders] .book-file::before{content:'';position:absolute;z-index:-1;top:10px;bottom:4px;left:5px;right:5px;transform:rotate(-.6deg);transform-origin:bottom left;border-radius:3px;background:var(--file-tab);border:1px solid var(--file-edge);pointer-events:none}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){#learning.studio #learning-input[data-folders] .book-file::before{transition:transform .2s ease-out}#learning.studio #learning-input[data-folders] .book-file:hover::before{transform:translateY(-3px) rotate(-1deg)}}
+ }`;doc.head.append(style);
+ labels.forEach(label=>label.parentElement.classList.add('book-file'));
+ const group=doc.createElement('div');group.className='folder-choice';group.setAttribute('role','group');group.setAttribute('aria-label','书单版式对照');
+ function set(value){section.toggleAttribute('data-folders',value==='file');for(const b of group.children)b.setAttribute('aria-pressed',String(value===b.value));}
+ for(const [value,label] of [['plain','现状'],['file','书夹']]){const b=doc.createElement('button');b.type='button';b.value=value;b.textContent=label;b.addEventListener('click',()=>set(value));group.append(b)}
+ actions.prepend(group);set('file');return true;
+}
+let watcher;frame.addEventListener('load',()=>{watcher?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;watcher=new MutationObserver(()=>{if(install(doc))watcher.disconnect()});watcher.observe(doc,{childList:true,subtree:true});});frame.src='../system.html#learning-input';
+</script></body></html>
