@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>市场 · 桌面对照</title><style>html,body,iframe{display:block;width:100%;height:100%;border:0;margin:0}</style></head>
+<body><iframe title="市场页面设计对照"></iframe><script>
+/* Spotlight Card adapted for Life System from React Bits by David Haz.
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const frame=document.querySelector('iframe');
+const css=`
+.market-compare{display:none}
+@media(min-width:1000px){
+ body:has(#work:not([hidden]) #work-market:not([hidden])) .market-compare{display:inline-flex;align-items:center;gap:2px;background:var(--paper);border:1px solid var(--rule);padding:3px;border-radius:7px}
+ .market-compare button{padding:5px 12px;border-radius:4px;border:0;background:transparent;color:var(--quiet);font:500 13px/1.3 system-ui;cursor:pointer}
+ .market-compare button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ .market-compare button:focus-visible{outline:2px solid var(--metal);outline-offset:2px}
+ #work.studio #work-market[data-proof] dl{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"feature insight" "feature conversion";gap:0 clamp(15px,2vw,30px);margin:clamp(18px,2vw,28px) 0 0}
+ #work.studio #work-market[data-proof] dl>div{display:block;min-width:0;margin:0;padding:17px 0 18px;border:0;border-bottom:1px solid var(--rule)}
+ #work.studio #work-market[data-proof] dl>div:first-child{grid-area:insight}
+ #work.studio #work-market[data-proof] dl>div:last-child{grid-area:conversion}
+ #work.studio #work-market[data-proof] dl>.market-feature{grid-area:feature;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:15px;border:1px solid color-mix(in srgb,var(--metal) 38%,var(--rule));border-top:3px solid var(--metal);border-radius:3px;padding:clamp(17px,2vw,31px);background:color-mix(in srgb,var(--paper) 94%,var(--metal))}
+ #work.studio #work-market[data-proof] dt{font:600 clamp(19px,1.6vw,24px)/1.4 var(--serif);margin:0;color:var(--ink)}
+ #work.studio #work-market[data-proof] dd{margin:7px 0 0;max-width:none;color:var(--soft);font:400 clamp(15px,1.15vw,17px)/1.75 system-ui}
+ #work.studio #work-market[data-proof] .market-feature dt{font:600 14px/1.5 system-ui;color:var(--metal);letter-spacing:.08em}
+ #work.studio #work-market[data-proof] .market-feature dd{margin:0}
+ #work.studio #work-market[data-proof] .market-lead{display:block;font:600 clamp(22px,2.12vw,32px)/1.5 var(--serif);color:var(--ink);margin:0 0 15px;text-wrap:pretty}
+ #work-market[data-proof] .market-feature::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(185px circle at var(--sx,50%) var(--sy,35%),color-mix(in srgb,var(--metal) 15%,transparent),transparent);opacity:0}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #work-market[data-proof] .market-feature::before{transition:opacity .18s}
+ #work-market[data-proof] .market-feature:hover::before{opacity:1}
+ }
+}`;
+function install(doc){
+ const section=doc.getElementById('work-market'),actions=doc.querySelector('.nav-actions');
+ if(!section||!actions)return false;if(actions.querySelector('.market-compare'))return true;
+ const entries=section.querySelectorAll('dl>div');if(entries.length!==3)return false;
+ const feature=entries[1],description=feature.querySelector('dd');
+ if(!description||description.childNodes.length!==1||description.firstChild.nodeType!==3)return false;
+ const boundary=description.textContent.indexOf('。');if(boundary<0)return false;
+ const lead=doc.createElement('span');lead.className='market-lead';
+ const first=description.firstChild;first.splitText(boundary+1);description.insertBefore(lead,first);lead.append(first);feature.classList.add('market-feature');
+ const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ const control=doc.createElement('div');control.className='market-compare';control.setAttribute('role','group');control.setAttribute('aria-label','市场版式对照');
+ function select(proof){section.toggleAttribute('data-proof',proof);for(const b of control.children)b.setAttribute('aria-pressed',String((b.value==='new')===proof));}
+ for(const [value,label] of [['old','现状'],['new','改稿']]){const b=doc.createElement('button');b.type='button';b.value=value;b.textContent=label;b.addEventListener('click',()=>select(value==='new'));control.append(b);}
+ actions.prepend(control);select(true);
+ const media=doc.defaultView.matchMedia('(min-width:1000px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+ feature.addEventListener('pointermove',e=>{if(!media.matches||!section.hasAttribute('data-proof'))return;const r=feature.getBoundingClientRect();feature.style.setProperty('--sx',(e.clientX-r.left)+'px');feature.style.setProperty('--sy',(e.clientY-r.top)+'px');},{passive:true});
+ return true;
+}
+let observer;frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{childList:true,subtree:true});});frame.src='../system.html#work-market';
+</script></body></html>
