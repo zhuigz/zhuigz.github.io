@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>人生系统 · 主题切换对照</title><style>html,body,iframe{width:100%;height:100%;display:block;border:0;margin:0}</style></head>
+<body><iframe title="人生系统 · 深浅色切换对照"></iframe><script>
+const frame=document.querySelector('iframe');
+function install(doc){
+ const button=doc.getElementById('themeToggle'),actions=doc.querySelector('.nav-actions');if(!button||!actions)return false;
+ if(actions.querySelector('.wave-choices'))return true;
+ const win=doc.defaultView,root=doc.documentElement;
+ const style=doc.createElement('style');style.textContent=`
+ .wave-choices{display:none}
+ @media(min-width:1000px){.wave-choices{display:flex;align-items:center;gap:2px;border:1px solid var(--rule);border-radius:6px;padding:2px}
+ .wave-choices button{border:0;border-radius:4px;background:none;padding:5px 10px;color:var(--quiet);cursor:pointer;font:500 13px/1.4 system-ui}
+ .wave-choices button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ .wave-choices button:focus-visible{outline:2px solid var(--metal);outline-offset:2px}}
+ html[data-wave-transition]::view-transition-old(root),html[data-wave-transition]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+ html[data-wave-transition]::view-transition-new(root){z-index:1}
+ html[data-wave-transition]::view-transition-group(root){animation-duration:0s}
+ `;doc.head.append(style);
+ let enabled=true,forwarding=false,active=null;
+ const controls=doc.createElement('div');controls.className='wave-choices';controls.setAttribute('role','group');controls.setAttribute('aria-label','深浅色切换效果');
+ function choose(wave){enabled=wave;for(const b of controls.children)b.setAttribute('aria-pressed',String((b.value==='wave')===wave));if(!wave)active?.skipTransition();}
+ for(const [value,label] of [['plain','现状'],['wave','波纹']]){const b=doc.createElement('button');b.type='button';b.value=value;b.textContent=label;b.addEventListener('click',()=>choose(value==='wave'));controls.append(b);}
+ actions.insertBefore(controls,button.parentElement===actions?button:null);choose(true);
+ // Horizontal strips give the expanding circle a small pixel-step edge.
+ function outline(cx,cy,r,w,h){
+   const step=14,rows=Math.ceil(h/step),left=[],right=[];
+   for(let row=0;row<rows;row++){
+     const y=row*step,bottom=Math.min(h,y+step),dy=(y+bottom)/2-cy;
+     const half=Math.abs(dy)<r?Math.round(Math.sqrt(r*r-dy*dy)/step)*step:0;
+     const x1=Math.max(0,cx-half),x2=Math.min(w,cx+half);
+     left.push(x1+'px '+y+'px',x1+'px '+bottom+'px');right.push(x2+'px '+y+'px',x2+'px '+bottom+'px');
+   }
+   return 'polygon('+left.concat(right.reverse()).join(',')+')';
+ }
+ const motion=win.matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+ button.addEventListener('click',event=>{
+   if(forwarding||!enabled||!motion.matches||typeof doc.startViewTransition!=='function')return;
+   if(active){active.skipTransition();return;}
+   event.preventDefault();event.stopImmediatePropagation();
+   const box=button.getBoundingClientRect(),x=Math.round(box.left+box.width/2),y=Math.round(box.top+box.height/2);
+   const w=win.innerWidth,h=win.innerHeight,end=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))+25;
+   function change(){forwarding=true;try{button.click()}finally{forwarding=false}}
+   root.toggleAttribute('data-wave-transition',true);
+   let t;try{t=doc.startViewTransition(change)}catch{root.removeAttribute('data-wave-transition');change();return}
+   active=t;
+   t.ready.then(()=>{
+     const frames=Array.from({length:19},(_,i)=>({clipPath:outline(x,y,end*i/18,w,h)}));
+     root.animate(frames,{duration:530,easing:'cubic-bezier(.35,.02,.25,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+   }).catch(()=>{t.skipTransition()});
+   t.finished.finally(()=>{if(active===t){active=null;root.removeAttribute('data-wave-transition')}}).catch(()=>{});
+ },true);
+ motion.addEventListener('change',()=>{if(!motion.matches)active?.skipTransition()});
+ return true;
+}
+let watcher;frame.addEventListener('load',()=>{watcher?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;watcher=new MutationObserver(()=>{if(install(doc))watcher.disconnect()});watcher.observe(doc,{childList:true,subtree:true});});frame.src='../system.html#top';
+</script></body></html>
