@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>人生系统 · 复制直达链接</title><style>html,body,iframe{width:100%;height:100%;margin:0;display:block;border:0}</style></head><body><iframe title="人生系统 · 直达链接预览" allow="clipboard-write"></iframe><script>
+/* Status glyph adapted from David Haz's React Bits StatusMark for this site.
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const frame=document.querySelector('iframe');
+const css=`
+.ref-tools{display:none}
+@media(min-width:1000px){
+ .ref-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .ref-tools{display:inline-flex;position:relative;align-items:center;margin:0 0 0 auto}
+ #learning .ref-copy,#work .ref-copy,#life .ref-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:5px 9px;border:1px solid var(--rule);border-radius:5px;background:transparent;color:var(--quiet);font:500 12px/1.35 system-ui;cursor:pointer}
+ .ref-copy:hover,.ref-copy:focus-visible,.ref-copy[data-state=done]{color:var(--metal)!important;border-color:currentColor!important}
+ .ref-copy:focus-visible{outline:2px solid var(--metal);outline-offset:2px}
+ .ref-copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .ref-copy .ref-check,.ref-copy circle{display:none}
+ .ref-copy:is([data-state=done],[data-state=busy]) .ref-chain{display:none}
+ .ref-copy[data-state=done] .ref-check,.ref-copy[data-state=busy] circle{display:block}
+ .ref-copy circle{stroke-dasharray:35 62;transform-origin:center}
+ .ref-manual{position:absolute;z-index:5;right:0;top:100%;max-width:65vw;width:270px;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--metal);border-radius:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ref-copy[data-state=busy] circle{animation:ref-turn 1s linear infinite}
+ .ref-copy[data-state=done] .ref-check{stroke-dasharray:1;animation:ref-draw .24s ease-out}
+ @keyframes ref-turn{to{transform:rotate(360deg)}}@keyframes ref-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}`;
+function install(doc){
+ if(doc.querySelector('.ref-tools'))return true;
+ const article=doc.getElementById('learning-selective-deposit');if(!article)return false;
+ const sections=[...doc.querySelectorAll('#learning .learn-sheet[id],#work .learn-sheet[id],#life .life-block[id]'),article];
+ const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ sections.forEach(section=>{
+   const heading=section===article?section.querySelector('h3'):section.querySelector('h2');if(!heading)return;
+   const row=doc.createElement('div');row.className='ref-row';heading.before(row);row.append(heading);
+   const tools=doc.createElement('span');tools.className='ref-tools';row.append(tools);
+   const btn=doc.createElement('button');btn.className='ref-copy';btn.type='button';btn.setAttribute('aria-label','复制「'+heading.textContent.trim()+'」的直达链接');
+   btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ref-chain" d="M10 14l4-4m-5 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m0 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1"/><circle cx="12" cy="12" r="9"/><path class="ref-check" pathLength="1" d="M5.5 12.25 10 16.5 18.25 7.75"/></svg><span aria-live="polite">复制链接</span>';tools.append(btn);
+   const label=btn.lastElementChild, url=new URL('system.html',doc.baseURI);url.hash=section.id;let timer;
+   btn.addEventListener('click',async()=>{
+     if(btn.dataset.state==='busy')return;
+     clearTimeout(timer);tools.querySelector('input')?.remove();btn.dataset.state='busy';
+     try{
+       await doc.defaultView.navigator.clipboard.writeText(url.href);
+       btn.dataset.state='done';label.textContent='已复制';
+       timer=setTimeout(()=>{delete btn.dataset.state;label.textContent='复制链接'},2200);
+     }catch{
+       delete btn.dataset.state;label.textContent='手动复制';const field=doc.createElement('input');field.readOnly=true;field.value=url.href;field.className='ref-manual';field.setAttribute('aria-label','选中的章节链接，按 Ctrl+C 或 Command+C 复制');tools.append(field);field.focus();field.select();
+       field.addEventListener('blur',()=>{field.remove();label.textContent='复制链接'},{once:true});field.addEventListener('keydown',e=>{if(e.key==='Escape')btn.focus()});
+     }
+   });
+ });
+ return true;
+}
+let observer;frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{childList:true,subtree:true});});frame.src='../system.html#learning-selective-deposit';
+</script></body></html>
