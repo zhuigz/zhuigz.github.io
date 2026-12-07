@@ -8,7 +8,8 @@
 const frame = document.querySelector('iframe');
 function install(doc) {
   const land = doc.querySelector('#top .cover-land');
-  if (!land) return false;
+  if (!land || !doc.documentElement.classList.contains('module-view')) return false;
+  if (land.querySelector('.photo-open')) return true;
   const win = doc.defaultView;
   const style = doc.createElement('style');
   style.textContent = `
