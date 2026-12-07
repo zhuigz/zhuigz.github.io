@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>学习方向 · 独立预览</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head>
+<body><iframe title="学习方向预览"></iframe><script>
+const frame=document.querySelector('iframe');
+function install(doc) {
+  const spread=doc.querySelector('#learning-direction .learn-pair');
+  if(!spread || spread.children.length!==2)return false;
+  if(spread.classList.contains('direction-spread'))return true;
+  const entries=Array.from(spread.children);
+  const win=doc.defaultView;
+  const style=doc.createElement('style');
+  style.textContent=`
+  @media(min-width:1000px){
+    #learning.studio #learning-direction .direction-spread{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:0;margin-block:22px 12px;border-block:1px solid var(--rule)}
+    #learning.studio #learning-direction .direction-spread>*{box-sizing:border-box;position:relative;min-width:0;padding:20px clamp(20px,2.4vw,38px) 27px;margin:0;background:none;border:0;border-radius:0;box-shadow:none}
+    #learning.studio #learning-direction .direction-spread>:first-child{background:color-mix(in srgb,var(--metal) 6%,var(--paper));border-inline-end:1px solid var(--rule)}
+    #learning.studio #learning-direction .direction-spread h3{font:600 clamp(27px,2.5vw,38px)/1.2 var(--serif);letter-spacing:-.025em;margin:12px 0}
+    #learning.studio #learning-direction .direction-spread p{max-width:37em;color:var(--soft);font-size:17px;line-height:1.78}
+    .direction-sketch{display:block;width:100%;height:66px;color:var(--metal)}
+    .direction-spread>:nth-child(2) .direction-sketch{color:var(--quiet)}
+  }
+  @media(max-width:999px){.direction-sketch{display:none}}
+  `;
+  doc.head.append(style);
+  spread.classList.add('direction-spread');
+  const plots=entries.map(entry=>{
+    const canvas=doc.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.className='direction-sketch';entry.prepend(canvas);return canvas;
+  });
+  function draw(){
+    plots.forEach((canvas,i)=>{
+      if(!canvas.clientWidth)return;
+      const w=canvas.clientWidth,h=66,dpr=Math.min(win.devicePixelRatio||1,2);
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      const ctx=canvas.getContext('2d');if(!ctx)return;
+      ctx.scale(dpr,dpr);
+      const width=Math.min(w-12,250),start=4,end=start+width;
+      const ink=win.getComputedStyle(canvas).color;
+      ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=1.4;
+      const node=(x,y,solid)=>{ctx.beginPath();ctx.arc(x,y,solid?3.8:2.7,0,Math.PI*2);solid?ctx.fill():ctx.stroke()};
+      for(const y of [10,33,56]){
+        const a=i?33:y,b=i?y:33;
+        ctx.globalAlpha=y===33?.9:.55;ctx.beginPath();ctx.moveTo(start+4,a);
+        ctx.bezierCurveTo(start+width*.43,a,start+width*.57,b,end-4,b);
+        ctx.stroke();node(i?end:start,y,false);
+      }
+      ctx.globalAlpha=1;node(i?start:end,33,true);
+    });
+  }
+  const resize=new win.ResizeObserver(draw);plots.forEach(c=>resize.observe(c));
+  new win.MutationObserver(draw).observe(doc.documentElement,{attributes:true,attributeFilter:['data-theme']});draw();
+  const reveal=new win.IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    if(win.matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)').matches){
+      plots.forEach((c,i)=>c.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:420,delay:i*75,fill:'backwards',easing:'ease-out'}));
+    }
+    reveal.disconnect();
+  });
+  reveal.observe(spread);
+  return true;
+}
+let watcher;frame.addEventListener('load',()=>{watcher?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;watcher=new MutationObserver(()=>{if(install(doc))watcher.disconnect()});watcher.observe(doc,{subtree:true,childList:true})});frame.src='../system.html#learning-direction';
+</script></body></html>
