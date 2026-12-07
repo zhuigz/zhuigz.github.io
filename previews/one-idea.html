@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一个问题，四种思考方式</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body>
+<iframe title="沉淀内化示例"></iframe><script>
+const frame=document.querySelector('iframe');
+function showExample(doc){
+  const practices=doc.querySelector('#learning-internalization .learn-practices');
+  if(!practices)return false;
+  if(doc.getElementById('one-idea'))return true;
+  const names=Array.from(practices.querySelectorAll('h3'),h=>h.textContent.trim());
+  if(names.length!==4)return false;
+  const examples=[
+    '找两篇自己读完的文章，回看第一段。一篇直接给结论，另一篇只写了一个场景。分别是什么让你愿意读第二段？',
+    '把两个开头带进讨论，请对方为你不偏爱的那个辩护。再换一个条件：如果读者第一次接触这个话题，哪个开头更容易读进去？',
+    '如果得出了一条值得留存的判断，可以记下：“读者已经在问怎么办时，我倾向于先给结论。”再附上让你得出这个判断的那段原文。',
+    '下一次阅读时，先停在第一段，猜猜是什么让你想往下读。读到第三段再回头看，当初吸引你的东西还在起作用吗？'
+  ];
+  const style=doc.createElement('style');
+  style.textContent=`
+  #learning .idea-note{box-sizing:border-box;margin:20px 0 28px;padding:clamp(17px,2.4vw,33px);border-block:1px solid var(--rule);background:color-mix(in srgb,var(--metal) 6%,var(--paper));color:var(--ink)}
+  #learning .idea-note summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;font:600 clamp(20px,2vw,30px)/1.45 var(--serif)}
+  #learning .idea-note summary::-webkit-details-marker{display:none}
+  #learning .idea-note summary::after{content:'＋';font:20px system-ui;color:var(--metal)}
+  #learning .idea-note[open] summary::after{content:'−'}
+  #learning .idea-note summary small{display:block;font:500 13px/1.5 system-ui;color:var(--metal);margin:0 0 5px}
+  #learning .idea-tabs{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:15px;border-bottom:1px solid var(--rule)}
+  #learning .idea-tabs button{margin:0;padding:10px 1px;background:none;border:0;font:500 15px/1.6 system-ui;color:var(--quiet);cursor:pointer}
+  #learning .idea-tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--metal)}
+  #learning .idea-note [role=tabpanel]{margin:0;padding:16px 0 0;max-width:44em;min-height:3.6em;color:var(--soft);font:400 17px/1.8 system-ui}
+  #learning .idea-note [hidden]{display:none}
+  #learning .idea-note :focus-visible{outline:2px solid var(--metal);outline-offset:3px}`;
+  doc.head.append(style);
+  const note=doc.createElement('details');note.className='idea-note';note.id='one-idea';note.open=true;
+  note.innerHTML='<summary><span><small>举个例子</small>文章开头先给结论，读者就会看下去吗？</span></summary><div class="idea-tabs" role="tablist" aria-label="四种思考方式"></div>';
+  const tabs=note.querySelector('.idea-tabs'),buttons=[],panels=[];
+  function select(index,focus){
+    buttons.forEach((button,i)=>{button.tabIndex=i===index?0:-1;button.setAttribute('aria-selected',String(i===index));panels[i].hidden=i!==index});
+    if(focus){buttons[index].focus();if(!doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches)panels[index].animate([{opacity:.65,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:150})}
+  }
+  names.forEach((name,i)=>{
+    const button=doc.createElement('button'),panel=doc.createElement('p');
+    button.type='button';button.textContent=name;button.id='idea-tab-'+i;panel.id='idea-panel-'+i;
+    button.setAttribute('role','tab');button.setAttribute('aria-controls',panel.id);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);panel.tabIndex=0;panel.textContent=examples[i];
+    tabs.append(button);note.append(panel);buttons.push(button);panels.push(panel);
+    button.addEventListener('click',()=>select(i,true));
+    button.addEventListener('keydown',e=>{const next={Home:0,End:3,ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4}[e.key];if(next!==undefined){e.preventDefault();select(next,true)}});
+  });
+  select(0,false);practices.before(note);return true;
+}
+let observer;
+frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||showExample(doc))return;observer=new MutationObserver(()=>{if(showExample(doc))observer.disconnect()});observer.observe(doc,{subtree:true,childList:true})});
+frame.src='../system.html#learning-internalization';</script></body></html>
