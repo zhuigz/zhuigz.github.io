@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>人生系统 · 板块间接续阅读</title>
+<style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body>
+<iframe title="人生系统 · 板块间接续阅读"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+function attach(doc) {
+  const tabs = doc.querySelector('.module-view-links');
+  if (!tabs || !doc.querySelector('#life .life-block')) return false;
+  if (tabs.dataset.resumePreview) return true;
+  tabs.dataset.resumePreview = 'true';
+  const win = doc.defaultView;
+  const desktop = win.matchMedia('(min-width: 1000px)');
+  const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
+  const positions = new Map();
+  const links = Array.from(tabs.querySelectorAll('a'));
+  const find = hash => doc.getElementById(hash.slice(1));
+  const indicator = doc.createElement('i');
+  indicator.setAttribute('aria-hidden','true');
+  const style = doc.createElement('style');
+  style.textContent = `@media(min-width:1000px){.module-view .module-view-links{position:relative}.module-view .module-view-links a[aria-current=page]{box-shadow:none!important}.module-view .module-view-links i{position:absolute;pointer-events:none;bottom:0;left:0;height:2px;background:var(--metal);transform-origin:left}.module-view .module-view-links i[hidden]{display:none}}@media(max-width:999px){.module-view .module-view-links i{display:none}}`;
+  doc.head.append(style);
+  tabs.append(indicator);
+  let previous;
+  function underline() {
+    const link = tabs.querySelector('[aria-current=page]');
+    indicator.hidden = !link;
+    if (!link || !desktop.matches) {previous=null;return}
+    const rect=link.getBoundingClientRect();
+    const left=rect.left-tabs.getBoundingClientRect().left;
+    indicator.style.width=rect.width+'px';
+    indicator.style.transform='translateX('+left+'px)';
+    if(previous && previous.link!==link && !reduced.matches && rect.width){
+      indicator.getAnimations().forEach(a=>a.cancel());
+      indicator.animate([{transform:'translateX('+previous.left+'px) scaleX('+previous.width/rect.width+')'},{transform:indicator.style.transform}],
+        {duration:210,easing:'cubic-bezier(.2,.75,.2,1)'});
+    }
+    previous={link,left,width:rect.width};
+  }
+  const observer=new MutationObserver(underline);
+  observer.observe(tabs,{attributes:true,subtree:true,attributeFilter:['aria-current']});
+  new ResizeObserver(underline).observe(tabs);
+  underline();
+  doc.addEventListener('click',event=>{
+    if (!desktop.matches || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const clicked=event.target.closest('a[href^="#"]');
+    if (!clicked || clicked.target) return;
+    const current=tabs.querySelector('[aria-current=page]');
+    if (current) {
+      const room=find(current.hash);
+      const chapter=room?.querySelector('.learn-sheet:not([hidden]), .life-block:not([hidden])');
+      if (chapter) positions.set(current.hash,{chapter:chapter.id,y:win.scrollY});
+    }
+    if (!links.includes(clicked) || clicked===current) return;
+    const saved=positions.get(clicked.hash);
+    if (!saved) return;
+    const room=find(clicked.hash);
+    const entry=Array.from(room.querySelectorAll('.learn-nav a, .life-directory a')).find(a=>a.hash.slice(1)===saved.chapter);
+    if (!entry) return;
+    event.preventDefault();
+    entry.click();
+    win.scrollTo({top:saved.y,behavior:'instant'});
+  },true);
+  return true;
+}
+let observer;
+frame.addEventListener('load',()=>{
+  observer?.disconnect();
+  const doc=frame.contentDocument;
+  if(!doc || attach(doc))return;
+  observer=new MutationObserver(()=>{if(attach(doc))observer.disconnect()});
+  observer.observe(doc,{childList:true,subtree:true});
+});
+frame.src='../system.html#learning';
+</script></body></html>
