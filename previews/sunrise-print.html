@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>人生系统 · 日出原片预览</title>
+<style>html,body,iframe{width:100%;height:100%;margin:0;display:block;border:0}</style>
+<iframe title="人生系统 · 日出原片"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+function install(doc) {
+  const land = doc.querySelector('#top .cover-land');
+  if (!land) return false;
+  const win = doc.defaultView;
+  const style = doc.createElement('style');
+  style.textContent = `
+    #top .cover-land {position:relative}
+    .photo-open {position:absolute;inset:0;width:100%;height:100%;z-index:2;border:0;background:transparent;cursor:zoom-in}
+    .photo-open:focus-visible {outline:3px solid var(--metal);outline-offset:3px}
+    .photo-open span {position:absolute;right:16px;bottom:16px;padding:8px 13px;border-radius:100px;background:#20201de8;color:#fff;font:500 13px/1.35 system-ui;opacity:0;transition:opacity .15s}
+    .photo-open:hover span,.photo-open:focus-visible span {opacity:1}
+    @media(hover:none){.photo-open span{opacity:1}}
+    dialog.sun-print {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:0;background:transparent;color:#eee;overflow:hidden}
+    .sun-print::backdrop {background:rgba(22,21,19,.97)}
+    .sun-print[open]{display:grid;place-items:center}
+    .sun-print img{display:block;width:auto;height:auto;max-width:calc(100vw - clamp(32px,8vw,140px));max-height:calc(100dvh - clamp(92px,12vh,140px));object-fit:contain;cursor:zoom-out;box-shadow:0 12px 64px #0005}
+    .sun-print button{position:absolute;top:12px;right:16px;z-index:1;background:transparent;color:#eee;border:1px solid #fff4;border-radius:50%;width:36px;height:36px;cursor:pointer;font:24px/1 system-ui}
+    .sun-print button:focus-visible{outline:2px solid white;outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){.photo-open span{transition:none}}
+  `;
+  doc.head.append(style);
+  const open = doc.createElement('button');
+  open.type='button';open.className='photo-open';open.setAttribute('aria-label','查看完整日出照片');open.setAttribute('aria-haspopup','dialog');
+  open.innerHTML='<span aria-hidden="true">查看原片 ↗</span>';
+  land.removeAttribute('aria-hidden');land.removeAttribute('role');land.append(open);
+  const dlg=doc.createElement('dialog');
+  dlg.className='sun-print';dlg.setAttribute('aria-label','日出原片');
+  dlg.innerHTML='<button type="button" aria-label="关闭原片">×</button><img alt="清晨的太阳从远处楼群上方升起，近处是屋顶。">';
+  doc.body.append(dlg);
+  const photo=dlg.querySelector('img');
+  photo.src=new URL('assets/life-system/morning-sunrise.webp',doc.baseURI).href;
+  function motion(reverse) {
+    if(win.matchMedia('(prefers-reduced-motion: reduce)').matches || !photo.naturalWidth) return;
+    const from=land.getBoundingClientRect(),to=photo.getBoundingClientRect();
+    if(!from.width||!to.width)return;
+    const x=from.left+from.width/2-to.left-to.width/2, y=from.top+from.height/2-to.top-to.height/2;
+    const frames=[{transform:'translate('+x+'px,'+y+'px) scale('+Math.min(from.width/to.width,from.height/to.height)+')'},{transform:'none'}];
+    return photo.animate(reverse?frames.reverse():frames,{duration:reverse?160:260,easing:'cubic-bezier(.2,.75,.2,1)'});
+  }
+  let closing=false;
+  function close(){
+    if(closing||!dlg.open)return;
+    closing=true;
+    const anim=motion(true);
+    const finish=()=>{dlg.close();closing=false;open.focus({preventScroll:true})};
+    if(anim) anim.finished.then(finish,finish); else finish();
+  }
+  open.addEventListener('click',()=>{dlg.showModal();motion(false)});
+  dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+  dlg.addEventListener('click',close);
+  return true;
+}
+let observer;
+frame.addEventListener('load',()=>{
+  observer?.disconnect();
+  const doc=frame.contentDocument;
+  if(!doc||install(doc))return;
+  observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});
+  observer.observe(doc,{subtree:true,childList:true});
+});
+frame.src='../system.html#top';
+</script></html>
