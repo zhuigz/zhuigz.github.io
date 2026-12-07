@@ -11,17 +11,14 @@ function install(doc){
   const style=doc.createElement('style');
   style.textContent=`
     @media(min-width:1000px){
-      #work.studio .learn-nav.work-triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;gap:0;padding:0;margin-inline:0;background:var(--paper);border:0;border-block:1px solid var(--rule);border-radius:0;overflow:visible}
-      #work.studio .work-triad a{box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:76px;margin:0;padding:35px 6px 10px;white-space:nowrap;background:none;border:0;box-shadow:none;border-radius:0;color:var(--quiet);font:500 clamp(16px,1.35vw,20px)/1.35 var(--serif);text-decoration:none;letter-spacing:0}
-      #work.studio .work-triad a::after{content:none}
-      #work.studio .work-triad a::before{content:'';position:absolute;box-sizing:border-box;left:50%;top:23px;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--quiet);background:var(--paper)}
-      #work.studio .work-triad a[aria-current],#work.studio .work-triad a:hover{color:var(--ink)}
-      #work.studio .work-triad a:focus-visible{outline:2px solid var(--metal);outline-offset:-3px}
-      #work.studio .work-triad .work-track{position:absolute;z-index:-1;inset:0;pointer-events:none}
-      #work.studio .work-track::before,#work.studio .work-track::after{content:'';position:absolute;left:16.66667%;right:16.66667%;bottom:calc(100% - 23px);border-color:var(--rule);border-style:solid}
-      #work.studio .work-track::before{border-width:1px 0 0}
-      #work.studio .work-track::after{height:11px;border-width:1px 1px 0;border-radius:14px 14px 0 0}
-      #work.studio .work-bead{position:absolute;z-index:1;top:23px;left:var(--active-node);width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--metal);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--metal);pointer-events:none;transition:left .25s cubic-bezier(.2,.75,.2,1)}
+      #work.studio .learn-nav.work-triad{position:relative;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,56px);gap:0;padding:0;margin:0;border:0;border-block:1px solid var(--rule);background:var(--paper);border-radius:0}
+      #work.studio .learn-nav.work-triad a{z-index:1;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:flex-start;height:56px;margin:0;padding:0 10px 0 49px;border:0;box-shadow:none;background:transparent;color:var(--quiet);font:500 clamp(16px,1.35vw,20px)/1.4 var(--serif)}
+      #work.studio .learn-nav.work-triad a::after{display:none}
+      #work.studio .learn-nav.work-triad a::before{content:'';position:absolute;left:26px;top:50%;width:9px;height:9px;box-sizing:border-box;transform:translate(-50%,-50%);border:1px solid var(--quiet);background:var(--paper);border-radius:50%}
+      #work.studio .learn-nav.work-triad a[aria-current],#work.studio .learn-nav.work-triad a:hover{color:var(--ink)}
+      #work.studio .learn-nav.work-triad a:focus-visible{outline:2px solid var(--metal);outline-offset:-2px}
+      #work.studio .work-track{position:absolute;pointer-events:none;left:13px;width:13px;top:16.66667%;bottom:16.66667%;box-sizing:content-box;border:1px solid var(--rule);border-radius:14px 0 0 14px}
+      #work.studio .work-bead{position:absolute;pointer-events:none;z-index:2;left:26px;top:var(--active-node);width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--metal);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--metal);transition:top .24s cubic-bezier(.2,.75,.2,1)}
     }
     @media(max-width:999px){.work-track,.work-bead{display:none}}
     @media(prefers-reduced-motion:reduce){#work.studio .work-bead{transition:none}}
