@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>情感连接 · 随读目录预览</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body><iframe title="情感连接随读目录"></iframe><script>
+const frame=document.querySelector('iframe');
+function install(doc) {
+  const bar=doc.querySelector('#life-connections .relation-index'),header=doc.querySelector('.nav');
+  if(!bar||!header)return false;
+  if(bar.dataset.follow)return true;
+  const links=Array.from(bar.querySelectorAll('a')), targets=links.map(link=>doc.getElementById(link.hash.slice(1)));
+  if(targets.length!==4||targets.some(t=>!t))return false;
+  const win=doc.defaultView, wide=win.matchMedia('(min-width:1000px)');
+  bar.dataset.follow='yes';
+  const style=doc.createElement('style');
+  style.textContent=`@media(min-width:1000px){
+    .module-view #life #life-connections .relation-index[data-follow]{position:sticky;top:var(--follow-y);z-index:4;display:flex;align-items:center;gap:clamp(15px,2.4vw,38px);margin:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:0}
+    .module-view #life #life-connections .relation-index[data-follow] a{box-sizing:border-box;display:block;padding:10px 0;color:var(--quiet);font:500 15px/1.5 system-ui;text-decoration:none}
+    .module-view #life #life-connections .relation-index[data-follow] a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--metal)}
+    .module-view #life #life-connections .relation-index[data-follow] a:focus-visible{outline:2px solid var(--metal);outline-offset:-1px}
+  }`;doc.head.append(style);
+  let raf=0, clickedIndex=-1, clickedY=0;
+  function headerBottom(){return Math.max(0,Math.ceil(header.getBoundingClientRect().bottom))}
+  function sync(){
+    raf=0;
+    if(!bar.getClientRects().length)return;
+    if(!wide.matches){for(const a of links)a.removeAttribute('aria-current');return}
+    const y=headerBottom();bar.style.setProperty('--follow-y',y+'px');
+    const edge=y+bar.offsetHeight+20;
+    let current=0;
+    targets.forEach((node,i)=>{if(node.getBoundingClientRect().top<=edge)current=i});
+    const last=targets[targets.length-1];
+    if(last.getBoundingClientRect().top<win.innerHeight && Math.ceil(win.scrollY+win.innerHeight)>=doc.documentElement.scrollHeight-2)current=targets.length-1;
+    if(Math.abs(win.scrollY-clickedY)>2)clickedIndex=-1;
+    if(clickedIndex!==-1)current=clickedIndex;
+    links.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  }
+  function request(){if(!raf)raf=win.requestAnimationFrame(sync)}
+  doc.addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(!wide.matches||!links.includes(a)||e.button!==0||e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return;
+    const target=targets[links.indexOf(a)];
+    win.scrollTo({top:win.scrollY+target.getBoundingClientRect().top-headerBottom()-bar.offsetHeight-12,behavior:'instant'});clickedIndex=links.indexOf(a);clickedY=win.scrollY;request();
+  });
+  win.addEventListener('scroll',request,{passive:true});win.addEventListener('resize',request);win.addEventListener('popstate',request);
+  const resize=new win.ResizeObserver(request);resize.observe(header);resize.observe(bar);sync();return true;
+}
+let observer;
+frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{subtree:true,childList:true})});frame.src='../system.html#life-connections';</script></body></html>
