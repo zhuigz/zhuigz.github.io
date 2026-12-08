@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初步爱情观 · 双页排版预览</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body><iframe title="爱情观排版对照"></iframe><script>
+const frame=document.querySelector('iframe');
+function install(doc){
+  const list=doc.querySelector('#life .life-love .life-principles'),heading=doc.querySelector('#life-love');
+  if(!list||!heading)return false;
+  if(list.hasAttribute('data-facing'))return true;
+  const first=list.firstElementChild,original=first.textContent;
+  const splitAt=original.indexOf('，')+1;
+  if(!splitAt||list.children.length!==5)return false;
+  const style=doc.createElement('style');style.textContent=`
+    #life .facing-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+    #life .facing-head button{border:0;border-bottom:1px solid var(--rule);background:none;color:var(--quiet);padding:4px 0;cursor:pointer;white-space:nowrap;font:400 13px/1.5 system-ui}
+    #life .facing-head button:focus-visible{outline:2px solid var(--metal);outline-offset:3px}
+    .module-view #life .life-love .life-principles[data-facing="true"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:0 clamp(22px,3vw,44px);margin-top:12px;border-top:1px solid var(--rule)}
+    .module-view #life .life-love .life-principles[data-facing="true"]>li{padding:13px 0;line-height:1.7;border-bottom:1px solid var(--rule);margin:0}
+    .module-view #life .life-love .life-principles[data-facing="true"]>li::before{content:none}
+    .module-view #life .life-love .life-principles[data-facing="true"]>li:first-child{display:flex;flex-flow:column;justify-content:center;grid-row:1 / span 4;padding:24px 0;border:0;font:500 clamp(21px,1.85vw,33px)/1.75 var(--serif);color:var(--ink)}
+    .module-view #life .life-love .life-principles[data-facing="true"]>li:first-child span:last-child{color:var(--metal);padding-left:.65em}
+    .module-view #life .life-love .life-principles[data-facing="true"]>li:last-child{border-bottom:0}
+    @media(max-width:1100px){.module-view #life .life-love .life-principles[data-facing="true"]{grid-template-columns:minmax(0,1fr)}.module-view #life .life-love .life-principles[data-facing="true"]>li:first-child{grid-row:auto;border-bottom:1px solid var(--rule);padding:19px 0}}
+  `;doc.head.append(style);
+  const header=doc.createElement('div'),button=doc.createElement('button');header.className='facing-head';heading.before(header);header.append(heading,button);button.type='button';
+  const win=doc.defaultView;
+  function display(styled){
+    list.dataset.facing=String(styled);button.textContent=styled?'看原版':'看提案';
+    if(!styled){first.textContent=original;return}
+    const halves=[original.slice(0,splitAt),original.slice(splitAt)].map(text=>{const span=doc.createElement('span');span.textContent=text;return span});
+    first.replaceChildren(...halves);
+    if(!win.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      const observer=new win.IntersectionObserver(entries=>{if(!entries[0].isIntersecting)return;observer.disconnect();if(!halves[0].isConnected)return;
+        halves.forEach((span,i)=>span.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:340,delay:i*100,fill:'backwards',easing:'ease-out'}))});
+      observer.observe(first);
+    }
+  }
+  button.addEventListener('click',()=>display(list.dataset.facing!=='true'));display(true);return true;
+}
+let observer;frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{subtree:true,childList:true})});frame.src='../system.html#life-love';
+</script></body></html>
