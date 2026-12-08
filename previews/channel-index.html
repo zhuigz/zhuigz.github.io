@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>信息输入 · 信源索引对照</title><style>html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}</style></head><body><iframe title="信息输入排版对照"></iframe><script>
+const frame = document.querySelector('iframe');
+function install(doc) {
+  const section = doc.querySelector('#learning-input[data-layout=new]');
+  const list = section?.querySelector('.learn-sources');
+  if (list?.children.length !== 6) return false;
+  if (section.hasAttribute('data-index-proof')) return true;
+  const style = doc.createElement('style');
+  style.textContent = `
+    .index-compare {display:none}
+    @media(min-width:1000px){
+      #learning-input .index-compare{display:inline-flex;gap:2px;margin:1px 0 8px;padding:2px;background:var(--surface);border:1px solid var(--rule);border-radius:20px}
+      #learning-input .index-compare button{background:transparent;border:0;border-radius:15px;color:var(--quiet);padding:3px 13px;font:500 13px/1.5 system-ui;cursor:pointer}
+      #learning-input .index-compare [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .learn-sources{display:block;margin:4px 0 12px;padding:0;border-block-start:2px solid var(--metal)}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .learn-sources>div{display:grid;grid-template-columns:minmax(6.9em,.28fr) minmax(0,1fr);align-items:baseline;column-gap:clamp(12px,2vw,32px);padding:9px 8px 9px 0;margin:0;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--rule)}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] dt{display:block;margin:0;font:600 clamp(16px,1.25vw,19px)/1.55 var(--serif)}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] dd{font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .ls-book-row dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 12px}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .ls-book-row dd>div{margin:0}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .learn-book-group{margin:0 0 2px;font-size:13px;color:var(--metal)}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .ls-book-row li{padding:0}
+      #learning.studio #learning-input[data-layout=new][data-index-proof=new] .learn-aside{grid-column:1/-1;margin-top:6px;padding:0;border:0;font-size:13px;color:var(--quiet)}
+    }`;
+  doc.head.append(style);
+  const group=doc.createElement('div');group.className='index-compare';group.setAttribute('role','group');group.setAttribute('aria-label','预览排版');
+  const buttons=[];
+  function select(value){section.dataset.indexProof=value;for(const b of buttons)b.setAttribute('aria-pressed',String(b.value===value))}
+  for(const [value,name] of [['old','原版'],['new','提案']]){
+    const b=doc.createElement('button');b.type='button';b.value=value;b.textContent=name;buttons.push(b);group.append(b);b.addEventListener('click',()=>select(value));
+  }
+  list.before(group);select('new');return true;
+}
+let observer;
+frame.addEventListener('load',()=>{observer?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});observer.observe(doc,{childList:true,subtree:true})});frame.src='../system.html#learning-input';
+</script></body></html>
