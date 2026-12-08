@@ -22,6 +22,8 @@ function install(doc) {
   style.textContent = `
     .sunrise-compare {display:none}
     @media(min-width:1000px) {
+      :root.module-view:not([data-theme="light"]) #top.hero[data-sunrise="off"] {grid-template-columns:1fr}
+      :root.module-view:not([data-theme="light"]) #top.hero[data-sunrise="off"] .cover-land {display:none}
       :root.module-view:not([data-theme="light"]) #top.hero[data-sunrise="on"] {
         grid-template-columns:minmax(340px, .86fr) minmax(0, 1.14fr);
         align-items:center; column-gap:clamp(24px,3vw,52px)
