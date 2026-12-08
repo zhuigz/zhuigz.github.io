@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>品牌与传播 · HKRR 作品自检预览</title>
+<style>html,body,iframe{display:block;width:100%;height:100%;border:0;margin:0}</style>
+</head><body>
+<iframe title="人生系统 · 品牌与传播"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+function install(doc) {
+  const market = doc.querySelector(':root.module-view #work-market');
+  if (!market) return false;
+  const term = Array.from(market.querySelectorAll('dt')).find(el => el.textContent.trim() === '品牌与传播');
+  const description = term?.nextElementSibling;
+  if (!description || description.tagName !== 'DD') return false;
+  if (description.querySelector('.hkrr-review')) return true;
+  const style = doc.createElement('style');
+  style.textContent = `
+    #work-market .hkrr-review {
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      width:fit-content;max-width:100%;box-sizing:border-box;
+      margin:16px 0 0;padding:7px 0 6px;min-height:44px;
+      border-bottom:1px solid var(--metal);color:var(--ink);
+      font:600 15px/1.5 system-ui;text-decoration:none;
+    }
+    #work-market .hkrr-review em {font:italic 1.15em Georgia,serif;letter-spacing:.035em}
+    #work-market .hkrr-review .review-arrow {color:var(--metal);font:400 1.17em/1 system-ui}
+    #work-market .hkrr-review:is(:hover,:focus-visible) {color:var(--metal)}
+    #work-market .hkrr-review:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+  `;
+  doc.head.append(style);
+  const link = doc.createElement('a');
+  link.className = 'hkrr-review';
+  link.href = 'hkrr.html#audit';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label','用 HKRR 自检作品（新标签页）');
+  link.innerHTML = '<span>用 <em>HKRR</em> 自检作品</span><span class="review-arrow" aria-hidden="true">↗</span>';
+  description.append(link);
+  return true;
+}
+let observer;
+frame.addEventListener('load', () => {
+  observer?.disconnect();
+  const doc = frame.contentDocument;
+  if (!doc || install(doc)) return;
+  observer = new MutationObserver(() => { if (install(doc)) observer.disconnect() });
+  observer.observe(doc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+});
+frame.src = '../system.html#work-market';
+</script>
+</body></html>
