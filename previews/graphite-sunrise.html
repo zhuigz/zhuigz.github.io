@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>深色首页 · 日出封面预览</title>
+<style>html,body,iframe{display:block;height:100%;width:100%;margin:0;border:0}</style>
+</head>
+<body>
+<iframe title="人生系统 · 日出封面预览"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+
+function install(doc) {
+  const hero = doc.querySelector(':root.module-view #top.hero');
+  const copy = hero?.querySelector('.cover-copy');
+  if (!copy || !hero.querySelector('.cover-land')) return false;
+  if (hero.dataset.sunrise) return true;
+
+  const style = doc.createElement('style');
+  style.textContent = `
+    .sunrise-compare {display:none}
+    @media(min-width:1000px) {
+      :root.module-view:not([data-theme="light"]) #top.hero[data-sunrise="on"] {
+        grid-template-columns:minmax(340px, .86fr) minmax(0, 1.14fr);
+        align-items:center; column-gap:clamp(24px,3vw,52px)
+      }
+      :root.module-view:not([data-theme="light"]) #top.hero[data-sunrise="on"] .cover-land {
+        display:block; width:100%; min-height:0; aspect-ratio:2.08;
+        background:url("../assets/life-system/morning-sunrise.webp") 52% 72% / cover no-repeat;
+        filter:saturate(.72) brightness(.86);
+        mask-image:linear-gradient(to right,transparent,#000 13%,#000);
+      }
+      :root.module-view:not([data-theme="light"]) #top .sunrise-compare {
+        display:inline-flex; gap:2px; padding:3px; margin-top:19px;
+        border:1px solid var(--rule); border-radius:30px
+      }
+      .sunrise-compare button {font:500 12px/1.3 system-ui;letter-spacing:.03em;
+        padding:5px 10px;color:var(--quiet);background:transparent;border:0;border-radius:20px;cursor:pointer}
+      .sunrise-compare button[aria-pressed="true"] {background:var(--raised);color:var(--ink)}
+      .sunrise-compare button:focus-visible {outline:2px solid var(--metal);outline-offset:2px}
+    }`;
+  doc.head.append(style);
+  const controls = doc.createElement('div');
+  controls.className = 'sunrise-compare';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','首页封面对比');
+  for (const [value,label] of [['off','看原版'],['on','日出封面']]) {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.dataset.cover = value;
+    button.addEventListener('click', () => select(value));
+    controls.append(button);
+  }
+  function select(value) {
+    hero.dataset.sunrise = value;
+    for (const button of controls.children)
+      button.setAttribute('aria-pressed', String(button.dataset.cover === value));
+  }
+  copy.append(controls);
+  select('on');
+  return true;
+}
+
+let observer;
+frame.addEventListener('load', () => {
+  observer?.disconnect();
+  const doc = frame.contentDocument;
+  if (!doc || install(doc)) return;
+  observer = new MutationObserver(() => {if (install(doc)) observer.disconnect()});
+  observer.observe(doc,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+});
+frame.src = '../system.html#top';
+</script>
+</body>
+</html>
