@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>人生系统 · 首页章节书签预览</title>
+<style>html,body,iframe{display:block;margin:0;border:0;width:100%;height:100%}</style></head>
+<body><iframe title="人生系统 · 首页章节书签"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+function install(doc){
+  const hub=doc.querySelector(':root.module-view #system .life-system-hub');
+  if(!hub)return false;
+  if(hub.dataset.chapterBookmarks)return true;
+  const wide=doc.defaultView.matchMedia('(min-width:1000px)');
+  const rooms=[...hub.querySelectorAll('.hub-entry')].map(card=>{
+    const original=card.getAttribute('href'),room=doc.getElementById(original.slice(1));
+    const topics=card.querySelector('.hub-entry-topics');
+    const chapters=[...room.querySelectorAll('.learn-nav a,.life-directory a')];
+    return {card,original,room,topics,chapters,initial:topics.textContent,name:card.querySelector('strong').textContent,last:null,rendered:null};
+  });
+  if(rooms.length!==3||rooms.some(item=>!item.chapters.length))return false;
+  hub.dataset.chapterBookmarks='on';
+  const style=doc.createElement('style');
+  style.textContent=`
+  .hub-entry-topics .bookmarked-topic{display:inline-block;white-space:nowrap;color:var(--ink);box-shadow:inset 0 -1px var(--metal)}
+  .hub-entry-topics .bookmark-word{color:var(--metal);font:600 11px/1 system-ui;letter-spacing:.04em;margin-inline-end:.4em}
+  `;
+  doc.head.append(style);
+  function clean(link){return link.textContent.trim().replace(/^\d+[\s·｜|.、-]*/,'').replace(/[（(].*$/,'')}
+  function sync(){
+    for(const item of rooms){
+      if(wide.matches&&!item.room.hidden){
+        const current=item.chapters.find(a=>a.getAttribute('aria-current')==='location');
+        if(current)item.last=current;
+      }
+      const last=wide.matches?item.last:null;
+      if(item.rendered===last)continue;
+      item.rendered=last;
+      if(!last){
+        item.card.setAttribute('href',item.original);
+        item.card.removeAttribute('aria-label');
+        item.topics.textContent=item.initial;
+        continue;
+      }
+      item.card.setAttribute('href',last.hash);
+      item.card.setAttribute('aria-label',item.name+'，续读'+clean(last));
+      item.topics.replaceChildren();
+      item.chapters.forEach((a,i)=>{
+        if(i)item.topics.append(' · ');
+        if(a!==last){item.topics.append(clean(a));return}
+        const mark=doc.createElement('span'),word=doc.createElement('span');
+        mark.className='bookmarked-topic';word.className='bookmark-word';word.textContent='续读';
+        mark.append(word,clean(a));item.topics.append(mark);
+      });
+    }
+  }
+  const observer=new MutationObserver(sync);
+  for(const item of rooms)observer.observe(item.room,{subtree:true,attributes:true,attributeFilter:['aria-current','hidden']});
+  wide.addEventListener('change',sync);sync();return true;
+}
+let readiness;
+frame.addEventListener('load',()=>{readiness?.disconnect();const doc=frame.contentDocument;if(!doc||install(doc))return;
+readiness=new MutationObserver(()=>{if(install(doc))readiness.disconnect()});readiness.observe(doc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})});
+frame.src='../system.html#top';
+</script></body></html>
