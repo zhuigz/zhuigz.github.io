@@ -8,7 +8,7 @@ frame.addEventListener('load', () => {
   const doc = frame.contentDocument;
   const heading = doc?.getElementById('s4-playlist');
   const list = heading?.nextElementSibling;
-  if (!list?.classList.contains('playlist') || list.dataset.edition) return;
+  if (!list?.classList.contains('playlist') || doc.querySelector('.sleeve-switch')) return;
   const first = list.querySelector('.playlist-row');
   const title = first?.querySelector('.pl-title')?.textContent.trim().replace(/^《|》$/g,'');
   if (title !== 'Normal no more') return;
@@ -44,7 +44,7 @@ frame.addEventListener('load', () => {
   sleeve.innerHTML='<div class="record-disc" aria-hidden="true"><div class="record-hub"></div></div><span class="sleeve-label">最喜欢的歌</span><span class="sleeve-name">Normal <span>no more</span></span>';
   const hub=sleeve.querySelector('.record-hub'),label=(title.toUpperCase()+' · ').repeat(2);
   Array.from(label).forEach((char,i)=>{const letter=doc.createElement('span');letter.textContent=char;letter.style.setProperty('--angle',(360*i/label.length)+'deg');hub.append(letter)});
-  first.append(sleeve);
+  if (!first.querySelector('.pl-sleeve')) first.append(sleeve);
   const controls=doc.createElement('div');controls.className='sleeve-switch';controls.setAttribute('role','group');controls.setAttribute('aria-label','歌单样式对照');list.before(controls);
   function select(value){list.dataset.edition=value;for(const btn of controls.children)btn.setAttribute('aria-pressed',String(btn.dataset.value===value))}
   for(const [value,label] of [['original','原版'],['sleeve','唱片封套']]){const btn=doc.createElement('button');btn.type='button';btn.textContent=label;btn.dataset.value=value;btn.addEventListener('click',()=>select(value));controls.append(btn)}
