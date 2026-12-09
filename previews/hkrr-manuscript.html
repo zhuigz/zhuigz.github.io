@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>HKRR · 对照审稿</title>
+<style>
+:root{color-scheme:dark;--page:#212123;--panel:#28282a;--ink:#f3efe8;--soft:#c1bbb2;--line:#54504e;--accent:#e9c496;--chip:#353332;--h:#f4bd85;--k:#a8c9f0;--r1:#efadb2;--r2:#a1d5bc}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--page:#f6f3eb;--panel:#fffcf5;--ink:#282724;--soft:#615b53;--line:#ccc5b8;--accent:#894520;--chip:#eee9df;--h:#844812;--k:#345d88;--r1:#944654;--r2:#386a56}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(24px,4.2vw,68px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1,h2,p{margin:0}h1{font:550 clamp(29px,3.3vw,46px)/1.2 Georgia,"Songti SC","SimSun",serif}h1 i{color:var(--accent);font-weight:400}h2{font-size:19px}header a,button{font:inherit}header a,.small{color:var(--soft);font-size:13px}a{color:inherit}
+.intro{margin:16px 0 26px;color:var(--soft)}.spread{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}.section-head{min-height:42px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+textarea{display:block;width:100%;min-height:390px;height:47vh;resize:vertical;padding:clamp(18px,2.3vw,32px);border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);font:18px/1.95 Georgia,"Songti SC","Microsoft YaHei",serif}
+::selection{background:#d3ae78;color:#211e19}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.record{padding:13px 0;border-top:1px solid var(--line)}.add{padding:0 0 0 2px;width:100%;border:0;background:none;color:var(--ink);display:flex;align-items:center;gap:13px;text-align:left}.glyph{min-width:41px;color:var(--tone);font:italic 32px/1 Georgia,serif}.add strong{font-size:17px}.plus{margin-left:auto;border:1px solid var(--line);border-radius:50%;width:26px;height:26px;display:grid;place-content:center;color:var(--soft)}.add:hover .plus{color:var(--tone);border-color:currentColor}.question{margin:4px 36px 0 56px;color:var(--soft);font-size:14px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0 55px;padding:4px 0 4px 12px;border-left:2px solid var(--tone);font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}li button{margin-left:auto;border:0;background:none;color:var(--soft);font-size:17px}.action{border:1px solid var(--line);border-radius:4px;background:var(--chip);color:var(--ink);padding:6px 14px}.action:disabled{opacity:.5;cursor:default}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:16px}.privacy{margin-top:9px}.status{color:var(--accent);font-size:14px;min-height:22px;margin-top:8px}#fallback{min-height:100px;height:120px;font-size:14px}[hidden]{display:none!important}
+@media(max-width:780px){main{padding:24px 18px}.spread{grid-template-columns:1fr;gap:18px}textarea{min-height:190px;height:32vh}.intro{font-size:14px}header a{white-space:nowrap}}
+</style></head>
+<body><main>
+<header><h1><i>HKRR</i> · 对照审稿</h1><a href="../hkrr.html#audit" target="_blank" rel="noopener">打开完整自检 ↗</a></header>
+<p class="intro">在原稿中选中一句话，再点右侧的维度，把它收进审稿摘记。</p>
+<div class="spread">
+<section><div class="section-head"><h2><label for="draft">原稿</label></h2><span class="small">已放入示例，可直接替换</span></div>
+<textarea id="draft" spellcheck="false" autocomplete="off">剪第一条口播时，我把开头那句「今天想聊聊」听了十几遍。最后删掉它，视频反而像是从第一秒就开始了。
+
+后来再改稿，我多问自己一句：如果直接从第二句讲，观众会错过什么？
+
+有时候我舍不得删的，只是自己好不容易写出来的那句话。</textarea><p class="small privacy">原稿与摘记仅保留在当前页面，刷新即清空。</p></section>
+<section aria-labelledby="evidence"><div class="section-head"><h2 id="evidence">四维摘记</h2></div><div id="rows"></div>
+<footer><span class="small" id="total">0 条摘记</span><button id="copy" class="action" disabled>复制摘记</button></footer><p class="status" id="status" role="status"></p><textarea id="fallback" aria-label="可手动复制的摘记" readonly hidden></textarea></section>
+</div></main>
+<script>
+const draft=document.getElementById('draft'), rows=document.getElementById('rows'), copy=document.getElementById('copy'), status=document.getElementById('status'), fallback=document.getElementById('fallback');
+const dimensions=[
+ ['H','快乐','哪里让人觉得有趣、畅快，或松了一口气？','--h'],
+ ['K','知识','读者能从哪句话带走一个判断或方法？','--k'],
+ ['R₁','共鸣','哪一句说准了读者的处境或感受？','--r1'],
+ ['R₂','节奏','哪里推进得顺，哪里重复、跳跃或卡住了？','--r2']
+];
+function update(){const n=rows.querySelectorAll('li').length;document.getElementById('total').textContent=n+' 条摘记';copy.disabled=!n;fallback.hidden=true}
+for(const [key,name,question,color] of dimensions){
+ const section=document.createElement('div');section.className='record';section.style.setProperty('--tone','var('+color+')');section.dataset.dimension=key+' · '+name;
+ section.innerHTML='<button class="add" type="button"><span class="glyph"></span><strong></strong><span class="plus" aria-hidden="true">＋</span></button><p class="question"></p><ul></ul>';
+ const button=section.querySelector('.add'),list=section.querySelector('ul');
+ section.querySelector('.glyph').textContent=key;section.querySelector('strong').textContent=name;section.querySelector('.question').textContent=question;
+ button.setAttribute('aria-label','将选中的原文记入'+name);
+ button.addEventListener('click',()=>{
+   const excerpt=draft.value.slice(draft.selectionStart,draft.selectionEnd).trim();
+   if(!excerpt){status.textContent='请先在原稿里选中一句话。';draft.focus();return}
+   if([...list.querySelectorAll('li span')].some(span=>span.textContent===excerpt)){status.textContent='这句话已经记在「'+name+'」里。';return}
+   const li=document.createElement('li'),quote=document.createElement('span'),remove=document.createElement('button');
+   quote.textContent=excerpt;remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','移除这条'+name+'摘记');
+   remove.addEventListener('click',()=>{li.remove();update();button.focus();status.textContent='已移除这条摘记。'});
+   li.append(quote,remove);list.append(li);update();status.textContent='已记入「'+name+'」。';
+ });
+ rows.append(section);
+}
+copy.addEventListener('click',async()=>{
+ const blocks=[...rows.children].filter(section=>section.querySelector('li')).map(section=>section.dataset.dimension+'\n'+[...section.querySelectorAll('li span')].map(s=>'• '+s.textContent).join('\n'));
+ const text='HKRR · 审稿摘记\n\n'+blocks.join('\n\n');
+ try{await navigator.clipboard.writeText(text);status.textContent='摘记已复制。'}catch{fallback.hidden=false;fallback.value=text;fallback.focus();fallback.select();status.textContent='摘记已选中，可以手动复制。'}
+});
+</script></body></html>
