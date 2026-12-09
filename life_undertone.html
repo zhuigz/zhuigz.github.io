@@ -1430,6 +1430,30 @@ h3.subsection-label:focus-visible { outline: 2px solid var(--sc); outline-offset
 #s2 .quotes-portal .chip:focus-visible{outline:2px solid var(--sc);outline-offset:5px}
 @media(max-width:560px){#s2 .quotes-portal{align-items:flex-start;flex-direction:column;margin-bottom:20px}}
 </style>
+<style id="favorite-track-sleeve">
+    .pl-sleeve{display:none}
+    .playlist[data-edition="sleeve"]{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:repeat(4,minmax(58px,auto));background:#1b1719;border:1px solid #4a3836;border-radius:9px;overflow:hidden}
+    .playlist[data-edition="sleeve"]>.playlist-row{border:0;border-bottom:1px solid #403538;margin:0;padding:13px clamp(17px,2.6vw,38px);gap:16px;transition:none;background:transparent}
+    .playlist[data-edition="sleeve"]>.playlist-row:last-child{border:0}
+    .playlist[data-edition="sleeve"] .pl-idx{color:#d89985;font:500 12px/1.5 ui-monospace,monospace}
+    .playlist[data-edition="sleeve"] .pl-title{font-size:clamp(16px,1.45vw,22px);color:#efe5de}
+    .playlist[data-edition="sleeve"] .pl-note,.playlist[data-edition="sleeve"]>.playlist-row:first-child>:not(.pl-sleeve){display:none}
+    .playlist[data-edition="sleeve"]>.playlist-row:first-child{grid-row:1 / span 4;display:block;padding:0;border:0;min-width:0}
+    .playlist[data-edition="sleeve"] .pl-sleeve{height:100%;min-height:252px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;isolation:isolate;position:relative;overflow:hidden;padding:28px clamp(20px,2.8vw,42px);background:linear-gradient(100deg,#f2d8bd 0%,#e7b59a 55%,#d59581 100%);color:#302123}
+    .pl-sleeve .sleeve-label{position:relative;margin-bottom:22px;font:600 13px/1.4 system-ui;color:#56332f;letter-spacing:.1em}
+    .pl-sleeve .sleeve-name{position:relative;max-width:65%;font:italic 500 clamp(46px,4.9vw,77px)/.92 Georgia,"Times New Roman",serif;letter-spacing:-.065em;color:#302123}
+    .sleeve-name span{display:block}
+    .record-disc{position:absolute;z-index:-1;right:-18%;top:50%;height:125%;aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;box-shadow:-3px 2px 8px #2a171a40;
+      background:repeating-radial-gradient(circle,transparent 0 2px,#ccafa018 2.5px 3px,transparent 3.5px 5px),conic-gradient(from -25deg,#171619,#484142 40deg,#151417 85deg,#262326 160deg,#53494a 210deg,#171619 245deg,#201e20 322deg,#171619)}
+    .record-hub{width:32%;aspect-ratio:1;position:relative;border-radius:50%;background:#b66959;color:#221b1c;box-shadow:0 0 0 2px #211d1e;transform:rotate(-18deg)}
+    .record-hub::after{content:"";position:absolute;inset:46%;border-radius:50%;background:#211c1d}
+    .record-hub span{position:absolute;left:50%;top:50%;width:1em;height:1em;margin:-.5em;text-align:center;font:700 clamp(7px,.62vw,10px)/1 ui-monospace,monospace;transform:rotate(var(--angle)) translateY(-3.1em)}
+    @media(min-width:801px) and (hover:hover) and (prefers-reduced-motion:no-preference){.record-hub{transition:transform .85s ease-out}.pl-sleeve:hover .record-hub{transform:rotate(12deg)}}
+    @media(max-width:1050px){.record-disc{right:-26%}.pl-sleeve .sleeve-name{font-size:clamp(44px,5.5vw,60px)}}
+    @media(max-width:800px){.playlist[data-edition="sleeve"]{grid-template-columns:1fr;grid-template-rows:auto}.playlist[data-edition="sleeve"]>.playlist-row:first-child{grid-row:auto}.playlist[data-edition="sleeve"] .pl-sleeve{min-height:185px}.record-disc{height:123%;right:-6%}.pl-sleeve .sleeve-name{font-size:51px}}
+    @media(max-width:440px){.record-disc{right:-30%}.pl-sleeve .sleeve-name{font-size:44px}}
+  
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -2273,11 +2297,12 @@ h3.subsection-label:focus-visible { outline: 2px solid var(--sc); outline-offset
 
   <div class="reveal">
     <h3 id="s4-playlist" tabindex="-1" class="subsection-label">音乐 · 歌单 <small>PLAYLIST · 5</small></h3>
-    <div class="playlist">
+    <div class="playlist" data-edition="sleeve">
       <div class="playlist-row">
         <span class="pl-idx">01</span>
         <span class="pl-note" aria-hidden="true">♪</span>
         <span class="pl-title">《Normal no more》</span>
+        <div class="pl-sleeve"><div class="record-disc" aria-hidden="true"><div class="record-hub"><span style="--angle:0deg">N</span><span style="--angle:11.25deg">O</span><span style="--angle:22.5deg">R</span><span style="--angle:33.75deg">M</span><span style="--angle:45deg">A</span><span style="--angle:56.25deg">L</span><span style="--angle:67.5deg"> </span><span style="--angle:78.75deg">N</span><span style="--angle:90deg">O</span><span style="--angle:101.25deg"> </span><span style="--angle:112.5deg">M</span><span style="--angle:123.75deg">O</span><span style="--angle:135deg">R</span><span style="--angle:146.25deg">E</span><span style="--angle:157.5deg"> </span><span style="--angle:168.75deg">·</span><span style="--angle:180deg"> </span><span style="--angle:191.25deg">N</span><span style="--angle:202.5deg">O</span><span style="--angle:213.75deg">R</span><span style="--angle:225deg">M</span><span style="--angle:236.25deg">A</span><span style="--angle:247.5deg">L</span><span style="--angle:258.75deg"> </span><span style="--angle:270deg">N</span><span style="--angle:281.25deg">O</span><span style="--angle:292.5deg"> </span><span style="--angle:303.75deg">M</span><span style="--angle:315deg">O</span><span style="--angle:326.25deg">R</span><span style="--angle:337.5deg">E</span><span style="--angle:348.75deg"> </span><span style="--angle:360deg">·</span><span style="--angle:371.25deg"> </span></div></div><span class="sleeve-label">最喜欢的歌</span><span class="sleeve-name">Normal <span>no more</span></span></div>
       </div>
       <div class="playlist-row">
         <span class="pl-idx">02</span>
