@@ -2677,7 +2677,8 @@ body.page-inactive *, body.page-inactive *::before, body.page-inactive *::after 
           </div>
         </div>
 
-        <figure class="rhythm-clock">
+        <div id="rhythm-clock" tabindex="-1" style="scroll-margin-top:96px">
+          <figure class="rhythm-clock">
           <svg viewBox="0 0 320 320" role="img" aria-labelledby="clockTitle clockDesc">
             <title id="clockTitle">把两分钟的视频展开为一圈</title>
             <desc id="clockDesc">顺时针：顶部开头零秒，右侧三十秒为四分之一，下方六十秒为一半，左侧九十秒为四分之三，回到顶部为一百二十秒结束。</desc>
@@ -2701,6 +2702,236 @@ body.page-inactive *, body.page-inactive *::before, body.page-inactive *::after 
             <p class="clock-note">以上是 HKRR 的复看示意，不是原视频的脚本；三个类型不必各占一个刻度，结尾另看是否收住开头的承诺。</p>
           </figcaption>
         </figure>
+          <template>
+            <style>
+:host{color-scheme:dark;--pap-0:#f5f2e9;--pap-1:#d9d9d3;--pap-2:#a7aaa9;--pap-6:#293333;--ink-2:#101517;--r2:#78ebbf;--gold:#f4c484;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--rule:1px solid #fff2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:host{font:15px/1.6 var(--sans);color:var(--pap-0);display:block;margin:44px auto 12px;max-width:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;transition:color .16s,background .16s}button:hover{color:var(--r2)}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.intro{display:flex;align-items:baseline;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+h4,h5,p,figure{margin:0}
+h4{font:600 clamp(31px,3.1vw,47px)/1.27 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.035em}
+.intro p{color:var(--pap-2);font-size:15px}
+.deck{border:var(--rule);border-radius:20px;overflow:hidden;background:#111416;display:grid;grid-template-columns:minmax(0,1fr) minmax(425px,1.08fr)}
+.stage{display:grid;place-items:center;position:relative;padding:22px 16px;isolation:isolate;min-width:0;background:radial-gradient(ellipse at center,#193a3555 0,transparent 68%),linear-gradient(135deg,#111c1b,#0b1215);border-right:var(--rule)}
+.stage:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.28;background:radial-gradient(#72928d77 .8px,transparent 1px) 0 0/15px 15px;mask-image:radial-gradient(ellipse,transparent 35%,black 100%)}
+#dial{width:min(100%,465px);position:relative;aspect-ratio:1;container-type:inline-size}
+#dial svg{display:block;width:100%;overflow:visible}
+#arm{transform-origin:220px 220px;transition:transform .48s cubic-bezier(.2,.72,.17,1)}
+#arc{transition:stroke-dashoffset .48s ease}
+#readout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;font-variant-numeric:tabular-nums}
+#readout small{font-size:clamp(12px,3.2cqw,15px);color:#add1c3;letter-spacing:.12em}
+#readout b{font:400 clamp(24px,11.5cqw,53px)/1.35 var(--mono);letter-spacing:-.08em;padding-right:.08em}
+#readout b.long{font-size:7.7cqw}
+#readout span{font:400 3.25cqw var(--mono);color:var(--r2);letter-spacing:.03em}
+.point{position:absolute;display:grid;place-items:center;min-height:44px;min-width:15%;font:500 clamp(11px,3.55cqw,16px)/1.1 var(--mono);color:#d5dbd8;padding:4px 0;gap:2px}
+.point small{font:400 clamp(10px,2.7cqw,13px)/1.2 var(--sans);color:#94a8a5}
+.point[aria-pressed=true],.point[aria-pressed=true] small{color:var(--r2)}
+.point.top{top:0;left:50%;transform:translateX(-50%)}
+.point.right{top:50%;right:0;transform:translateY(-50%);padding-left:4px}
+.point.bottom{left:50%;bottom:0;transform:translateX(-50%)}
+.point.left{top:50%;left:0;transform:translateY(-50%);padding-right:4px}
+.point.dense{font-size:clamp(10px,2.75cqw,14px)}
+#player{width:100%;min-width:0}
+video{display:block;width:100%;max-height:490px;background:black;border-radius:8px}
+#filebar{display:flex;font-size:13px;align-items:center;gap:15px;justify-content:space-between;color:var(--pap-2);margin-top:12px}
+#filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#close{flex-shrink:0;color:var(--r2);padding:7px}
+.panel{padding:clamp(25px,3.2vw,48px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.label{font-size:14px;font-weight:550;letter-spacing:.05em;color:var(--pap-1)}
+.duration{justify-content:space-between;gap:12px;margin:12px 0 24px}
+#entry{display:flex;gap:7px;align-items:baseline;color:var(--pap-2);font-size:13px}
+input[type=number]{width:3ch;font:500 25px/1.3 var(--mono);background:#080c0e;border:1px solid #36413e;border-radius:6px;color:var(--pap-0);padding:5px 4px;text-align:center;box-sizing:content-box;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input:disabled{opacity:.75}
+.presets{gap:4px}
+.presets button{font:14px var(--mono);padding:9px;border-radius:5px;color:#a6afae;border:1px solid #ffffff15}
+.presets button:is(:hover,[aria-pressed=true]){color:var(--r2);background:#76f4ba13;border-color:#76f4ba55}
+.marks{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));margin:12px 0 20px;border:var(--rule);border-radius:9px;overflow:hidden}
+.marks button{display:flex;flex-direction:column;align-items:center;gap:6px;color:#c6cdcb;padding:12px 0;border-right:var(--rule);font:500 clamp(13px,1.16vw,18px)/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.marks button.dense{font-size:clamp(11px,.95vw,15px)}
+.marks button:last-child{border-right:0}
+.marks button small{font:12px/1.4 var(--sans);color:#9ba4a3}
+.marks button[aria-pressed=true],.marks button:hover{background:#78ebbf15;color:var(--r2)}
+.marks button[aria-pressed=true]{box-shadow:inset 0 -2px var(--r2)}
+.marks button[aria-pressed=true] small{color:var(--r2)}
+.marks button:focus-visible{outline-offset:-3px}
+.tip{border-left:2px solid var(--gold);padding:0 0 0 15px;margin-bottom:24px}
+.tip h5{font-weight:520;font-size:18px;line-height:1.5}
+.tip p{font-size:14px;line-height:1.75;color:var(--pap-2);margin-top:5px}
+.actions{gap:10px;border-top:var(--rule);padding-top:22px}
+.actions button{min-height:44px;border:1px solid #ffffff32;padding:9px 17px;border-radius:7px;font-weight:550;font-size:14px}
+#pick{background:var(--r2);color:#0a2520;border-color:transparent;display:flex;align-items:center;gap:8px}
+#pick:hover{background:#a3f5d7}
+#pick svg{width:17px;height:17px}
+#note{margin-top:11px;font-size:13px;color:#99a5a0}
+#note.problem{color:#ffbf80}
+#fallback{width:100%;height:100px;background:#121819;color:#ebfff6;padding:10px;border:var(--rule)}
+@media(max-width:890px){.deck{grid-template-columns:1fr}.stage{padding:8px 18px;border-right:0;border-bottom:var(--rule)}#dial{width:min(100%,355px)}.panel{padding:22px}.intro{gap:8px;display:block}.intro p{margin-top:9px;font-size:14px}}
+@media(max-width:540px){.intro{margin-bottom:16px}.stage{padding:8px}#dial{width:min(100%,305px)}.panel{padding:17px 14px}.duration{gap:10px;margin:7px 0 17px}.presets{gap:4px}.presets button{font-size:12px;padding:8px}input[type=number]{font-size:20px;width:2.6ch}#entry{gap:3px}.marks button{font-size:14px;gap:4px;padding:9px 0}.marks button.dense{font-size:11px;letter-spacing:-.06em}.tip h5{font-size:17px}.tip{padding-left:12px;margin-bottom:18px}.actions{padding-top:16px}.actions button{padding:8px 12px}.point.top{top:-5px}.point.bottom{bottom:-5px}.footer{font-size:13px}}
+@media(max-width:380px){.presets button{padding:7px 5px}.actions{gap:6px}.actions button{font-size:13px;padding:8px 9px}.marks button.dense{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:450px){.marks button.dense{font-size:10px}.panel{padding:16px 10px}.marks button{font-size:12px}.actions{gap:6px}.actions button{padding:8px;font-size:13px}.point.dense{font-size:9px}.point.left,.point.right{padding-inline:0}.intro h4{font-size:27px}}</style>
+            <div class="intro"><h4>节奏复看时钟</h4><p id="lead">把整条视频展开成一圈，看看观众为什么愿意继续看。</p></div>
+<div id="new" class="deck">
+<div class="stage">
+<div id="dial" role="group" aria-label="按顺时针方向选择复看位置">
+<svg viewBox="0 0 440 440" aria-hidden="true">
+<defs>
+<radialGradient id="face"><stop offset="0" stop-color="#172f2d"/><stop offset=".82" stop-color="#122624"/><stop offset="1" stop-color="#0a191b"/></radialGradient>
+<linearGradient id="sweep" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#47cab0"/><stop offset="1" stop-color="#bbf9ce"/></linearGradient>
+<radialGradient id="spot"><stop stop-color="#85ffc3" stop-opacity=".6"/><stop offset="1" stop-color="#78ebbf" stop-opacity="0"/></radialGradient></defs>
+<circle cx="220" cy="220" r="137" fill="url(#face)" stroke="#79bca632"/>
+<circle cx="220" cy="220" r="85" fill="none" stroke="#73dbb52b" stroke-dasharray="2 5"/>
+<circle cx="220" cy="220" r="95" fill="none" stroke="#73dbb51f"/>
+<g id="ticks"></g>
+<circle cx="220" cy="220" r="133" fill="none" stroke="#29403c" stroke-width="4"/>
+<circle id="arc" cx="220" cy="220" r="133" fill="none" stroke="url(#sweep)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="75" transform="rotate(-90 220 220)"/>
+<g id="studs"></g>
+<g id="arm" style="transform:rotate(90deg)"><path d="M220 87V122" stroke="#f5daa2" stroke-width="1.6"/><path d="M215 118L220 127 225 118Z" fill="#ffd188"/><circle cx="220" cy="87" r="23" fill="url(#spot)"/><circle cx="220" cy="87" r="7" fill="#90f9cd" stroke="#0b2422" stroke-width="2"/></g>
+</svg>
+<div id="readout"><small>视频总时长</small><b id="total">2:00</b><span id="fraction">25% · 0:30</span></div>
+<button class="point top" data-i="0"></button><button class="point right" data-i="1"></button><button class="point bottom" data-i="2"></button><button class="point left" data-i="3"></button>
+</div>
+<div id="player" hidden><video id="video" preload="metadata" playsinline controls aria-label="本地视频"></video><div id="filebar"><span id="filename"></span><button id="close">移除视频 · 返回时钟</button></div></div>
+</div>
+<section class="panel" aria-label="复看设置">
+<div id="manual">
+<div class="label" id="durationLabel">视频时长</div>
+<div class="row duration">
+<div id="entry" role="group" aria-labelledby="durationLabel"><input type="number" min="0" max="999" step="1" aria-label="分钟" id="min" inputmode="numeric" value="2">分<input type="number" min="0" max="59" step="1" aria-label="秒" id="sec" inputmode="numeric" value="00">秒</div>
+<div class="row presets" role="group" aria-label="常用时长"><button data-time="60">1:00</button><button data-time="120">2:00</button><button data-time="180">3:00</button></div>
+</div>
+</div>
+<div class="label" id="markTitle">选择复看位置</div>
+<div class="marks" role="group" aria-labelledby="markTitle"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button><button data-i="3"></button><button data-i="4"></button></div>
+<div class="tip" aria-live="polite"><h5 id="question"></h5><p id="hint"></p></div>
+<div class="row actions">
+<input type="file" id="file" accept="video/*" hidden>
+<button id="pick"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2"/><path fill="currentColor" stroke="none" d="M8 6.6L13.5 10 8 13.4Z"/></svg><span>选择本地视频</span></button>
+<button id="copy">复制复看清单</button></div>
+<p id="note" role="status"></p>
+<textarea id="fallback" aria-label="复看清单" readonly hidden></textarea>
+</section>
+</div>
+
+          </template>
+        </div>
+        <script>
+        (function mountRhythmClock(){
+          const host = document.getElementById('rhythm-clock');
+          if (!host.attachShadow) return;
+          const clock = document.createElement('div');
+          const root = clock.attachShadow({mode:'open'});
+          root.append(host.querySelector('template').content.cloneNode(true));
+          'use strict';
+const $=id=>root.getElementById(id);
+const spots=['开头','25%','50%','75%','结尾'];
+const prompts=[
+ ['观众为什么要留下来？','听完第一句，能说出这条视频和自己有什么关系吗？'],
+ ['这里比开头多了什么？','留意刚出现的例子、事实或细节。删掉这段，观众会少懂什么？'],
+ ['观众还跟得上吗？','回听前后两句。如果中间少了一步推理，给它留点时间。'],
+ ['此刻还有什么值得期待？','找找还没解开的疑问。如果结论已经说完，试试把结尾提前。'],
+ ['开头的承诺兑现了吗？','用一句话说出看完能带走什么，再听听最后一句是否值得保留。']
+];
+let duration=120, selected=1, objectURL='',manualTime=120,ready=false,valid=true;
+const media=$('video');
+const fmt=seconds=>{
+ const ticks=Math.round(seconds*100),min=Math.floor(ticks/6000),sec=Math.floor(ticks/100)%60,sub=ticks%100;
+ return min+':'+String(sec).padStart(2,'0')+(sub?'.'+String(sub).padStart(2,'0').replace(/0$/,''):'');
+};
+const timeAt=i=>duration*i/4;
+const range=n=>Array.from({length:n},(_,i)=>i);
+$('ticks').innerHTML=range(120).map(i=>'<path transform="rotate('+i*3+' 220 220)" d="M220 97v'+(i%5?6:14)+'" stroke="'+(i%5?'#42665f':'#93b7a9')+'" stroke-width="'+(i%5?1:1.6)+'"/>').join('');
+$('studs').innerHTML=range(4).map(i=>'<circle transform="rotate('+i*90+' 220 220)" cx="220" cy="87" r="5" fill="#a4dfc7" stroke="#142723" stroke-width="2"/>').join('');
+const note=(msg,err=false)=>{$('note').textContent=msg;$('note').classList.toggle('problem',err)};
+function paint(){
+ $('fallback').hidden=true;
+ $('total').textContent=fmt(duration);
+ $('total').classList.toggle('long',fmt(duration).length>5);
+ $('fraction').textContent=spots[selected]+' · '+fmt(timeAt(selected));
+ $('arm').style.transform='rotate('+(90*selected)+'deg)';
+ $('arc').setAttribute('stroke-dashoffset',100-25*selected);
+ $('arc').style.opacity=selected?1:0;
+ $('question').textContent=prompts[selected][0];
+ $('hint').textContent=prompts[selected][1];
+ root.querySelectorAll('[data-i]').forEach(b=>{
+   const i=Number(b.dataset.i),stamp=fmt(timeAt(i));
+   b.innerHTML='<small>'+spots[i]+'</small><span>'+stamp+'</span>';
+   b.setAttribute('aria-pressed',String(i===selected));
+   b.classList.toggle('dense',stamp.length>5);
+   b.setAttribute('aria-label',spots[i]+' '+stamp);
+ });
+ root.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.time)===duration)));
+ $('markTitle').textContent=ready?'点击时间跳转 · 全片 '+fmt(duration):'选择复看位置';
+ note(ready?(selected===4?'从最后三秒开始复看，点击播放即可。':'视频仅在本机读取。点击时间可定位，按播放继续。'):'也可以只填时长。选择视频后在本机播放，不会上传。');
+}
+function setValid(ok){
+ valid=ok;
+ $('copy').disabled=!ok;
+ root.querySelectorAll('[data-i]').forEach(b=>b.disabled=!ok);
+}
+function read(){
+ const m=$('min').valueAsNumber,s=$('sec').valueAsNumber;
+ const ok=Number.isInteger(m)&&Number.isInteger(s)&&m>=0&&m<=999&&s>=0&&s<=59&&m*60+s>0;
+ setValid(ok);
+ if(!ok){$('fallback').hidden=true;note('请填入有效时长，分钟为 0 至 999，秒为 0 至 59。刻度暂时保留上次结果。',true);return}
+ manualTime=duration=m*60+s;paint();
+}
+function jump(i){
+ if(!valid)return;
+ selected=i;paint();
+ if(ready){media.pause();media.currentTime=i===4?Math.max(0,duration-3):timeAt(i)}
+}
+for(const id of ['min','sec']){
+ $(id).addEventListener('input',read);
+ $(id).addEventListener('focus',()=>$(id).select());
+ $(id).addEventListener('blur',()=>{if(valid&&id==='sec')$('sec').value=String(Math.floor(duration%60)).padStart(2,'0')});
+}
+root.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{$('min').value=b.dataset.time/60;$('sec').value='00';read()});
+root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>jump(Number(b.dataset.i)));
+function release(){
+ ready=false;media.pause();media.removeAttribute('src');media.load();
+ if(objectURL)URL.revokeObjectURL(objectURL);
+ objectURL='';$('filename').textContent='';$('file').value='';
+}
+function mode(on){
+ $('player').hidden=!on;$('dial').hidden=on;$('manual').hidden=on;
+ $('pick').querySelector('span').textContent=on?'更换视频':'选择本地视频';
+}
+function closeFilm(){
+ release();mode(false);$('min').value=Math.floor(manualTime/60);$('sec').value=String(manualTime%60).padStart(2,'0');read();
+}
+function fail(){
+ closeFilm();note('无法播放这个文件。可以更换视频，或直接填写时长。',true);
+}
+$('file').onchange=()=>{
+ const file=$('file').files[0];if(!file)return;
+ release();setValid(false);mode(true);$('filename').textContent=file.name;
+ note('正在本机读取视频时长…');
+ try{objectURL=URL.createObjectURL(file);media.src=objectURL}catch(e){fail()}
+};
+media.addEventListener('error',()=>{if(objectURL&&media.error)fail()});
+media.addEventListener('loadedmetadata',()=>{
+ if(!objectURL||media.currentSrc!==objectURL)return;
+ if(!(media.duration>0&&Number.isFinite(media.duration)))return fail();
+ ready=true;duration=media.duration;setValid(true);jump(0)
+});
+$('pick').onclick=()=>$('file').click();
+$('close').onclick=()=>{closeFilm();$('pick').focus()};
+$('copy').onclick=async()=>{
+ if(!valid)return;
+ const content=['HKRR · 节奏复看　'+fmt(duration),...spots.map((name,i)=>'□ '+fmt(timeAt(i))+'  '+name+'　'+prompts[i][0])].join('\n');
+ try{await navigator.clipboard.writeText(content);note('已复制 5 个时间点和复看问题。')}
+ catch(e){$('fallback').hidden=false;$('fallback').value=content;$('fallback').select();note('已选中复看清单，可手动复制。')}
+};
+paint();
+          host.replaceChildren(clock);
+        })();
+        </script>
 
         <div class="medium-check" aria-label="文章与口播的检查对照">
           <div><h4>文章 · Read</h4><p>每一段推进了什么？检查段落衔接、长短变化，以及读者需要停下来消化的位置。</p></div>
