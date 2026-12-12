@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>人生系统 · 三版首页对照</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#212123;color:#f4f0ea;font:14px/1.4 system-ui,"Microsoft YaHei",sans-serif}
+iframe{display:block;width:100%;border:0;flex:1;min-height:0}
+[hidden]{display:none!important}
+aside{--line:#464447;--ink:#f6f1e8;--muted:#c4bfba;--active:#f0d3ae;--contrast:#29221d;display:flex;align-items:center;justify-content:center;gap:15px;min-height:50px;background:#1a1a1c;color:var(--ink);border-top:1px solid var(--line);padding:6px 10px}
+aside.light{--line:#d9d2c6;--ink:#272521;--muted:#5e5549;--active:#723b28;--contrast:#fffdf6;background:#f3efe7}
+button{font:inherit;border:1px solid transparent;color:var(--muted);background:none;padding:6px 14px;cursor:pointer;border-radius:5px}
+button:hover{border-color:var(--line);color:var(--ink)}
+button[aria-pressed=true]{background:var(--active);color:var(--contrast);font-weight:600}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+[role=group]{display:flex;align-items:center;gap:4px}
+#bar-label{font-size:12px;letter-spacing:.12em;color:var(--muted);padding-right:17px;border-right:1px solid var(--line)}
+@media(max-width:640px){#bar-label{display:none}aside{min-height:47px;gap:0}button{font-size:12px;padding:7px 8px}[role=group]{gap:2px}}
+</style>
+</head>
+<body>
+<iframe title="人生系统 · 首页预览"></iframe>
+<aside id="bar" hidden>
+  <span id="bar-label">首页对照</span>
+  <div role="group" aria-label="选择首页设计">
+    <button data-choice="a">A　晨曦</button>
+    <button data-choice="b">B　私人年鉴</button>
+    <button data-choice="c">C　光影</button>
+    <button data-choice="live">现版</button>
+  </div>
+</aside>
+<template id="layout">
+  <main id="folio">
+    <section class="opening">
+      <div class="vista" aria-hidden="true"><div class="rays"></div></div>
+      <div class="copy">
+        <div class="edition"></div>
+        <h1 class="declaration"></h1>
+        <p class="signature"></p>
+      </div>
+    </section>
+    <div class="contents"></div>
+    <div class="colophon"><span></span><i></i></div>
+  </main>
+</template>
+<template id="style">
+<style>
+#folio{display:none}
+:root[data-cover] body[data-module-open=false] :is(#top.hero,.container,footer.footer){display:none!important}
+:root[data-cover] body[data-module-open=false] #folio{
+  --measure:min(88vw,1472px);--gap:clamp(20px,3vw,54px);--type:"Noto Serif SC","Songti SC",SimSun,serif;
+  --text:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--fine:#504d4a;--soft:#c8c3bb;
+  --tint:#e7c497;--nav-h:var(--module-nav-offset,64px);
+  width:var(--measure);margin:0 auto;display:grid;position:relative;isolation:isolate;align-content:start;
+  padding:calc(var(--nav-h) + clamp(20px,3.6vh,44px)) 0 20px;line-height:1.5;text-align:left;
+  color:var(--ink);font-family:var(--text);box-sizing:border-box
+}
+:root[data-cover][data-theme=light] body[data-module-open=false] #folio{--fine:#d6cdbf;--soft:#5f574e;--tint:#944222}
+:root[data-cover] body[data-module-open=false] .nav{padding-inline:max(6vw,calc((100vw - 1472px)/2));background:var(--paper)}
+:root[data-cover] body[data-module-open=false] .nav .nav-logo{font:650 19px/1.45 "Noto Serif SC","Songti SC",SimSun,serif}
+#folio *{box-sizing:border-box}
+#folio :is(p,h1){padding:0;margin:0;text-align:left;max-width:none}
+#folio .opening{position:relative;isolation:isolate;display:flex;align-items:center}
+#folio .vista{position:absolute;inset:0;z-index:-1;background:url("assets/life-system/morning-sunrise.webp") 52% 64% / cover no-repeat}
+#folio .edition{display:flex;gap:16px;align-items:center;color:var(--tint);font:italic clamp(18px,1.48vw,25px)/1.15 Georgia,serif}
+#folio .edition:before{content:"";height:1px;width:38px;background:currentColor}
+#folio .declaration{color:var(--ink);letter-spacing:.016em;font:550 clamp(52px,5vw,86px)/1.28 var(--type);margin:clamp(16px,3.2vh,38px) 0 clamp(22px,4vh,46px)}
+#folio .declaration span{white-space:nowrap}
+#folio .signature{color:var(--soft);font:400 15px/1.5 var(--text);letter-spacing:.1em;display:flex;align-items:center;gap:13px}
+#folio .signature i{display:inline-block;width:23px;height:1px;background:var(--fine)}
+#folio .contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(24px,4vh,48px)}
+#folio .hub-entry{--entry-gold:var(--tint);padding:clamp(15px,2.35vh,30px) 0;gap:13px 6px;min-height:0;border:0;border-radius:0;border-top:1px solid var(--fine);background:none;font-family:var(--text)}
+#folio .hub-entry-label{gap:13px}
+#folio .hub-entry-label strong{font:600 clamp(27px,2.4vw,44px)/1.25 var(--type);letter-spacing:.02em}
+#folio .hub-entry-label em{font:italic 18px Georgia,serif;color:var(--tint)}
+#folio .hub-entry-topics{font:400 clamp(13px,1.08vw,17px)/1.55 var(--text);letter-spacing:.03em;word-spacing:.18em;color:var(--soft)}
+#folio .hub-entry-arrow{font:400 26px/1.15 Arial,sans-serif}
+#folio .colophon{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--fine);padding:clamp(13px,2.2vh,24px) 0 0;margin-top:clamp(12px,2vh,28px);font:400 14px/1.6 var(--type);letter-spacing:.065em;color:var(--quiet)}
+#folio .colophon i{font:italic 14px Georgia,serif;letter-spacing:.03em}
+:root[data-cover=a] #folio .opening{min-height:clamp(320px,53vh,552px)}
+:root[data-cover=a] #folio .declaration span{display:block}
+:root[data-cover=a]:not([data-theme=light]) #folio .declaration span:last-child{color:var(--tint)}
+:root[data-cover=a] #folio .vista{left:27%;mask-image:linear-gradient(to right,transparent,#0001 5%,#0007 17%,#000e 36%,#000 52%);filter:saturate(.88)}
+:root[data-cover=a][data-theme=light] #folio .vista{left:43%;mask-image:none;filter:none}
+:root:is([data-cover=a],[data-cover=b]) #folio .hub-entry:before,
+:root:is([data-cover=a],[data-cover=b]) #folio .hub-entry:after{inset:-1px 0 auto;height:2px;border:0;background:radial-gradient(ellipse 130px 2px at var(--spot-x,50%) 50%,var(--tint),transparent);mask-image:none}
+:root:is([data-cover=a],[data-cover=b]) #folio .hub-entry:after{filter:blur(3px);box-shadow:none}
+:root[data-cover=b] body[data-module-open=false] #folio{grid-template-columns:1.24fr 1fr;grid-template-areas:"heading heading" "plate index" "foot foot";column-gap:clamp(38px,5.5vw,100px);padding-top:calc(var(--nav-h) + clamp(20px,3.5vh,42px))}
+#folio .mast{display:none}
+:root[data-cover=b] #folio .mast{display:flex;grid-area:heading;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:2px solid currentColor;padding:0 0 clamp(14px,2.35vh,28px);margin-bottom:clamp(22px,3.5vh,44px)}
+#folio .mast strong{font:600 clamp(53px,5.5vw,104px)/1.13 var(--type);letter-spacing:.055em}
+#folio .mast em{font:italic clamp(28px,3.2vw,64px)/1 Georgia,serif;letter-spacing:-.045em;color:var(--tint)}
+:root[data-cover=b] #folio .opening{grid-area:plate;display:grid;grid-template-rows:minmax(232px,1fr) auto;gap:18px;align-items:stretch}
+:root[data-cover=b] #folio .vista{position:relative;grid-row:1;overflow:hidden;min-height:clamp(232px,34vh,430px);background-position:52% 69%}
+#folio .print{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .34s ease-in-out}
+#folio .print.shown{opacity:1}
+:root[data-cover=b] #folio .copy{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+:root[data-cover=b] #folio .declaration{font-size:clamp(20px,1.8vw,33px);margin:0;letter-spacing:.01em;line-height:1.5}
+:root[data-cover=b] #folio .signature{font-size:13px;gap:8px;letter-spacing:.045em}
+:root[data-cover=b] #folio .edition{display:none}
+:root[data-cover=b] #folio .contents{grid-area:index;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:0;margin:0;align-items:stretch}
+:root[data-cover=b] #folio .hub-entry{padding:clamp(16px,2.8vh,38px) 0;gap:10px;transition:color .2s}
+:root[data-cover=b] #folio .hub-entry:first-child{border-top-color:transparent}
+:root[data-cover=b] #folio .hub-entry-label strong{font-size:clamp(30px,2.75vw,52px)}
+:root[data-cover=b] #folio .hub-entry-arrow{width:40px;height:40px;border:1px solid var(--fine);font-size:22px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+:root[data-cover=b] #folio .hub-entry:is(:hover,:focus-visible) .hub-entry-arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:root[data-cover=b] #folio .colophon{grid-area:foot;margin-top:clamp(24px,4.5vh,58px)}
+:root[data-cover=c] body[data-module-open=false] #folio{
+  width:100%;min-height:100svh;overflow:hidden;isolation:isolate;
+  padding:var(--nav-h) calc((100% - var(--measure))/2) clamp(24px,4.6vh,65px);
+  grid-template-rows:1fr auto;--tint:#ffe3b9;--soft:#e8e4dd;--ink:#fff9eb;--fine:#ffffff45
+}
+:root[data-cover=c] #folio .opening{position:static;isolation:auto;justify-content:center;align-items:start;min-height:344px}
+:root[data-cover=c] #folio .vista{background-position:52% 65%;background-color:#242123;overflow:hidden}
+:root[data-cover=c] #folio .vista:before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(23,20,25,.87),rgba(38,28,31,.65) 26%,rgba(72,38,32,.2) 49%,rgba(31,22,24,.04) 60%,rgba(21,19,22,.86) 91%,#17171b)}
+:root[data-cover=c] #folio .copy{padding-top:clamp(48px,8vh,105px)}
+:root[data-cover=c] #folio .edition{justify-content:center;letter-spacing:.025em}
+:root[data-cover=c] #folio .edition:before{display:none}
+:root[data-cover=c] #folio .declaration{font-size:clamp(45px,4.65vw,86px);line-height:1.3;letter-spacing:.05em;text-align:center;margin:clamp(12px,2.2vh,25px) 0 clamp(16px,2.5vh,38px);text-shadow:0 1px 20px #22141335}
+:root[data-cover=c] #folio .signature{justify-content:center;color:var(--ink);font-size:14px}
+:root[data-cover=c] #folio .colophon{display:none}
+:root[data-cover=c] #folio .declaration span{display:inline-block}
+:root[data-cover=c] #folio .contents{margin:0;gap:clamp(15px,1.5vw,28px)}
+:root[data-cover=c] #folio .hub-entry{
+  background:radial-gradient(220px circle at var(--spot-x,-230px) var(--spot-y,-230px),rgba(255,219,162,var(--intensity,0)),transparent),#252427a8;
+  backdrop-filter:blur(18px) saturate(.86);border:1px solid #ffffff42;border-radius:14px;padding:clamp(22px,3.8vh,40px) clamp(18px,2.1vw,36px);
+  color:var(--ink);box-shadow:inset 0 1px 0 #ffffff12,0 8px 25px #1e120f12
+}
+:root[data-cover=c] #folio .hub-entry:hover strong{color:var(--tint)}
+:root[data-cover=c] body[data-module-open=false] .nav{
+  background:linear-gradient(180deg,#15151888,transparent);--ink:#fff9eb;--quiet:#fcf2de;--rule:#ffffff4a;--metal:#ffe3b9;--raised:#ffffff18;border-bottom:0
+}
+:root[data-cover=c] body[data-module-open=false] .nav :is(.module-view-links a,.nav-logo,.theme-toggle,#systemLock,.ls-catalog button){color:var(--ink)}
+:root[data-cover=c] #folio .rays{position:absolute;inset:0;mix-blend-mode:screen;opacity:.58;
+ background:radial-gradient(ellipse 22% 29% at 52% 64%,#ffb25555,transparent 74%),repeating-conic-gradient(from var(--bearing,0deg) at 52% 64%,transparent 0deg,#ffdc8b20 4deg, transparent 11deg 20deg);
+ mask-image:radial-gradient(ellipse 53% 45% at 52% 64%,#000,transparent 93%);pointer-events:none}
+:root[data-cover=c][data-theme=light] #folio .vista:before{
+ background:linear-gradient(180deg,#fcf1dce0,#f6e3cad1 25%,#ffdca052 54%,#ffdfb323 67%,#f1d2aa8a)}
+:root[data-cover=c][data-theme=light] body[data-module-open=false] #folio{--ink:#30251e;--tint:#87391b;--soft:#483e35;--fine:#693a2560}
+:root[data-cover=c][data-theme=light] body[data-module-open=false] .nav{background:linear-gradient(#fff2e298,transparent);--ink:#30251e;--quiet:#403631;--metal:#843b22;--raised:#fff8e578;--rule:#67371b44}
+:root[data-cover=c][data-theme=light] #folio .hub-entry{background:radial-gradient(200px circle at var(--spot-x,-220px) var(--spot-y,-220px),rgba(255,255,255,var(--intensity,0)),transparent),#fff9ecdb;border-color:#fff6e5c9}
+:root[data-cover=c][data-theme=light] #folio .declaration{text-shadow:none}
+@media(min-width:861px) and (max-height:780px){
+  :root[data-cover=b] #folio .hub-entry{padding-block:clamp(10px,1.85vh,15px)}
+  :root[data-cover=b] #folio .mast strong{font-size:clamp(48px,min(5.5vw,9.3vh),74px)}
+  :root[data-cover=b] #folio .mast{margin-bottom:clamp(16px,3vh,24px)}
+  :root[data-cover=b] #folio .hub-entry-label strong{font-size:clamp(28px,min(2.75vw,5.2vh),39px)}
+  :root[data-cover=b] #folio .colophon{margin-top:clamp(18px,3.3vh,26px)}
+  :root[data-cover=a] #folio .opening{min-height:clamp(280px,52vh,406px)}
+}
+@media(max-width:1100px){
+  :root[data-cover] body[data-module-open=false] #folio{--measure:92vw;--gap:22px}
+  :root[data-cover] body[data-module-open=false] .nav{padding-inline:4vw}
+  #folio .hub-entry-topics{word-spacing:0;font-size:13px}
+  #folio .hub-entry-label{gap:8px}
+  #folio .hub-entry-label em{font-size:16px}
+}
+@media(max-width:860px){
+  :root[data-cover] body[data-module-open=false] #folio{--measure:92vw}
+  #folio .declaration{font-size:clamp(32px,5.8vw,48px)}
+  #folio .contents{gap:12px}
+  #folio .hub-entry-topics{font-size:12px;letter-spacing:0}
+  #folio .hub-entry-label strong{font-size:24px}
+  #folio .hub-entry-arrow{font-size:20px}
+  :root[data-cover=b] body[data-module-open=false] #folio{column-gap:24px;grid-template-columns:1fr 1fr}
+  :root[data-cover=b] #folio .mast strong{font-size:44px}
+  :root[data-cover=c] #folio .hub-entry{padding-inline:14px}
+}
+@media(max-width:700px){
+  :root[data-cover] body[data-module-open=false] #folio{--measure:calc(100vw - 36px);padding-top:calc(var(--nav-h) + 18px)}
+  #folio .contents{grid-template-columns:1fr;gap:0;margin-top:18px}
+  #folio .hub-entry,:root[data-cover=b] #folio .hub-entry{padding:13px 0;gap:5px 10px}
+  #folio .hub-entry-topics{font-size:13px}
+  #folio .colophon{display:block;font-size:12px}
+  #folio .colophon i{display:none}
+  #folio .signature{font-size:12px}
+  #folio .edition{font-size:15px;gap:10px}
+  #folio .edition:before{width:20px}
+  #folio .declaration{font-size:clamp(29px,7.6vw,42px);margin:16px 0}
+  :root[data-cover=a] #folio .opening{min-height:clamp(213px,46vw,284px)}
+  :root[data-cover=a] #folio .vista{left:34%;mask-image:linear-gradient(90deg,transparent,#000 62%);background-position:37% 64%}
+  :root[data-cover=a][data-theme=light] #folio .vista{left:42%;mask-image:linear-gradient(90deg,transparent,#000 55%)}
+  :root[data-cover=b] body[data-module-open=false] #folio{grid-template-columns:1fr;grid-template-areas:"heading" "plate" "index" "foot"}
+  :root[data-cover=b] #folio .mast{gap:6px;margin-bottom:17px}
+  :root[data-cover=b] #folio .mast strong{font-size:clamp(30px,8.6vw,45px)}
+  :root[data-cover=b] #folio .mast em{font-size:clamp(15px,4.5vw,25px)}
+  :root[data-cover=b] #folio .opening{grid-template-rows:clamp(168px,48vw,290px) auto;gap:12px}
+  :root[data-cover=b] #folio .vista{min-height:0}
+  :root[data-cover=b] #folio .hub-entry-label strong{font-size:25px}
+  :root[data-cover=b] #folio .hub-entry-arrow{grid-area:1/2/3/3;width:32px;height:32px;font-size:18px}
+  :root[data-cover=b] #folio .hub-entry-topics{grid-column:1}
+  :root[data-cover=b] #folio .hub-entry:first-child{border-top-color:var(--fine)}
+  :root[data-cover=c] #folio .opening{min-height:290px}
+  :root[data-cover=c] #folio .declaration{font-size:clamp(32px,8.7vw,54px)}
+  :root[data-cover=c] #folio .declaration span{display:block}
+  :root[data-cover=c] #folio .copy{padding-top:20px}
+  :root[data-cover=c] #folio .contents{gap:9px}
+  :root[data-cover=c] #folio .hub-entry{padding:11px 16px;gap:4px;border-radius:10px}
+  :root[data-cover=c] #folio .vista{background-position:52% center;inset:0 0 24%}
+}
+@media(prefers-reduced-motion:reduce){#folio *{transition:none!important;animation:none!important}}
+</style>
+</template>
+<script>
+const frame = document.querySelector('iframe');
+const bar = document.querySelector('#bar');
+const buttons = [...bar.querySelectorAll('button')];
+let selection = location.hash.slice(1).toLowerCase();
+if (!buttons.some(button => button.dataset.choice === selection)) selection = 'a';
+let applyChoice, ready, observer;
+
+function install(doc) {
+  if (doc.getElementById('folio')) return true;
+  const root = doc.documentElement;
+  const home = doc.querySelector(':root.module-view #top');
+  const grid = doc.querySelector('#system .life-system-hub');
+  const original = home?.querySelector('.life-declaration strong');
+  if (!original || !grid || grid.children.length !== 3 || !doc.body.hasAttribute('data-module-open')) return false;
+
+  const cards = [...grid.children];
+  const win = doc.defaultView;
+  const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
+  const folio = doc.importNode(document.getElementById('layout').content.firstElementChild, true);
+  const style = doc.importNode(document.getElementById('style').content.firstElementChild,true);
+  const entries = folio.querySelector('.contents');
+  const vista = folio.querySelector('.vista');
+  const edition = home.querySelector('.hero-badge').textContent.trim();
+  const mast = doc.createElement('div');
+  mast.className = 'mast';
+  const title = doc.createElement('strong'), international = doc.createElement('em');
+  title.textContent = home.querySelector('.hero-name').textContent.trim();
+  international.textContent = edition;
+  mast.append(title,international);
+  folio.prepend(mast);
+  folio.querySelector('.edition').textContent = edition;
+  const statement = folio.querySelector('.declaration');
+  for (const part of original.textContent.trim().split(/(?<=，)/u)) {
+    const line = doc.createElement('span');
+    line.textContent = part;
+    statement.append(line);
+  }
+  const signature = home.querySelector('.hero-alias').textContent.split('·');
+  folio.querySelector('.signature').append(signature[0].trim(),doc.createElement('i'),(signature[1]||'').trim());
+  const motto = home.querySelector('.hero-motto').cloneNode(true);
+  motto.querySelector('br')?.replaceWith('　');
+  folio.querySelector('.colophon span').textContent = motto.textContent.trim();
+  const year = doc.querySelector('.footer-line')?.textContent.match(/20\d{2}/)?.[0] || '';
+  folio.querySelector('.colophon i').textContent = edition.split('·')[0].trim()+'  /  '+year;
+  doc.head.append(style);
+  home.before(folio);
+
+  let current = '';
+  const prints = new Map();
+  function showPrint(active) {
+    if (current === 'b' && active && !prints.has(active)) {
+      const source = win.getComputedStyle(doc.querySelector(active.hash)).getPropertyValue('--studio-image');
+      const path = source.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      if (path) {
+        const img = doc.createElement('img');
+        img.alt = '';
+        img.className = 'print';
+        img.src = path;
+        vista.append(img);
+        prints.set(active,img);
+      }
+    }
+    for (const [entry,img] of prints) img.classList.toggle('shown',current === 'b' && entry === active);
+  }
+  for (const card of cards) {
+    card.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showPrint(card)});
+    card.addEventListener('focus',()=>showPrint(card));
+    card.addEventListener('blur',()=>showPrint(null));
+    card.addEventListener('pointerleave',()=>{
+      card.style.removeProperty('--intensity');
+      card.style.removeProperty('--spot-x');
+      showPrint(cards.find(entry=>entry.matches(':focus-visible')));
+    });
+    card.addEventListener('pointermove',event=>{
+      if (reduced.matches || event.pointerType==='touch' || current==='live') return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x',event.clientX-box.left+'px');
+      card.style.setProperty('--spot-y',event.clientY-box.top+'px');
+      card.style.setProperty('--intensity',root.dataset.theme==='light'?'.65':'.16');
+    });
+  }
+  folio.addEventListener('pointermove',e=>{
+    if (current !== 'c' || reduced.matches || e.pointerType==='touch') return;
+    vista.style.setProperty('--bearing',((e.clientX/win.innerWidth-.5)*18)+'deg');
+  });
+  let wasInRoom = false;
+  function reflectState(){
+    bar.classList.toggle('light',root.dataset.theme==='light');
+    const inRoom = doc.body.dataset.moduleOpen === 'true';
+    document.getElementById('bar-label').textContent = inRoom?'返回首页对照':'首页对照';
+    if (inRoom) showPrint(null);
+    if (wasInRoom && !inRoom && current!=='live') {
+      win.scrollTo({top:0,behavior:'instant'});
+      statement.tabIndex=-1;
+      statement.focus({preventScroll:true});
+    }
+    wasInRoom=inRoom;
+  }
+  applyChoice = (choice,fromBar=false)=>{
+    current = choice;
+    showPrint(null);
+    if (choice==='live') {
+      delete root.dataset.cover;
+      grid.append(...cards);
+    } else {
+      root.dataset.cover = choice;
+      entries.append(...cards);
+    }
+    if (fromBar) {
+      if (doc.body.dataset.moduleOpen === 'true') doc.querySelector('.nav-logo').click();
+      doc.querySelector('.ls-catalog[data-open] button')?.click();
+      win.scrollTo({top:0,behavior:'instant'});
+    }
+    for(const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.choice===choice));
+    reflectState();
+  };
+  observer = new MutationObserver(reflectState);
+  observer.observe(root,{attributes:true,attributeFilter:['data-theme']});
+  observer.observe(doc.body,{attributes:true,attributeFilter:['data-module-open']});
+  bar.hidden=false;
+  applyChoice(selection);
+  return true;
+}
+for (const button of buttons) {
+  button.addEventListener('click',()=>{
+    selection=button.dataset.choice;
+    history.replaceState(null,'','#'+selection);
+    applyChoice?.(selection,true);
+  });
+}
+frame.addEventListener('load',()=>{
+  const doc=frame.contentDocument;
+  // Unlock rewrites the document. Its late load event may follow the first render.
+  if (doc?.getElementById('folio') && applyChoice) return;
+  ready?.disconnect();
+  observer?.disconnect();
+  bar.hidden=true;
+  applyChoice=null;
+  if (!doc || install(doc)) return;
+  ready=new MutationObserver(()=>{if(install(doc))ready.disconnect()});
+  ready.observe(doc,{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-module-open']});
+});
+frame.src='../system.html#top';
+</script>
+</body></html>
