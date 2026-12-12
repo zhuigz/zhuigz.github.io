@@ -922,8 +922,187 @@ html[data-zg-marks] .zg-symbol{pointer-events:none;animation:none;overflow:visib
     footer.insertAdjacentHTML('afterbegin', seal);
     root.setAttribute('data-zg-marks', 'A-C2');
   }
+  function installMobileDirectory(doc) {
+    if (doc.defaultView.frameElement?.title === '人生系统 · 掌上目录试用') return;
+    const handCSS="#ls-hand,#ls-drawer,.ls-spacer{display:none}\n@media(max-width:760px){\n html[data-hand-nav] .nav .module-view-links{display:none!important}\n html[data-hand-nav] .nav{grid-template-rows:auto}\n html[data-hand-nav]{--hp-foot:calc(60px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--hp-foot)}\n html[data-hand-nav] .ls-spacer{display:block;clear:both;height:var(--hp-foot)}\n html[data-hand-sheet],html[data-hand-sheet] body{overflow:hidden!important;overscroll-behavior:none}\n .ls-pocket{\n  --hp-bg:#faf8f2;--hp-text:#18293d;--hp-soft:#525b62;--hp-rule:#172c4026;--hp-line:#172c401b;--hp-mark:#254c80;\n  --hp-serif:\"Noto Serif SC\",STSong,\"Songti SC\",SimSun,serif;--hp-sans:system-ui,\"Microsoft YaHei\",sans-serif;\n  font:normal 400 15px/1.45 var(--hp-sans);letter-spacing:0;text-align:start;color:var(--hp-text)\n }\n html:not([data-theme=light]) .ls-pocket{\n  --hp-bg:#151a22;--hp-text:#f1eee5;--hp-soft:#b6bdc6;--hp-rule:#ffffff2a;--hp-line:#ffffff20;--hp-mark:#ffcd86\n }\n .ls-pocket,.ls-pocket *{box-sizing:border-box}\n .ls-pocket [data-room=\"0\"]{--hp-ac:#1e4e84;--hp-tint:#e3ebf5}\n .ls-pocket [data-room=\"1\"]{--hp-ac:#9c4326;--hp-tint:#f7e6da}\n .ls-pocket [data-room=\"2\"]{--hp-ac:#0a655e;--hp-tint:#dceee9}\n html:not([data-theme=light]) .ls-pocket [data-room=\"0\"]{--hp-ac:#b0d4ff;--hp-tint:#253a55}\n html:not([data-theme=light]) .ls-pocket [data-room=\"1\"]{--hp-ac:#ffbf9f;--hp-tint:#4b2d24}\n html:not([data-theme=light]) .ls-pocket [data-room=\"2\"]{--hp-ac:#99e0d2;--hp-tint:#173e3d}\n :is(#ls-hand,#ls-drawer) button{cursor:pointer;touch-action:manipulation;appearance:none;position:relative;display:flex;justify-content:center;align-items:center;min-width:0;border:0;padding:0;margin:0;color:var(--hp-text);border-radius:0;background:transparent;font:inherit;letter-spacing:0;box-shadow:none;-webkit-tap-highlight-color:transparent}\n :is(#ls-hand,#ls-drawer) button:focus-visible{outline:2px solid var(--hp-mark);outline-offset:-4px}\n :is(#ls-hand,#ls-drawer) button svg{display:block;flex:none;width:21px;height:21px;pointer-events:none}\n html[data-hand-nav] #ls-hand{\n   position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));\n   z-index:180;min-height:var(--hp-foot);padding:0 max(5px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(5px,env(safe-area-inset-left,0px));\n   border-top:1px solid var(--hp-rule);background:var(--hp-bg);box-shadow:0 -6px 24px #0d1d3408\n }\n #ls-hand button{gap:6px;font:500 15px/1.3 var(--hp-sans);color:var(--hp-soft);min-height:53px}\n #ls-hand button[aria-current]{color:var(--hp-ac);font-weight:700}\n #ls-hand button[aria-current]::after{content:\"\";position:absolute;inset:-1px 24% auto;height:3px;border-radius:3px;background:var(--hp-ac)}\n #ls-hand .ls-toggle::before{content:\"\";position:absolute;inset:27% auto 27% 0;width:1px;background:var(--hp-rule)}\n #ls-hand .ls-toggle{color:var(--hp-text)}\n #ls-hand button:active,#ls-drawer .ls-stop:active{background:var(--hp-line)}\n html[data-hand-nav] #ls-drawer[open]{\n  position:fixed;inset:auto 0 0;display:block;margin:0 auto;max-width:none;width:100%;height:auto;max-height:none;padding:0;overflow:visible;\n  border:0;box-shadow:none;background:none;color:var(--hp-text)\n }\n #ls-drawer::backdrop{background:#030e20a3;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}\n #ls-drawer .ls-tray{\n  --pad:clamp(13px,4.65vw,22px);width:100%;margin:auto;max-height:calc(100vh - 18px);max-height:calc(100dvh - max(18px,env(safe-area-inset-top,0px)));\n  background:var(--hp-bg);border-radius:24px 24px 0 0;padding:0 var(--pad) calc(18px + env(safe-area-inset-bottom,0px));\n  box-shadow:0 -8px 42px #0002;overflow-y:auto;overscroll-behavior:contain\n }\n #ls-drawer .ls-grip{display:flex;position:sticky;top:0;z-index:2;justify-content:space-between;align-items:center;padding:16px 2px 10px;background:var(--hp-bg);touch-action:none;user-select:none}\n #ls-drawer .ls-grip h2:focus{outline:none}\n #ls-drawer .ls-grip:before{content:\"\";position:absolute;top:9px;left:calc(50% - 18px);height:4px;width:36px;border-radius:6px;background:var(--hp-rule)}\n #ls-drawer h2{font:700 23px/1.4 var(--hp-serif);letter-spacing:.04em;border:0;padding:0;margin:0;color:inherit}\n #ls-drawer .ls-x{width:44px;height:44px;margin-right:-6px;border-radius:100%;color:var(--hp-soft)}\n #ls-drawer .ls-x:before{content:\"\";position:absolute;inset:6px;border:1px solid var(--hp-rule);border-radius:50%}\n #ls-drawer .ls-x svg{width:18px;height:18px}\n #ls-drawer .ls-isle{display:block;margin:0;padding:0;border:0;min-height:0}\n #ls-drawer .ls-isle+.ls-isle{margin-top:clamp(11px,2.2vh,19px)}\n #ls-drawer .ls-band{display:flex;position:relative;isolation:isolate;overflow:hidden;align-items:baseline;height:clamp(48px,min(16.4vw,8.2vh),78px);margin:0;border:0;\n  border-radius:8px 8px 0 0;background:var(--hp-ac);color:#fffaf1;font:650 21px/1.3 var(--hp-serif);padding:0 0 0 16px;letter-spacing:.075em;gap:9px;text-shadow:0 1px 5px #0003}\n #ls-drawer .ls-band svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;display:block}\n #ls-drawer .ls-band span{align-self:center}\n #ls-drawer .ls-band em{align-self:center;transform:translateY(2px);font:italic 16px/1.3 Georgia,\"Times New Roman\",serif;letter-spacing:0;color:#ffffffde}\n #ls-drawer .ls-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--hp-line);border-top:none;border-radius:0 0 8px 8px;overflow:hidden}\n #ls-drawer .ls-stop{font:500 clamp(14px,3.95vw,17px)/1.45 var(--hp-sans);min-height:clamp(48px,6.6vh,55px);padding:5px 1px}\n #ls-drawer .ls-stop+.ls-stop{border-left:1px solid var(--hp-line)}\n #ls-drawer .ls-stop[aria-current]{background:var(--hp-tint);color:var(--hp-ac);font-weight:700}\n #ls-drawer .ls-stop[aria-current]:after{content:\"\";width:27%;height:3px;position:absolute;bottom:0;background:currentColor;border-radius:2px 2px 0 0}\n @media(max-width:359px){#ls-hand button{gap:4px;font-size:14px}#ls-hand button svg{width:19px;height:19px}#ls-drawer .ls-band{padding-left:12px;font-size:19px;gap:7px}#ls-drawer .ls-band em{font-size:14px}}\n @media(min-width:500px){#ls-drawer .ls-tray{max-width:510px}}\n @media(max-height:510px){#ls-drawer .ls-grip{padding-top:9px;padding-bottom:0}#ls-drawer .ls-isle+.ls-isle{margin-top:6px}#ls-drawer .ls-band{height:38px;font-size:17px}#ls-drawer .ls-stop{min-height:44px}#ls-drawer h2{font-size:19px}}\n @media(prefers-reduced-motion:no-preference){\n  #ls-drawer[open] .ls-tray{animation:ls-lift .18s cubic-bezier(.22,.8,.18,1)}\n  #ls-drawer[open]::backdrop{animation:ls-mist .19s ease-out}\n  @keyframes ls-lift{from{transform:translateY(12px);opacity:.45}to{transform:translateY(0);opacity:1}}\n  @keyframes ls-mist{from{opacity:0}to{opacity:1}}\n }\n}";
+function ribbon(n){
+  const ix='pocket-band-'+n;
+  const repeat=(k,make)=>Array.from({length:k},(_,i)=>make(i)).join('');
+  let seed=12131+n;
+  const r=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+  const line=(d,s,w=1)=>'<path d="'+d+'" fill="none" stroke="'+s+'" stroke-width="'+w+'"/>';
+  const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+  const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+  const dot=(x,y,a,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+a+'" fill="'+c+'"/>';
+  const band=(name,col,axis=0)=>'<linearGradient id="'+ix+name+'" x2="'+axis+'" y2="'+(1-axis)+'">'+col.map((c,i)=>'<stop offset="'+(i/(col.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+  const gradient=z=>'url(#'+ix+z+')';
+  const star=(x,y,h)=>'<g transform="translate('+x+' '+y+') scale('+h+')">'+path('M0 -7Q.9 -.9 6 0Q.9 .9 0 7Q-.9 .9 -6 0Q-.9 -.9 0 -7','#fff5c4')+'</g>';
+  const sky=[['#112547','#425083','#f9ab78'],['#bb5944','#ffb368','#ffcf84'],['#108584','#ffdfab','#e2835c']][n];
+  const shade=['#132845','#53251f','#093d45'][n],sun='#fff0b2';
+  function hills(y,amp,phase,color) {
+    let a=0,d='M0 124';
+    for(let x=0;x<=724;x+=4){
+      a=a*.8+5*r()-2.5;
+      d+='L'+x+' '+Math.round(y+a+amp*(Math.sin(x*.028+phase)+.4*Math.sin(x*.068+phase*4)));
+    }
+    return path(d+'V124Z',color)
+  }
+  let paint=rect(0,0,720,120,gradient('s'));
+  if(n===0){
+    paint+=repeat(85,()=>dot(Math.floor(720*r()),Math.floor(79*r()),r()*.9+.35,'#fff8e2bb'))+star(596,29,1.15)+star(392,42,.65)+star(663,56,.65);
+    paint+=line('M545 34l38 -18M367 68l17 -8M443 21l14 -7','#fff4cdaa',1.25);
+    paint+=dot(638,62,25,'#ffdea329')+dot(638,62,18,sun);
+    paint+=hills(82,10,3,'#89758c')+hills(94,10,7,'#41446a')+hills(107,7,9,'#202f52');
+    paint+=path('M342 120L452 89 529 91 586 113 605 120Z','#0d2038');
+    paint+=rect(458,65,63,30,'#8ba4b6')+rect(461,67,47,27,'#243c58')+rect(464,68,6,26,'#142641')+rect(453,63,73,5,'#091e38');
+    paint+=repeat(4,i=>rect(474+i*8,75,3.3,9,i===2?'#617d8d':'#ffd782'));
+    paint+=path('M457 62A33 33 0 0 1 522 62Z','#172944')+path('M458 62Q461 34 487 30Q471 35 473 62Z','#355575');
+    paint+=line('M489 30Q511 37 512 62M487 30Q493 41 494 62','#507799',1.3);
+    paint+='<g transform="translate(488 54) rotate(-31)">'+rect(0,-6,76,14,'#0e203c')+rect(5,-6,63,3,'#ffe2a4')+rect(53,-7,6,16,'#df985c')+rect(68,-11,12,23,'#122544')+rect(69,-11,2.5,23,'#ffcb85')+'</g>';
+    paint+=line('M457 95h62l49 16','#efa465',1.7);
+  }else if(n===1){
+    paint+=dot(540,58,42,'#ffeb9f44')+dot(540,58,32,sun);
+    paint+=hills(89,6,2,'#c86348');
+    paint+=repeat(39,i=>{let x=i*19,h=Math.round(r()*29)+8;return rect(x,104-h,18,h,'#a34537')+(i%4?'':rect(x+3,88-h,1.8,19,'#95332d'))});
+    paint+=rect(0,94,720,26,'#f2a366')+repeat(40,()=>rect(330+Math.floor(360*r()),95+Math.floor(r()*24),7+Math.floor(r()*32),1.6,'#fff1b798'));
+    function crane(x,y,k){
+      return '<g transform="translate('+x+' '+y+') scale('+k+')">'+
+        line('M-19 84L-6 21V0H-1L27 84M-14 56H15M-17 68L17 56M-8 22H16L30 84M-22 84H-12M24 84H33','#482534',4)+
+        line('M-32 29L-4 1 62 22M-4 2L24 26M42 23V53M53 22V53','#602936',2)+
+        line('M-28 30L73 20','#472133',6)+line('M-24 26L70 17','#fab652',1.5)+
+        rect(-35,25,16,12,'#412438')+rect(37,52,21,11,'#913333')+dot(-4,1,2,'#fff5a0')+'</g>'
+    }
+    paint+=crane(379,42,.74)+crane(450,17,1)+crane(621,30,.89);
+    paint+=rect(273,99,218,13,'#452533')+rect(591,103,130,8,'#452533')+repeat(9,i=>rect(293+i*23,109,5,10,'#422734'));
+    paint+=path('M488 97H585L573 107H500Z','#382b39')+rect(504,85,17,12,'#fff1b8')+rect(507,81,14,7,'#72313a')+repeat(6,i=>rect(523+i*9,89,8,7,i%2?'#6f3341':'#d64a25'));
+    paint+=repeat(8,i=>rect(299+i*19,i%3?90:81,18,i%3?9:18,'#773039'))+line('M522 115h39M536 111h31M511 118h20','#fff2ba',2);
+    paint+=path('M284 121H721V110L611 114 590 120 435 119 370 113 284 117Z','#43222f');
+  }else{
+    paint+=dot(467,64,38,'#f8e8ab29')+dot(467,64,26,'#fff2b4');
+    paint+=path('M18 86L321 35 363 63 396 58 430 78 510 80 561 62 645 77 685 50 721 42V120H10Z','#559395');
+    paint+=path('M343 82L376 69 416 79 481 83 567 73 641 76 697 59 723 68V125H328Z','#28777e')+rect(0,82,720,38,'#2e9996');
+    paint+=repeat(65,()=>rect(270+Math.floor(r()*440),82+Math.floor(r()*36),Math.floor(r()*36)+3,1.5,r()>.5?'#0b6674aa':'#ffeeae88'));
+    paint+=repeat(12,i=>rect(458+Math.floor(r()*17)-i*1.1,82+3*i,Math.floor(r()*23)+9,1.65,sun));
+    paint+=path('M491 122L534 104 566 97 580 76 593 71 615 80 650 74 678 66 722 70V122Z','#125263');
+    paint+=path('M505 122L570 104 591 80 621 91 651 86 698 69 720 76V121Z','#103646');
+    paint+=path('M586 80L590 37H601L607 81Z','#fff0bf')+path('M600 40L605 81H598L597 40Z','#e69b67');
+    paint+=rect(589,35,14,5,'#0a3745')+rect(590,26,12,10,sun)+path('M584 27L596 17 608 27Z','#b34328')+rect(595,13,2,6,'#203747');
+    paint+=rect(591,45,10,3,'#cb4a28')+rect(594,55,3,6,'#13414c')+rect(593,70,5,10,'#162f3c')+path('M590 29L424 0 501 37 590 34Z','#fff6b72b');
+    paint+=path('M385 101H412L407 105H389Z','#032f45')+path('M397 98V72L384 98ZM400 98H409L400 81Z','#fff4d7');
+    paint+=line('M497 31Q502 27 506 33Q509 27 514 27M530 47Q534 43 538 47Q540 42 544 42','#123c4b',1.8);
+  }
+  return '<svg aria-hidden="true" focusable="false" viewBox="0 0 720 120" preserveAspectRatio="xMidYMid slice"><defs>'+band('s',sky)+'<linearGradient id="'+ix+'f"><stop stop-color="'+shade+'"/><stop offset=".24" stop-color="'+shade+'" stop-opacity=".92"/><stop offset=".61" stop-color="'+shade+'" stop-opacity="0"/></linearGradient></defs>'+paint+rect(0,0,720,120,gradient('f'))+'</svg>';
+}
+function installPocket(doc,css){
+ const win=doc.defaultView, root=doc.documentElement, tabs=doc.querySelector('.nav .module-view-links');
+ if(!tabs||!doc.body||!win.HTMLDialogElement?.prototype.showModal||doc.getElementById('ls-hand'))return;
+ const groups=Array.from(tabs.querySelectorAll('a[href^="#"]'),a=>{
+   const room=doc.getElementById(a.hash.slice(1));
+   const items=room?Array.from(room.querySelectorAll('.learn-nav a[href^="#"],.life-directory a[href^="#"]')):[];
+   return {a,room,items}
+ });
+ if(groups.length!==3||groups.some(g=>g.items.length!==3||g.items.some(a=>!doc.getElementById(a.hash.slice(1)))))return;
+ const screen=win.matchMedia('(max-width:760px)');
+ const make=(tag,cls)=>{const el=doc.createElement(tag);el.className=cls;return el};
+ const button=cls=>{const b=make('button',cls);b.type='button';return b};
+ const art=[
+   '<path d="M3 5c3.3-.9 6-.3 9 1.6C15 4.7 17.7 4.1 21 5v14c-3.6-.8-6.1-.4-9 1.4C9.1 18.6 6.6 18.2 3 19ZM12 7v13"/><path d="m16.8 7 .9 2 1.9.8-1.9.9-.9 1.9-.9-1.9-1.9-.9L16 9Z" stroke="none" fill="currentColor"/>',
+   '<rect x="2.6" y="7" width="18.8" height="13.5" rx="2.3"/><path d="M8 7V5c0-.9.6-1.5 1.5-1.5h5c.9 0 1.5.6 1.5 1.5v2M3 11.5q9 4.6 18 0M12 13.8v2.1"/>',
+   '<path d="M1.8 15H22m-16 4c2-1.4 4-.7 6 0s4 1.4 6 0M6.7 15a5.3 5.3 0 0 1 10.6 0M12 3v2.5M4.2 6.9l1.7 1.8m13.9-1.8-1.7 1.8"/>',
+   Array.from({length:9},(_,i)=>'<rect x="'+(2.8+7*(i%3))+'" y="'+(2.8+7*Math.floor(i/3))+'" width="4" height="4" rx="1.2" fill="currentColor" stroke="none"/>').join(''),
+   '<path d="m6 6 12 12M18 6 6 18"/>'
+ ];
+ const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+art[i]+'</svg>';
+ const dock=make('nav','ls-pocket');dock.id='ls-hand';dock.setAttribute('aria-label','手机板块导航');
+ const sheet=make('dialog','ls-pocket');sheet.id='ls-drawer';sheet.setAttribute('aria-labelledby','ls-drawer-title');
+ const intro=make('div','ls-grip');
+ intro.innerHTML='<h2 id="ls-drawer-title" tabindex="-1" autofocus>章节目录</h2>';
+ const close=button('ls-x');close.setAttribute('aria-label','关闭目录');close.innerHTML=icon(4);intro.append(close);
+ const tray=make('div','ls-tray');tray.append(intro);sheet.append(tray);
+ const toggle=button('ls-toggle');
+ toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls',sheet.id);toggle.setAttribute('aria-expanded','false');toggle.innerHTML=icon(3)+'<span>目录</span>';
+ const clean=a=>a.textContent.trim().replace(/^\d+[\s·｜|.、-]*/u,'').replace(/[（(].*$/,'').trim();
+ const update=(el,k,value)=>{if(value){if(el.getAttribute(k)!==value)el.setAttribute(k,value)}else el.removeAttribute(k)};
+ groups.forEach((g,i)=>{
+   const name=g.a.textContent.trim();
+   const tab=button('ls-room');tab.dataset.room=i;
+   tab.innerHTML=icon(i)+'<span></span>';tab.lastChild.textContent=name;
+   tab.onclick=()=>g.a.click();dock.append(tab);g.tab=tab;
+   const group=make('section','ls-isle');group.dataset.room=i;
+   const cap=make('h3','ls-band');
+   cap.innerHTML=ribbon(i)+'<span></span><em lang="en" aria-hidden="true">'+['Learning','Work','Life'][i]+'</em>';
+   cap.querySelector('span').textContent=name;
+   const row=make('div','ls-stops');group.append(cap,row);tray.append(group);
+   g.buttons=g.items.map(a=>{
+     const item=button('ls-stop'),label=clean(a);
+     item.textContent=label;
+     item.onclick=()=>{
+       const already=!!item.getAttribute('aria-current');
+       dismiss();
+       if(!already)a.click()
+     };
+     row.append(item);return item
+   })
+ });
+ dock.append(toggle);
+ const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ const pad=make('div','ls-spacer');pad.setAttribute('aria-hidden','true');
+ doc.body.append(pad,dock,sheet);
+ function sync(){
+   if(!screen.matches)return;
+   groups.forEach(g=>{
+     const active=g.a.hasAttribute('aria-current');
+     update(g.tab,'aria-current',active?'page':null);
+     g.items.forEach((a,j)=>update(g.buttons[j],'aria-current',active&&a.hasAttribute('aria-current')?'location':null))
+   })
+ }
+ function reset(){
+   toggle.setAttribute('aria-expanded','false');
+   root.removeAttribute('data-hand-sheet');
+   tray.style.removeProperty('transform');
+ }
+ function dismiss(){if(sheet.open)sheet.close();reset()}
+ function open(){
+   if(!screen.matches||sheet.open)return;
+   sync();root.setAttribute('data-hand-sheet','');
+   toggle.setAttribute('aria-expanded','true');
+   sheet.showModal();tray.scrollTop=0
+ }
+ close.onclick=dismiss;toggle.onclick=open;
+ sheet.addEventListener('close',()=>{if(!sheet.open)reset()});
+ sheet.addEventListener('click',e=>{if(e.target===sheet)dismiss()});
+ let origin=null;
+ intro.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+   origin=[e.clientY,e.pointerId];intro.setPointerCapture(e.pointerId)
+ });
+ intro.addEventListener('pointermove',e=>{
+   if(origin?.[1]!==e.pointerId||win.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   tray.style.transform='translateY('+Math.max(0,e.clientY-origin[0])+'px)'
+ });
+ intro.addEventListener('pointerup',e=>{
+   if(origin?.[1]!==e.pointerId)return;
+   if(e.clientY-origin[0]>55)dismiss();
+   origin=null;tray.style.removeProperty('transform')
+ });
+ intro.addEventListener('pointercancel',()=>{origin=null;tray.style.removeProperty('transform')});
+ const observe=new win.MutationObserver(sync);
+ const config={attributes:true,attributeFilter:['aria-current']};
+ groups.forEach(g=>[g.a,...g.items].forEach(a=>observe.observe(a,config)));
+ function adapt(){
+   root.toggleAttribute('data-hand-nav',screen.matches);
+   if(!screen.matches)dismiss();else sync()
+ }
+ screen.addEventListener('change',adapt);
+ win.addEventListener('hashchange',()=>{if(sheet.open)dismiss();sync()});
+ win.addEventListener('pagehide',dismiss);
+ adapt();
+ return {open,dismiss,dock,sheet}
+}
+    installPocket(doc,handCSS);
+  }
   function replacePage() {
-    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);</' + 'script>';
+    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);</' + 'script>';
     const closingTags = /<\/body\s*>\s*<\/html\s*>\s*$/i;
     // The older scroll tracker treated hidden chapters as being at the top of the viewport.
     // Keep the captions and create the illustrated cards without requesting old photos.
