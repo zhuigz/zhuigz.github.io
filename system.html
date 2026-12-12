@@ -880,8 +880,50 @@ function portArt(kind){
 }
 
   }
+  function installLifeSymbols(doc) {
+    // Keep the comparison page in control of its own pair.
+    if (doc.defaultView.frameElement?.title === '人生系统 · 标识试选') return;
+    const root = doc.documentElement;
+    if (root.hasAttribute('data-zg-marks')) return;
+    const logo = doc.querySelector('.nav .nav-logo');
+    const footer = doc.querySelector('footer.footer');
+    if (!logo || !footer) return;
+
+    // A: learning and work are the two wings, with a better life as their guiding star.
+    const plane = '<svg class="zg-symbol" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M3 32L44 17 23 36Q22 37 20 36.5Z" fill="var(--zg-mid)" fill-rule="evenodd"/><path d="M25 39L47 20 39 60 30 46 19 53Z" fill="var(--zg-ink)" fill-rule="evenodd"/><g transform="translate(51 12) scale(0.96)"><path d="M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z" fill="var(--zg-sun)" fill-rule="evenodd"/></g></svg>';
+    // C2: the framed 光 signature next to the motto.
+    const seal = '<svg class="zg-symbol" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M15 4H50Q60 4 60 15V49Q60 60 49 60H14Q4 60 4 49V15Q4 4 15 4Z" fill="var(--zg-ink)" fill-rule="evenodd"/><path d="M28.8 11H35V28H53V34H41V45Q41 47 43 47H48Q49 47 49 45V41L54 43V48Q54 53 49 53H40Q35 53 35 48V34H29Q28 49 14 54L10 49Q22 45 23 34H11V28H28.8Z" fill="var(--zg-paper)" fill-rule="evenodd"/><path d="M11 16L16 12 24 22 19 26Z" fill="var(--zg-paper)" fill-rule="evenodd"/><g transform="translate(46 18) scale(0.81)"><path d="M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z" fill="var(--zg-inset)" fill-rule="evenodd"/></g><path d="M3 29V12Q3 3 12 3H30M61 35V52Q61 61 52 61H34" fill="none" stroke="var(--zg-paper)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 26V11Q2 2 11 2H26V5H13Q5 5 5 13V26Z M62 38V53Q62 62 53 62H38V59H51Q59 59 59 51V38Z" fill="var(--zg-sun)" fill-rule="evenodd"/></svg>';
+    const style = doc.createElement('style');
+    style.textContent = `html[data-zg-marks] body{
+ --zg-ink:var(--ink,#f5f1e3);--zg-mid:#91bdee;--zg-sun:#ffd078;--zg-inset:#b55317;--zg-paper:var(--paper,#101522)
+}
+html[data-zg-marks][data-theme=light] body{--zg-mid:#2a5f95;--zg-sun:#d38123;--zg-inset:#ffbf53}
+html[data-zg-marks] body:has(#life.studio:not([hidden])){--zg-mid:#75d5c3}
+html[data-zg-marks][data-theme=light] body:has(#life.studio:not([hidden])){--zg-mid:#137268}
+html[data-zg-marks] body:has(#work.studio:not([hidden])){--zg-mid:#ffa27d}
+html[data-zg-marks][data-theme=light] body:has(#work.studio:not([hidden])){--zg-mid:#a74729}
+html[data-zg-marks] .nav .nav-logo::before{content:none!important;display:none!important}
+html[data-zg-marks] .nav .nav-logo{display:inline-flex;align-items:center;gap:9px}
+html[data-zg-marks] .nav .nav-logo>.zg-symbol{width:27px;height:27px;flex:none}
+html[data-zg-marks] footer.footer .footer-light{display:none!important}
+html[data-zg-marks] footer.footer>.zg-symbol{grid-column:1;grid-row:1/3;display:block;width:39px;height:39px;align-self:center}
+html[data-zg-marks] .zg-symbol{pointer-events:none;animation:none;overflow:visible;transform:none}
+@media(max-width:760px){
+ html[data-zg-marks] .nav .nav-logo>.zg-symbol{width:23px;height:23px}
+ html[data-zg-marks] .nav .nav-logo{gap:6px}
+ html.module-view[data-zg-marks] footer.footer{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px 9px}
+ html[data-zg-marks] footer.footer>.zg-symbol{width:30px;height:30px;grid-row:1}
+ html[data-zg-marks] footer.footer .footer-text{grid-column:2;grid-row:1;font-size:clamp(13px,3.7vw,16px);letter-spacing:0}
+ html[data-zg-marks] footer.footer .footer-line{grid-column:1/-1;grid-row:2}
+ html[data-zg-marks] footer.footer .back-up{grid-column:3;grid-row:1;padding-left:0}
+}`;
+    doc.head.append(style);
+    logo.insertAdjacentHTML('afterbegin', plane);
+    footer.insertAdjacentHTML('afterbegin', seal);
+    root.setAttribute('data-zg-marks', 'A-C2');
+  }
   function replacePage() {
-    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);</' + 'script>';
+    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);</' + 'script>';
     const closingTags = /<\/body\s*>\s*<\/html\s*>\s*$/i;
     // The older scroll tracker treated hidden chapters as being at the top of the viewport.
     // Keep the captions and create the illustrated cards without requesting old photos.
