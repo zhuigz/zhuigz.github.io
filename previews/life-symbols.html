@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN" data-area="学习"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>人生系统 · 五套标识试选</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ --sheet:#f7f5ef;--sheet-ink:#142849;--quiet:#596370;--line:#14284928;--on:#fffefa;--contrast:#ffffff;--focus:#234f83;
+ --base:#ebe8e0;--card:#f5f3ec;--shade:#dfdcd4;--glint:#ad5518;--zg-sun:#d38123;--zg-inset:#ffbf53;--zg-mid:#2a5f95;
+ --zg-ink:var(--sheet-ink);--zg-paper:var(--sheet);--serif:"Noto Serif SC","Songti SC",SimSun,serif;
+ color-scheme:light
+}
+:root[data-area="生活"]{--sheet:#f6f3eb;--sheet-ink:#212a2c;--focus:#12665f;--zg-mid:#137268}
+:root[data-area="工作"]{--sheet:#f8f5ee;--sheet-ink:#30201d;--focus:#9c4125;--zg-mid:#a74729}
+:root[data-theme="dark"]{
+ color-scheme:dark;--base:#090f18;--card:#141c28;--shade:#232d40;--on:#233149;--sheet:#101522;--sheet-ink:#f2f3f2;--quiet:#b5becb;--line:#b5cbe335;--contrast:#132239;
+ --focus:#ffd389;--glint:#ffd078;--zg-mid:#91bdee;--zg-sun:#ffd078;--zg-inset:#b55317
+}
+:root[data-theme=dark][data-area="生活"]{--sheet:#121418;--focus:#86dacc;--zg-mid:#75d5c3}
+:root[data-theme=dark][data-area="工作"]{--sheet:#171717;--focus:#ffb375;--zg-mid:#ffa27d}
+body{margin:0;background:var(--base);color:var(--sheet-ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+button{font:inherit;line-height:1.35;background:none;border:none;cursor:pointer;color:inherit;padding:0;min-height:42px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--glint);outline-offset:3px}
+svg{display:block;overflow:visible}
+main{width:min(1180px,92%);margin:0 auto;padding:clamp(22px,5.2vh,62px) 0 30px}
+.top,.flex,.tools,.brand,.actions,.nav,.selection,.group,.rail,.rail div,.footer,.real{display:flex;align-items:center}
+.top,.selection,.nav,.footer{justify-content:space-between}
+.kicker{font:500 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.23em;color:var(--glint);margin-bottom:9px}
+h1{font:750 clamp(26px,2.7vw,40px)/1.24 var(--serif);margin:0;letter-spacing:.03em}
+.tools{gap:10px}
+.tools button,.bar{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;background:var(--sheet);border:1px solid var(--line);padding:7px 16px;font-size:14px;font-weight:500}
+.tools button:last-child{background:var(--sheet-ink);color:var(--sheet)}
+.tools button:hover{border-color:var(--focus)}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,1.05vw,17px);margin:clamp(24px,4vh,48px) 0 0}
+button.choice{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 0 21px;background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:0;transition:background .2s,border-color .2s}
+.choice[data-main=true],.choice[data-end=true]{background:var(--sheet);border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+.choice:hover{border-color:var(--focus);background:var(--sheet)}
+.choice .letter{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 16px;font:italic 20px Georgia;color:var(--focus)}
+.choice .pick{font:500 11px system-ui;letter-spacing:.03em;color:var(--focus)}
+.choice .marks{display:flex;gap:clamp(12px,1.4vw,22px);align-items:center;justify-content:center;margin:clamp(23px,3.5vh,42px) 0}
+.marks .zg-symbol{width:clamp(39px,5vw,76px)}
+.marks .zg-symbol+svg{width:clamp(29px,3.2vw,48px)}
+.choice strong{font:650 clamp(16px,1.35vw,21px)/1.4 var(--serif);letter-spacing:.08em}
+.choice .sub{font-size:12px;color:var(--quiet);margin-top:5px;letter-spacing:.03em}
+.selection{margin:25px 0 15px;gap:12px;flex-wrap:wrap}
+.group{border-radius:8px;background:var(--shade);padding:3px;gap:2px}
+.group button{padding:6px 16px;border-radius:6px;font-size:14px;min-height:36px;color:var(--quiet)}
+.group button[aria-pressed=true]{font-weight:600;color:var(--sheet-ink);background:var(--sheet);box-shadow:0 1px 3px #00000012}
+#selection{font-size:14px;font-weight:500;letter-spacing:.05em}
+#selection b{color:var(--glint);font:italic bold 18px Georgia}
+.note{font-size:13px;color:var(--quiet);margin:0 0 0 auto}
+.window{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.nav{height:64px;border-bottom:1px solid var(--line);padding:0 4%;position:relative}
+.brand{gap:9px;font-weight:700;letter-spacing:.04em;font-size:19px;white-space:nowrap}
+.brand .zg-symbol{width:27px;height:27px}
+.rail{gap:9px;position:absolute;left:50%;transform:translateX(-50%)}
+.rail button{color:var(--quiet);min-width:88px;min-height:46px;font-size:16px;border-bottom:2px solid transparent}
+.rail button[aria-pressed=true]{color:var(--focus);font-weight:650;border-bottom-color:var(--focus)}
+.actions{gap:12px}.actions button,.actions .outline{border-radius:50%;display:flex;align-items:center;justify-content:center;min-height:39px;min-width:39px;border:1px solid var(--line)}
+.actions .toc{display:flex;gap:8px;align-items:center;padding:8px 13px;font-size:14px;border:1px solid var(--line);border-radius:6px}
+.actions svg{width:18px;height:18px}
+.gap{display:flex;align-items:center;justify-content:center;gap:12px;padding:clamp(25px,4.4vh,58px) 12px;color:var(--quiet);font:400 12px system-ui;letter-spacing:.1em}
+.gap:before,.gap:after{content:"";height:1px;width:38px;background:var(--line)}
+.footer{margin:0 4%;padding:23px 0 24px;border-top:1px solid var(--line)}
+.footer .zg-symbol{width:39px;height:39px}
+.signature{margin-left:16px}
+.signature strong{font:500 21px/1.5 var(--serif);letter-spacing:.02em}
+.signature small{display:block;color:var(--quiet);font-size:12px;letter-spacing:.04em;margin-top:10px}
+.return{font-size:14px;color:var(--focus);padding-inline:7px}
+#reset{font-size:13px;color:var(--quiet);text-decoration:underline;text-underline-offset:4px}
+.bottom{display:flex;align-items:center;gap:11px;justify-content:space-between;margin-top:9px;color:var(--quiet);font-size:13px}
+#live{height:100dvh;display:flex;flex-direction:column}iframe{border:0;flex:1;width:100%;min-height:0}
+.bar{gap:10px;border-radius:0;flex-wrap:wrap;padding:6px 10px}
+.bar button{padding:7px 13px;border-radius:6px}
+.bar button[aria-pressed=true]{background:var(--sheet-ink);color:var(--sheet)}
+.prev-header{display:block;width:24px;height:24px;border-radius:50%;background:repeating-conic-gradient(var(--focus) 0deg 10deg,transparent 11deg 20deg);mask-image:radial-gradient(transparent 0 28%,black 30%)}
+.prev-end{display:block;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:linear-gradient(0deg,#82bdb15e 47%,transparent 48%)}
+@media(max-width:940px){.choice .sub,.actions .toc{display:none}.choice .letter{padding:0 11px}.rail button{min-width:64px}.note{display:none}}
+@media(max-width:730px){
+ main{width:93%;padding-top:24px}.top{align-items:flex-end;gap:8px}.kicker{letter-spacing:.14em;font-size:10px;margin-bottom:4px}h1{font-size:23px}.tools{gap:5px}.tools button{font-size:12px;min-height:38px;padding:6px 8px;gap:4px}
+ .choices{gap:6px;margin-top:24px}button.choice{padding:10px 0 13px}.choice .letter{font-size:15px;justify-content:center;padding:0}.pick{display:none}
+ .choice .marks{flex-direction:column;gap:10px;margin:13px auto}.marks .zg-symbol{width:clamp(32px,8.5vw,52px)}.marks .zg-symbol+svg{width:clamp(24px,6.5vw,36px)}
+ .choice strong{font-size:clamp(12px,2.7vw,16px);letter-spacing:0}
+ .selection{margin:16px 0 12px;gap:8px}.group{padding:2px}.group button{padding:7px 11px;font-size:13px}.note{display:none}#selection{font-size:13px}
+ .brand{font-size:16px;gap:6px}.brand .zg-symbol,.prev-header{width:23px;height:23px}
+ .rail{position:static;transform:none;gap:2px}.rail button{min-width:36px;padding:0 2px;font-size:13px;min-height:38px}
+ .nav{height:56px;padding:0 3.5%}.actions .outline{display:none}.actions button{min-height:30px;min-width:30px}.actions svg{width:16px;height:16px}
+ .footer{margin:0 3.5%;padding:15px 0 18px;align-items:flex-start}.footer .zg-symbol,.prev-end{width:30px;height:30px}
+ .signature{margin-left:9px}.signature strong{font-size:clamp(13px,3.7vw,16px);white-space:nowrap}.signature small{font-size:10.5px;margin-top:5px}
+ .return{font-size:11px;min-height:24px;padding:0;white-space:nowrap}
+ .gap{letter-spacing:.02em;font-size:11px;padding:27px 0}.bottom{font-size:12px}.bar{gap:3px;font-size:12px;padding:5px 0}.bar button{padding:4px 9px}
+}
+@media(max-width:470px){.tools button span,.actions{display:none}.selection{justify-content:center}.group{width:100%}.group button{flex:1}.choice strong{font-size:12px}.bar button{padding:4px 7px}.bottom{font-size:11px}.bottom button{min-width:65px}.gap:before,.gap:after{width:18px}}
+@media(max-width:365px){.tools button{font-size:11px;padding:5px}.choice strong{writing-mode:vertical-rl;letter-spacing:.08em}h1{font-size:20px}.signature small{font-size:9px}.return{font-size:10px}.tools{gap:2px}}
+</style>
+</head>
+<body>
+<main id="studio">
+<div class="top">
+<div><div class="kicker">LIFE SYSTEM　/　2.0</div><h1>人生系统 · 标识试选</h1></div>
+<div class="tools"><button id="theme">深色</button><button id="real">原页试用<span> ↗</span></button></div>
+</div>
+<div class="choices" role="group" aria-label="五套标识"></div>
+<div class="selection">
+<div class="group" role="group" aria-label="更换位置"><button aria-pressed="true">整套</button><button aria-pressed="false">只换左上角</button><button aria-pressed="false">只换页脚</button></div>
+<div class="note">选好位置，再点上方图案</div>
+<div id="selection" aria-live="polite"></div>
+</div>
+<section class="window" aria-label="顶栏与页脚排版示意">
+<div class="nav">
+<div class="brand"><span id="markTop"></span>人生系统</div>
+<div class="rail" role="group" aria-label="板块配色"><button aria-pressed="true">学习</button><button aria-pressed="false">工作</button><button aria-pressed="false">生活</button></div>
+<div class="actions">
+<div class="toc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8H21M3 16H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>目录</div>
+<button id="toggle" aria-label="切换深浅色"></button>
+<span class="outline" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7A4 4 0 1 1 16 7V10M12 14V17"/></svg></span>
+</div></div>
+<div class="gap">顶栏与页脚 · 实际大小预览</div>
+<div class="footer">
+<div class="flex"><span id="markEnd"></span><div class="signature"><strong>追光的人，终将光芒万丈</strong><small>追光者 · 曹宗昱 · 人生系统 2.0 · 2026</small></div></div>
+<button class="return" onclick="window.scrollTo({top:0,behavior:'instant'})">返回页首 ↑</button>
+</div>
+</section>
+<div class="bottom"><span id="tips">点学习、工作或生活，可切换板块配色。</span><button id="reset">对照原版</button></div>
+</main>
+<section id="live" hidden>
+<iframe title="人生系统 · 标识试选"></iframe>
+<div class="bar"><button id="back">返回挑选</button><div id="liveTools" hidden><button data-z="A">A</button><button data-z="B">B</button><button data-z="C">C</button><button data-z="D">D</button><button data-z="E">E</button><button id="contrast">对照原版</button></div></div>
+</section>
+<template><style>html[data-zg-marks] body{
+ --zg-ink:var(--ink,#f5f1e3);--zg-mid:#91bdee;--zg-sun:#ffd078;--zg-inset:#b55317;--zg-paper:var(--paper,#101522)
+}
+html[data-zg-marks][data-theme=light] body{--zg-mid:#2a5f95;--zg-sun:#d38123;--zg-inset:#ffbf53}
+html[data-zg-marks] body:has(#life.studio:not([hidden])){--zg-mid:#75d5c3}
+html[data-zg-marks][data-theme=light] body:has(#life.studio:not([hidden])){--zg-mid:#137268}
+html[data-zg-marks] body:has(#work.studio:not([hidden])){--zg-mid:#ffa27d}
+html[data-zg-marks][data-theme=light] body:has(#work.studio:not([hidden])){--zg-mid:#a74729}
+html[data-zg-marks] .nav .nav-logo::before{content:none!important;display:none!important}
+html[data-zg-marks] .nav .nav-logo{display:inline-flex;align-items:center;gap:9px}
+html[data-zg-marks] .nav .nav-logo>.zg-symbol{width:27px;height:27px;flex:none}
+html[data-zg-marks] footer.footer .footer-light{display:none!important}
+html[data-zg-marks] footer.footer>.zg-symbol{grid-column:1;grid-row:1/3;display:block;width:39px;height:39px;align-self:center}
+html[data-zg-marks] .zg-symbol{pointer-events:none;animation:none;overflow:visible;transform:none}
+@media(max-width:760px){
+ html[data-zg-marks] .nav .nav-logo>.zg-symbol{width:23px;height:23px}
+ html[data-zg-marks] .nav .nav-logo{gap:6px}
+ html.module-view[data-zg-marks] footer.footer{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px 9px}
+ html[data-zg-marks] footer.footer>.zg-symbol{width:30px;height:30px;grid-row:1}
+ html[data-zg-marks] footer.footer .footer-text{grid-column:2;grid-row:1;font-size:clamp(13px,3.7vw,16px);letter-spacing:0}
+ html[data-zg-marks] footer.footer .footer-line{grid-column:1/-1;grid-row:2}
+ html[data-zg-marks] footer.footer .back-up{grid-column:3;grid-row:1;padding-left:0}
+}
+</style></template>
+<script>
+function glyph(letter,foot=false){
+ const ink='var(--zg-ink)',blue='var(--zg-mid)',sun='var(--zg-sun)',paper='var(--zg-paper)';
+ const p=(d,c=ink)=>'<path d="'+d+'" fill="'+c+'" fill-rule="evenodd"/>';
+ const orb=(x,y,r,c=sun)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const line=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const el=(rx,ry,color,rot,weight)=>'<ellipse cx="32" cy="32" rx="'+rx+'" ry="'+ry+'" transform="rotate('+rot+' 32 32)" fill="none" stroke="'+color+'" stroke-width="'+weight+'"/>';
+ const spark=(x,y,s,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+p('M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z',c)+'</g>';
+ const groupOrbit=()=>'<g transform="rotate(-32 32 32)">'+line('M-1 32A33 12 0 0 0 65 32',blue,3.3)+'</g>';
+ let s='';
+ switch(letter){
+ case 'A':
+   s=p('M3 32L44 17 23 36Q22 37 20 36.5Z',blue)+p('M25 39L47 20 39 60 30 46 19 53Z')+spark(51,12,.96,sun);
+   if(foot)s+=p('M2 49L20 39 15 46Z M4 59L16 49 13 55Z',sun);
+   break;
+ case 'B':
+   s=orb(40,20,13)+p('M2 42L22 17 37 35 46 27 62 43Q50 38 39 42L22 26Z')+
+      p('M3 46Q18 36 34 44Q46 50 61 45Q49 56 31 50Q18 44 3 46Z',blue);
+   if(foot)s+=p('M11 52Q19 48 32 54Q44 59 53 54Q42 63 29 58Q20 53 11 52Z',ink)+line('M40 3V1.5M54 7L55.5 5.5M58 20H61M26 7L24 5',sun,2.4);
+   break;
+ case 'C':
+   s=p('M15 4H50Q60 4 60 15V49Q60 60 49 60H14Q4 60 4 49V15Q4 4 15 4Z')+
+     p('M28.8 11H35V28H53V34H41V45Q41 47 43 47H48Q49 47 49 45V41L54 43V48Q54 53 49 53H40Q35 53 35 48V34H29Q28 49 14 54L10 49Q22 45 23 34H11V28H28.8Z',paper)+
+     p('M11 16L16 12 24 22 19 26Z',paper)+spark(46,18,.81,'var(--zg-inset)');
+   if(foot)s+=line('M3 29V12Q3 3 12 3H30M61 35V52Q61 61 52 61H34',paper,2.8)+p('M2 26V11Q2 2 11 2H26V5H13Q5 5 5 13V26Z M62 38V53Q62 62 53 62H38V59H51Q59 59 59 51V38Z',sun);
+   break;
+ case 'D':
+   s=(foot?el(25,24,blue,-32,1.7):'')+el(33,12,blue,-32,3.3)+
+    p('M32 2C35 22 39 26 56 32C39 36 36 42 32 62C29 43 24 36 8 32C25 28 29 21 32 2Z',paper)+
+    p('M32 4C35.5 24 38 28 53 32C38 35.8 35.5 39 32 60C28 39.4 26 36 11 32C26 28 28 24 32 4Z')+
+    groupOrbit()+orb(54,12,5.8);
+   if(foot)s+=spark(11,10,.46,sun)+spark(52,54,.35,sun);
+   break;
+ case 'E':
+   s=p('M32 2L58 17 47 23 32 14 16 23 5 17Z',blue)+
+     p('M5 21L16 27V44L30 52V63L5 49Z')+
+     p('M59 21L48 27V44L34 52V63L59 49Z',sun)+
+     p('M20 28L30 34V47L20 41Z',blue)+p('M44 28L34 34V47L44 41Z',ink)+
+     (foot?spark(32,24,.72,sun):p('M32 18L42 24 32 30 22 24Z',sun));
+   break;
+ }
+ return '<svg class="zg-symbol" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+s+'</svg>'
+}
+
+function placeMarks(doc,css){
+ const root=doc.documentElement;
+ const header=doc.querySelector('.nav .nav-logo'),end=doc.querySelector('footer.footer');
+ if(!header||!end||!end.querySelector('.footer-light'))return;
+ const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ let last='';
+ function place(top,bottom){
+   const next=top+bottom;
+   if(last===next)return;
+   last=next;
+   for(const e of [header,end])e.querySelector('.zg-symbol')?.remove();
+   root.toggleAttribute('data-zg-marks',!!top);
+   if(!top)return;
+   header.insertAdjacentHTML('afterbegin',glyph(top));
+   end.insertAdjacentHTML('afterbegin',glyph(bottom,true))
+ }
+ return {place,header,end}
+}
+
+const names=['逐光之翼','山海初阳','光字印','星轨','三面一心'];
+const subs=['纸飞机与一颗星','山脊、朝阳与水波','把星光写进「光」','星芒与行星轨道','三个面，一束光'];
+const get=id=>document.getElementById(id),root=document.documentElement;
+const letters='ABCDE'.split(''),options=[...document.querySelectorAll('.group button')],areas=[...document.querySelectorAll('.rail button')];
+const params=new URLSearchParams(location.search);
+let first=letters.includes(params.get('top'))?params.get('top'):'A',last=letters.includes(params.get('foot'))?params.get('foot'):first;
+let scope=0,old=false,active=null,mode='学习';
+const cards=letters.map((ch,i)=>{
+ const b=document.createElement('button');
+ b.className='choice';b.setAttribute('aria-label',ch+' '+names[i]);
+ b.innerHTML='<span class="letter">'+ch+'<span class="pick"></span></span><span class="marks">'+glyph(ch)+glyph(ch,true)+'</span><strong>'+names[i]+'</strong><span class="sub">'+subs[i]+'</span>';
+ b.onclick=()=>choose(ch);
+ document.querySelector('.choices').append(b);return b
+});
+function choose(c){
+ if(scope!==2)first=c;
+ if(scope!==1)last=c;
+ old=false;render()
+}
+function render(){
+ cards.forEach((b,i)=>{
+  const t=letters[i]===first,f=letters[i]===last;
+  b.dataset.main=String(t);b.dataset.end=String(f);
+  b.setAttribute('aria-pressed',String(scope===1?t:scope===2?f:t&&f));
+  b.querySelector('.pick').textContent=t&&f?'整套 ✓':t?'左上角':f?'页脚':''
+ });
+ options.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===scope)));
+ areas.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===mode)));
+ root.dataset.area=mode;
+ get('markTop').innerHTML=old?'<i class="prev-header"></i>':glyph(first);
+ get('markEnd').innerHTML=old?'<i class="prev-end"></i>':glyph(last,true);
+ get('selection').innerHTML=old?'原版标识':'左上角 <b>'+first+'</b>　·　页脚 <b>'+last+'</b>';
+ get('reset').textContent=get('contrast').textContent=old?'返回新版':'对照原版';
+ for(const b of document.querySelectorAll('#liveTools [data-z]')){
+  const c=b.dataset.z;
+  b.setAttribute('aria-pressed',String(!old&&(scope===1?first===c:scope===2?last===c:first===c&&last===c)))
+ }
+ if(active)active.place(old?'':first,old?'':last);
+}
+function darkMode(on){
+ root.dataset.theme=on?'dark':'light';
+ get('theme').textContent=on?'浅色':'深色';
+ get('toggle').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">'+(on?'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M20 20l-2-2M4 20l2-2M20 4l-2 2"/>':'<path d="M21 14A9.3 9.3 0 0 1 10 3A9.3 9.3 0 1 0 21 14Z"/>')+'</svg>'
+}
+get('theme').onclick=get('toggle').onclick=()=>darkMode(root.dataset.theme!=='dark');
+options.forEach((b,i)=>b.onclick=()=>{scope=i;old=false;render()});
+areas.forEach(b=>b.onclick=()=>{mode=b.textContent;render()});
+get('reset').onclick=get('contrast').onclick=()=>{old=!old;render()};
+const frame=document.querySelector('iframe');let watcher,prior=0;
+function setup(doc){
+ if(!doc.documentElement.classList.contains('module-view'))return false;
+ if(active&&doc.querySelector('.nav .nav-logo')===active.header)return true;
+ const next=placeMarks(doc,document.querySelector('template').content.textContent);
+ if(!next)return false;
+ active=next;get('liveTools').hidden=false;render();return true
+}
+frame.addEventListener('load',()=>{
+ const doc=frame.contentDocument;if(!doc)return;
+ watcher?.disconnect();
+ if(!setup(doc)){
+   active=null;get('liveTools').hidden=true;
+   watcher=new MutationObserver(()=>{if(setup(doc))watcher.disconnect()});
+   watcher.observe(doc,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})
+ }
+});
+for(const b of document.querySelectorAll('#liveTools [data-z]'))b.onclick=()=>choose(b.dataset.z);
+get('real').onclick=()=>{
+ prior=window.scrollY;get('studio').hidden=true;get('live').hidden=false;
+ const target={学习:'learning-direction',工作:'work-production',生活:'life-health'}[mode];
+ if(!frame.hasAttribute('src'))frame.src='../system.html?v=fe4a9de#'+target;
+ else if(active){const t=frame.contentDocument.querySelector('a[href="#'+target+'"]');t?.click()}
+};
+get('back').onclick=()=>{
+ get('live').hidden=true;get('studio').hidden=false;window.scrollTo({top:prior,behavior:'instant'});get('real').focus({preventScroll:true})
+};
+darkMode(params.get('theme')==='dark');render();
+if(params.get('width')==='390'&&window===window.top){
+ const mobile=document.createElement('iframe');
+ mobile.style.cssText='display:block;width:min(390px,100%);height:100dvh;margin:auto;border:none';
+ mobile.title='窄屏试选';
+ const here=new URL(location.href);here.searchParams.delete('width');mobile.src=here.href;
+ document.body.replaceChildren(mobile)
+}
+</script></body></html>
