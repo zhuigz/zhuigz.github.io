@@ -135,7 +135,7 @@ html[data-spreads] #life #life-undertone .life-layers,html[data-spreads] #life #
 html[data-spreads] #life.studio #life-undertone .life-undertone a{
 display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:clamp(7px,calc(2vh - 7px),11px) 2px;min-height:0;min-width:0;margin:0;padding:0;border:none;border-radius:0;box-shadow:none;transform:none;background:transparent;text-decoration:none;
 font:640 clamp(16px,1.38vw,24px)/1.5 var(--headline);letter-spacing:.01em;color:var(--ink);transition:color .23s}
-html[data-spreads] #life.studio #life-undertone .life-undertone a:before,html[data-spreads] #life.studio #life-undertone .life-undertone a:after,html[data-spreads] #life #life-undertone .life-link span,html[data-spreads] #life #life-undertone .life-layers>i{display:none!important}
+html[data-spreads] #life.studio #life-undertone .life-undertone a:before,html[data-spreads] #life.studio #life-undertone .life-undertone a:after,html[data-spreads] #life #life-undertone .life-link span,html[data-spreads] #life #life-undertone .life-layers:before,html[data-spreads] #life #life-undertone .life-layers:after,html[data-spreads] #life #life-undertone .life-layers>i{display:none!important}
 html[data-spreads] #life #life-undertone .life-undertone a .vignette{grid-column:1/-1;grid-row:1;aspect-ratio:1;width:100%;border-radius:5px;background:var(--surface)}
 html[data-spreads] #life #life-undertone .life-undertone a .exitmark{width:1em;height:1em;color:var(--quiet);transition:transform .3s}
 html[data-spreads] #life.studio #life-undertone .life-undertone a:is(:hover,:focus-visible),html[data-spreads] #life.studio #life-undertone .life-undertone a.life-link{color:var(--metal)}
@@ -194,7 +194,7 @@ html[data-spreads] #life #life-connections .life-card:last-child{border-bottom:n
  html[data-spreads] #life #life-health .health-photos{grid-template-columns:1fr;gap:13px}
  html[data-spreads] #life #life-health .health-plate{aspect-ratio:1.68;align-items:center}
  html[data-spreads] .health-plate .painting:before{width:47%;left:76.5%;top:45%;transform-origin:center;aspect-ratio:1/2}
- html[data-spreads] #life-health figure:nth-child(-n+2) .painting:before{width:47%;left:76.5%;top:46%;aspect-ratio:1/2}
+ html[data-spreads] #life-health figure:nth-child(-n+2) .painting:before{top:0;translate:-50% 0}
  html[data-spreads] .health-plate .painting:after{background:linear-gradient(90deg,rgb(var(--fade)) 0 53%,rgba(var(--fade),.68) 54%,transparent 60%)}
  html[data-spreads] #life #life-health .health-plate figcaption{padding:0 0 0 5%;width:56%;gap:7px}
  html[data-spreads] #life #life-health .health-plate h3{font-size:clamp(21px,6.3vw,31px)}
