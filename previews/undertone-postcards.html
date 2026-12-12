@@ -48,6 +48,8 @@
 }
 @container(max-width:325px){.post-ink{width:68px}.post-word{padding:14px 9px 11px}}
 @media(prefers-reduced-motion:reduce){.post-book *{transition:none!important}}
+.post-stop small{max-width:calc(100% - 12px);white-space:pre-line;word-break:keep-all}
+@container(min-width:791px) and (max-width:960px){.post-stop small{max-width:calc(100% - 6px);font-size:11px;word-break:normal}}
 .post-toggle{font:inherit;letter-spacing:.02em;cursor:pointer;min-height:38px;background:#15151d;color:#eee1c9;border:1px solid #f3daac45;border-radius:6px;padding:5px 13px}.post-toggle:hover{border-color:var(--gold)}@media(max-width:620px){.post-toggle{padding:4px 7px;font-size:12px;flex-shrink:0}.nav .nav-actions{gap:10px}.nav .nav-actions>a[href="#top"]{display:none}}@media(max-width:370px){.nav .nav-actions>a{display:none}}</style></template><script>
 function travelPrint(i) {
  let seed=17326+i*139,rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
@@ -224,7 +226,7 @@ function mountPostcards(doc){
  const buttons=stops.map(([reg,city,spot],i)=>{
    const b=doc.createElement('button');b.className='post-stop';b.type='button';b.setAttribute('aria-label',city+' · '+spot);
    b.innerHTML='<i aria-hidden="true"></i><span></span><small></small>';
-   b.querySelector('span').textContent=city;b.querySelector('small').textContent=spot;
+   b.querySelector('span').textContent=city;b.querySelector('small').textContent=spot.replace(' · ',String.fromCharCode(10));
    b.onclick=()=>show(i);row.append(b);return b
  });
  let current=-1;
@@ -235,7 +237,7 @@ function mountPostcards(doc){
   q('.post-ink text').textContent=region;q('.post-city').textContent=city;q('.post-place').textContent=spot;
   q('.post-flip b').textContent='0'+(n+1);
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(n===j)));
-  q('[role=status]').textContent='第'+(n+1)+'站，'+region+'，'+city+'，'+spot;
+  q('[role=status]').textContent='第'+(n+1)+'站，'+(region===city?'':region+'，')+city+'，'+spot;
   if(current>=0&&!reduced.matches&&land.animate){
    land.animate([{opacity:.55},{opacity:1}],{duration:300,easing:'ease-out'});
    q('.post-ink').animate([{transform:'rotate(-13deg) scale(1.15)',opacity:.25},{transform:'rotate(-8deg) scale(1)',opacity:.93}],{duration:230,easing:'ease-out'})
