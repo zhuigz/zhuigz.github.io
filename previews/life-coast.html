@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>人生系统 · 生活内页预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#212123;color:#f4f0ea;font:14px/1.4 system-ui,"Microsoft YaHei",sans-serif}
+iframe{display:block;width:100%;border:0;flex:1;min-height:0}
+[hidden]{display:none!important}
+aside{--line:#464447;--ink:#f6f1e8;--muted:#c4bfba;--active:#97e3d3;--contrast:#29221d;display:flex;align-items:center;justify-content:center;gap:15px;min-height:50px;background:#1a1a1c;color:var(--ink);border-top:1px solid var(--line);padding:6px 10px}
+aside.light{--line:#d9d2c6;--ink:#272521;--muted:#5e5549;--active:#145e5f;--contrast:#fffdf6;background:#f3efe7}
+button{font:inherit;border:1px solid transparent;color:var(--muted);background:none;padding:6px 14px;cursor:pointer;border-radius:5px}
+button:hover{border-color:var(--line);color:var(--ink)}
+button[aria-pressed=true]{background:var(--active);color:var(--contrast);font-weight:600}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+[role=group]{display:flex;align-items:center;gap:4px}
+#bar-label{font-size:12px;letter-spacing:.12em;color:var(--muted);padding-right:17px;border-right:1px solid var(--line)}
+@media(max-width:640px){#bar-label{display:none}aside{min-height:47px;gap:0}button{font-size:12px;padding:7px 8px}[role=group]{gap:2px}}
+</style>
+</head>
+<body>
+<iframe title="人生系统 · 生活内页"></iframe>
+<aside hidden>
+<span id="bar-label">内页预览</span>
+<div role="group" aria-label="预览章节">
+<button>身心健康</button><button>情感连接</button><button>生命底色</button><button aria-pressed="false">对照现版</button>
+</div></aside>
+<template><style>#shelf-art{display:none}
+@media(min-width:901px){
+html.module-view[data-reading] body:has(#life:not([hidden])){
+ --paper:#121418;--ink:#f2f3f2;--soft:#d9dfe1;--quiet:#a7b4ba;--rule:#30363b;--surface:#1a2027;--metal:#86dacc;--tint:#263435;
+ --rail:#17232c;--onrail:#133e3f;--sel:#97e3d3;--hfont:"Noto Sans SC","Microsoft YaHei",sans-serif;
+ --gutter:max(5.7vw,calc((100vw - 1500px)/2));--topgap:clamp(28px,5.25vh,68px);
+ background:var(--paper);color:var(--ink)
+}
+html.module-view[data-reading][data-theme=light] body:has(#life:not([hidden])){
+ --paper:#f6f3eb;--ink:#212a2c;--soft:#38484a;--quiet:#566265;--rule:#cdd3cd;--surface:#eeeae1;--metal:#12665f;--tint:#cce5db;
+ --rail:#e0f1e8;--onrail:#fffff5;--sel:#145e5f;--hfont:"Noto Serif SC",STSong,SimSun,serif
+}
+html[data-reading] body:has(#life:not([hidden])) .nav{background:var(--paper);padding-inline:var(--gutter)}
+html[data-reading] body:has(#life:not([hidden])) .nav-logo{font:700 19px/1.25 "Noto Sans SC","Microsoft YaHei",sans-serif;gap:10px}
+html[data-reading] body:has(#life:not([hidden])) .nav .nav-logo::before{
+ width:24px;height:24px;background:repeating-conic-gradient(from 0deg,currentColor 0deg 10deg,transparent 11deg 20deg);
+ mask:radial-gradient(circle,#0000 0 28%,black 30%);border:none;color:var(--metal)}
+html[data-reading] body:has(#life:not([hidden])) :is(.container,footer.footer){margin-inline:auto;width:calc(100% - 2 * var(--gutter));max-width:none}
+html[data-reading] body:has(#life:not([hidden])) footer.footer{padding-block:22px}
+html[data-reading] #life.studio:not([hidden]){
+ position:relative;width:100%;max-width:none;display:grid;grid-template-columns:clamp(224px,21.2vw,328px) minmax(0,1fr);
+ grid-template-areas:"rail reading";grid-template-rows:auto;column-gap:clamp(42px,5vw,88px);padding:var(--topgap) 0 clamp(34px,5.2vh,66px);align-items:start
+}
+html[data-reading] #life.studio .leaf{
+ position:sticky;top:calc(var(--module-nav-offset,63px) + var(--topgap));display:flex;flex-direction:column;align-self:start;
+ isolation:isolate;grid-area:rail;overflow:hidden;border-radius:8px;background:var(--rail);--pad:clamp(19px,2vw,33px);
+ box-shadow:inset 0 0 0 1px #48878414
+}
+html.module-view[data-reading] #life.studio .leaf .room-heading{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:14px;min-height:0;padding:var(--pad) var(--pad) 0;background:transparent}
+html[data-reading] #life.studio .room-heading .room-land{display:none}
+html[data-reading] body:has(#life:not([hidden])) footer.footer .footer-text{color:var(--ink)}
+html[data-reading] #life.studio .section-title{color:var(--ink);font:650 clamp(32px,2.9vw,47px)/1.35 var(--hfont);letter-spacing:.02em}
+html[data-reading] #life.studio .section-label{display:inline;order:2;margin:0;padding:0;color:var(--metal);font:italic 22px/1 Georgia,serif;letter-spacing:0;text-transform:none}
+html[data-reading] #life .section-label:before,html[data-reading] #life .section-label:after{display:none}
+html[data-reading] #life.studio .life-directory{display:grid;grid-template-columns:100%;position:relative;overflow:visible;border:0;margin:clamp(16px,3vh,36px) calc(var(--pad) - 8px) 0}
+html[data-reading] #life.studio .life-directory a{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:clamp(48px,7.2vh,69px);padding:0 10px;border-radius:5px;color:var(--soft);border:0;transition:background .22s,color .2s;font:480 clamp(16px,1.3vw,21px)/1.5 "Noto Sans SC","Microsoft YaHei",sans-serif}
+html[data-reading] #life.studio .life-directory a:before{content:attr(data-n);display:inline;font:400 13px/1 Consolas,monospace;background:transparent;color:currentColor;opacity:.75;letter-spacing:.04em}
+html[data-reading] #life.studio .life-directory a[aria-current]{font-weight:650;background:var(--sel);color:var(--onrail)}
+html[data-reading] #life.studio .life-directory a[aria-current]:after{content:'→';color:currentColor;margin-left:auto;font-size:19px}
+html[data-reading] #life.studio .life-directory a:hover:not([aria-current]){color:var(--metal);background:#7ab2aa23}
+html[data-reading] #life.studio #shelf-art{display:block;width:100%;position:relative;height:clamp(153px,27vh,302px);pointer-events:none;overflow:hidden;mask-image:linear-gradient(transparent,#000 25%)}
+#shelf-art canvas{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 64%;transition:opacity .45s}
+#shelf-art canvas:first-child{opacity:0}
+html[data-theme=light] #shelf-art canvas:first-child{opacity:1}
+html[data-theme=light] #shelf-art canvas:last-child{opacity:0}
+html[data-reading] #life.studio .room-return{position:absolute;top:var(--topgap);right:0;z-index:1;margin:0;padding:0 0 0 39px;font:500 14px/1.3 system-ui,sans-serif;color:var(--quiet);align-self:center}
+html[data-reading] #life.studio .room-return:after{content:"←";left:0;right:auto;width:28px;height:28px;transition:transform .2s;color:var(--ink)}
+html[data-reading] #life.studio .room-return:hover:after{transform:translateX(-4px)}
+html[data-reading] #life.studio .life-chapters{max-width:100%}
+html[data-reading] #life.studio .life-block>h2,html[data-reading] #life.studio #life-health>h2{display:flex;align-items:center;gap:16px;padding:0 106px 23px 0;color:var(--ink);font:660 clamp(38px,3.55vw,62px)/1.23 var(--hfont);letter-spacing:.02em;border-bottom:1px solid var(--rule);margin:0 0 clamp(22px,3.6vh,45px)}
+html[data-reading] #life-health .health-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.65vw,32px)}
+html[data-reading] #life #life-health .health-plate{display:block;margin:0;padding:0;border:0}
+html[data-reading] #life #life-health img{border-radius:5px;aspect-ratio:1.13;max-height:34vh;object-fit:cover;object-position:center}
+html[data-reading] #life #life-health figcaption{padding:clamp(17px,2.6vh,26px) 0;border:0;gap:12px}
+html[data-reading] #life #life-health figcaption h3{font:640 clamp(23px,1.95vw,34px)/1.35 var(--hfont)}
+html[data-reading] #life #life-health figcaption ul{gap:3px 15px;font:400 clamp(15px,1.18vw,19px)/1.65 "Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--soft)}
+html[data-reading] #life #life-connections .relation-index{gap:10px 24px;display:flex;margin:-8px 0 19px}
+html[data-reading] #life #life-connections .relation-index a{font-size:15px;color:var(--metal);text-decoration:none}
+html[data-reading] #life #life-connections .relation-index a:hover{text-decoration:underline}
+html[data-reading] #life #life-connections .life-connections{display:block;max-width:48em}
+html[data-reading] #life #life-connections .life-card{padding:clamp(20px,3.2vh,38px) 0;display:block}
+html[data-reading] #life #life-connections .life-card h3,html[data-reading] #life #life-connections .life-card h4{color:var(--ink);font:640 clamp(23px,1.9vw,32px)/1.45 var(--hfont);margin-bottom:10px}
+html[data-reading] #life #life-connections :is(.life-note,.life-items,.life-principles li,.life-principles li:first-child){font:400 clamp(16px,1.26vw,20px)/1.9 "Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--soft);text-wrap:pretty}
+html[data-reading] #life #life-connections .life-love .life-principles li{padding-block:12px;border-bottom:0}
+html[data-reading] #life #life-connections .life-love .life-principles li:before{top:21px;color:var(--metal);font-size:13px}
+html[data-reading] #life #life-connections .life-love h4{margin-top:28px;border-left:3px solid var(--metal);padding-left:14px}
+html[data-reading] #life #life-connections .life-love h4 span{color:var(--quiet)}
+@media(max-height:665px){html[data-reading] #life.studio #shelf-art{height:clamp(105px,23vh,152px)}}
+@media(max-height:520px){html[data-reading] #life.studio .leaf{position:static}}
+}
+@media(prefers-reduced-motion:reduce){#shelf-art canvas{transition:none}}</style></template>
+<script>
+// Two prints for the chapter index.
+function paintCoast(canvas,night){
+  const w=1080;
+  canvas.width=canvas.height=w;
+  const c=canvas.getContext('2d',{alpha:false});
+  c.scale(w/600,w/600);
+  let seed=217;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const TAU=Math.PI*2;
+  const grad=(y,end,...colors)=>{const g=c.createLinearGradient(0,y,0,end);colors.forEach((col,j)=>g.addColorStop(j/(colors.length-1),col));return g};
+  const box=(x,y,a,b,fill)=>{c.fillStyle=fill;c.fillRect(x,y,a,b)};
+  const dot=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+  const line=(x,y,X,Y,col,width=1)=>{c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()};
+  const haze=(x,y,r,...colors)=>{const g=c.createRadialGradient(x,y,0,x,y,r);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));dot(x,y,r,g)};
+  function poly(a,col){c.beginPath();a.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill()}
+  function rugged(a,noise){
+    let out=[a[0]];
+    function part(x,y,X,Y,d){
+      if(X-x<1.2){out.push([X,Y]);return}
+      let m=(x+X)/2,h=(y+Y)/2+(rand()-.5)*d;
+      part(x,y,m,h,d*.61);part(m,h,X,Y,d*.61)
+    }
+    for(let j=1;j<a.length;j++)part(...a[j-1],...a[j],noise);
+    return out
+  }
+  const range=(a,noise,col,base=604)=>poly([...rugged(a,noise),[a.at(-1)[0],base],[a[0][0],base]],col);
+  function glint(x,y,size,col){
+    haze(x,y,size*1.5,col+'55',col+'00');
+    poly([[x-size,y],[x-size*.13,y-.7],[x,y-size*1.33],[x+.75,y-.7],[x+size,y],[x+.75,y+.7],[x,y+size*1.33],[x-.75,y+.7]],col)
+  }
+  function birds(x,y,color,count){
+    for(let i=0;i<count;i++){
+      let xx=x+i*18+rand()*11,yy=y+rand()*37-i*3,s=4+rand()*7;
+      c.save();c.translate(xx,yy);c.rotate(rand()-.4);c.scale(s,s);c.fillStyle=color;c.beginPath();c.moveTo(-1,-.25);c.quadraticCurveTo(-.42,-.36,0,.03);c.quadraticCurveTo(.36,-.43,1,-.35);c.quadraticCurveTo(.4,-.26,0,.22);c.quadraticCurveTo(-.44,-.21,-1,-.25);c.fill();c.restore()
+    }
+  }
+
+
+  const sky=night?['#17232c','#144453','#167677','#f0be7e']:['#e0f1e8','#91cec9','#ffdd9c','#fca867'];
+  box(0,0,600,600,grad(0,361,...sky));
+  if(night){
+    for(let i=0;i<420;i++){c.globalAlpha=rand()*.7;dot(rand()*600,rand()*320,.2+rand()**5*1.6,'#cdeeff')}
+    c.globalAlpha=1;
+    for(let j=0;j<90;j++){
+      const t=j/89;c.beginPath();
+      for(let x=0;x<=610;x+=5){
+        const y=116+t*132+62*Math.cos(x/126+2*t)+48*Math.sin(x/97-t*2);
+        if(!x)c.moveTo(x,y);else c.lineTo(x,y)
+      }
+      c.lineWidth=1;c.strokeStyle='rgba(112,255,219,'+(.1+.26*Math.sin(t*3.14))+')';c.stroke()
+    }
+    for(const p of [[146,147,6],[323,86,4],[194,225,4],[495,128,5]])glint(...p,'#fffbe2');
+  }
+  haze(399,258,123,night?'#afefdfaa':'#ffee81aa','#fff5ce00');
+  dot(399,258,56,night?'#fff7d1':'#fffbd7');
+  birds(170,183,night?'#10303e':'#265756',5);
+  range([[0,185],[52,213],[116,282],[180,265],[229,316],[287,317],[388,339],[499,275],[546,290],[600,271]],21,night?'#125169':'#74b3a7',361);
+  range([[0,227],[73,257],[157,282],[241,330],[372,356],[460,339],[535,267],[600,259]],16,night?'#0a384a':'#438986',365);
+  range([[0,284],[77,324],[148,327],[211,356],[520,356],[600,304]],14,night?'#092936':'#145861',365);
+  box(0,357,600,243,night?grad(357,603,'#25878c','#08455a','#052738','#081b26'):grad(357,603,'#b8e6d1','#46abac','#0c858e','#125168','#073241'));
+  for(let j=0;j<3400;j++){
+    let d=rand(),x=rand()*613-10,y=357+d*244;
+    box(x,y,rand()*24+1,.35+rand()*d*2,rand()>.45?'#03485544':'#b4fff534')
+  }
+  for(let j=0;j<1150;j++){let d=rand(),x=390+(rand()-.5)*(28+200*d)*rand();box(x,357+234*d,2+rand()*(6+d*18),.5+rand()*1.35,rand()<.5?'#fff3bdaf':'#ffedb875')}
+  for(const [x,y,s] of [[193,488,1.09],[491,406,.31],[116,387,.21]]){
+    c.save();c.translate(x,y);c.scale(s,s);
+    line(0,0,0,-145,'#153442',2);
+    poly([[-3,-140],[-63,-12],[-3,-12]],'#fff9de');
+    poly([[-5,-136],[-22,-13],[-4,-13]],'#eedbb0');
+    poly([[4,-110],[51,-17],[5,-12]],'#ffd07a');
+    poly([[1,-145],[25,-140],[1,-136]],'#ed5c30');
+    poly([[-64,-6],[57,-6],[43,5],[-46,5]],'#103b43');
+    for(let j=0;j<58;j++){let d=rand();box(rand()*20-43+d*21,6+94*d,rand()*50,1.7,rand()<.5?'#fff8c93a':'#00233388')}
+    c.restore()
+  }
+  for(let [x,y] of [[396,403],[421,449],[390,486],[345,536],[457,550]])glint(x,y,5,'#ffffd7');
+  const pixels=c.getImageData(0,0,w,w),buf=pixels.data;
+  for(let i=0;i<buf.length;i+=4){
+    const n=(rand()+rand()-1)*27;
+    buf[i]+=n;buf[i+1]+=n;buf[i+2]+=n
+  }
+  c.putImageData(pixels,0,0)
+}
+const frame=document.querySelector('iframe'),bar=document.querySelector('aside');
+const variants=[...bar.querySelectorAll('button')];
+let preview=true,installed,observer,route,change;
+function install(doc){
+ const room=doc.querySelector('#life.studio'),win=doc.defaultView;
+ if(!room||!doc.querySelector('#life-health')||!doc.querySelector('#ls-catalog-panel'))return false;
+ if(installed===room)return true;
+ const root=doc.documentElement,heading=room.querySelector('.room-heading'),index=room.querySelector('.life-directory');
+ const links=[...index.querySelectorAll('a')];
+ if(links.length!==3)return false;
+ installed=room;
+ const breakpoint=win.matchMedia('(min-width:901px)');
+ const skin=doc.createElement('style');skin.textContent=document.querySelector('template').content.textContent;doc.head.append(skin);
+ const leaf=doc.createElement('div');leaf.className='leaf';
+ const placeholder=doc.createComment('chapter list'),marker=doc.createComment('cover');
+ heading.before(marker);index.before(placeholder);
+ const art=doc.createElement('div');art.id='shelf-art';art.setAttribute('aria-hidden','true');
+ for(let i=0;i<2;i++){
+  const canvas=doc.createElement('canvas');paintCoast(canvas,!!i);art.append(canvas)
+ }
+ links.forEach((a,i)=>a.dataset.n='0'+(i+1));
+ function repaint(){
+   bar.classList.toggle('light',root.dataset.theme==='light');
+   const chapter=room.hidden?null:links.findIndex(a=>a.hasAttribute('aria-current'));
+   variants.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===3?!preview:i===chapter)));
+ }
+ change=(enabled)=>{
+   preview=enabled;
+   variants[3].textContent=enabled?'对照现版':'返回新版';
+   const on=preview&&breakpoint.matches;
+   if(on&&!leaf.isConnected){marker.after(leaf);leaf.append(heading,index,art)}
+   if(!on&&leaf.isConnected){marker.after(heading);placeholder.after(index);leaf.remove()}
+   root.toggleAttribute('data-reading',on);
+   repaint()
+ }
+ route=n=>{links[n].click();win.scrollTo({top:0,behavior:'instant'});repaint()};
+ breakpoint.addEventListener('change',()=>change(preview));
+ const monitor=new MutationObserver(repaint);
+ monitor.observe(root,{attributeFilter:['data-theme']});
+ monitor.observe(room,{attributeFilter:['hidden','aria-current'],subtree:true});
+ win.addEventListener('pagehide',()=>{bar.hidden=true;monitor.disconnect()},{once:true});
+ bar.hidden=false;change(preview);
+ if(room.hidden)route(location.hash==='#connections'?1:0);else repaint();
+ return true
+}
+variants.forEach((b,i)=>b.onclick=()=>{
+ if(i===3){change(!preview);frame.contentWindow.scrollTo({top:0,behavior:'instant'})}
+ else route(i)
+});
+frame.addEventListener('load',()=>{
+ const doc=frame.contentDocument;
+ if(!doc||installed&&installed===doc.querySelector('#life.studio'))return;
+ observer?.disconnect();bar.hidden=true;
+ if(!install(doc)){
+   observer=new MutationObserver(()=>{if(install(doc))observer.disconnect()});
+   observer.observe(doc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})
+ }
+});
+frame.src='../system.html#life-health';
+</script></body></html>
