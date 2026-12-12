@@ -62,7 +62,7 @@ html[data-optics] body:has(#learning:not([hidden])) footer.footer .footer-text{c
 html[data-optics] #learning.studio .section-title{color:var(--ink);font:650 clamp(32px,2.9vw,47px)/1.35 var(--hfont);letter-spacing:.02em}
 html[data-optics] #learning.studio .section-label{display:inline;order:2;margin:0;padding:0;color:var(--metal);font:italic 22px/1 Georgia,serif;letter-spacing:0;text-transform:none}
 html[data-optics] #learning .section-label:before,html[data-optics] #learning .section-label:after{display:none}
-html[data-optics] #learning.studio .learn-nav{display:grid;grid-template-columns:100%;position:relative;overflow:visible;border:0;margin:clamp(16px,3vh,36px) calc(var(--pad) - 8px) 0}
+html[data-optics] #learning.studio .learn-nav{top:auto;display:grid;grid-template-columns:100%;position:relative;overflow:visible;border:0;margin:clamp(16px,3vh,36px) calc(var(--pad) - 8px) 0}
 html[data-optics] #learning.studio .learn-nav a{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:clamp(48px,7.2vh,69px);padding:0 10px;border-radius:5px;color:var(--soft);border:0;transition:background .22s,color .2s;font:480 clamp(16px,1.3vw,21px)/1.5 "Noto Sans SC","Microsoft YaHei",sans-serif}
 html[data-optics] #learning.studio .learn-nav a:before{content:attr(data-n);display:inline;font:400 13px/1 Consolas,monospace;background:transparent;color:currentColor;opacity:.75;letter-spacing:.04em}
 html[data-optics] #learning.studio .learn-nav a[aria-current]{font-weight:650;background:var(--sel);color:var(--onrail)}
@@ -78,6 +78,7 @@ html[data-optics] #learning.studio .learn-question{font:460 clamp(16px,1.25vw,21
 html[data-optics] #learning .astro-scene{--zenith:#17253f;--after:#655983;display:block;width:100%;height:auto;margin-top:8px;mask-image:linear-gradient(transparent,#000 24%);pointer-events:none}
 html[data-optics][data-theme=light] #learning .astro-scene{--zenith:#91b8d8;--after:#ffcb88}
 html[data-optics] #learning .astro-shelf .section-label{display:inline;position:static;visibility:visible}
+html[data-optics] #learning.studio .learn-nav{top:auto}
 html[data-optics] #learning.studio .learn-nav a{box-shadow:none;text-decoration:none}
 @media(max-height:560px){html[data-optics] #learning.studio .astro-shelf{position:static}}
 }
@@ -87,6 +88,7 @@ html[data-astro] #learning.studio #learning-direction .direction-sketch{display:
 html[data-astro] #learning.studio #learning-direction .optics{display:block;width:100%;border-radius:6px;background:radial-gradient(ellipse at 50% 110%,#224673 0,transparent 80%),linear-gradient(130deg,#0a162b,#132e50 57%,#10192e);box-shadow:inset 0 0 0 1px #9dbbd725}
 html[data-astro] #learning.studio #learning-direction article+article .optics{background:radial-gradient(ellipse at 25% 10%,#393068,transparent 80%),linear-gradient(130deg,#10162d,#1e2646 60%,#101d36)}
 html[data-astro] #learning.studio #learning-direction .direction-spread article h3{font:650 clamp(28px,2.38vw,39px)/1.25 var(--hfont,var(--serif));margin:19px 0 0;padding:0;letter-spacing:.015em;color:var(--ink)}
+html[data-astro] #learning.studio .learn-head h2[tabindex]:focus:not(:focus-visible){outline:none}
 html[data-astro] #learning.studio #learning-direction .direction-spread article:first-child h3{font:600 clamp(30px,2.64vw,43px)/1.14 Georgia,serif;letter-spacing:.015em}
 html[data-astro] #learning.studio #learning-direction .learn-en{order:3;margin:16px 0 0;padding-top:9px;border-top:1px solid var(--rule);font:italic clamp(15px,1.15vw,20px)/1.45 Georgia,serif;color:var(--metal)}
 html[data-astro] #learning.studio #learning-direction .direction-spread article p{font:400 clamp(16px,1.16vw,20px)/1.84 system-ui,"Microsoft YaHei",sans-serif;color:var(--soft);margin:12px 0 0;letter-spacing:.015em;text-wrap:pretty}
@@ -118,7 +120,7 @@ function sky(){
  ridges(232,27,'#a48697',0)+ridges(268,35,'#666f91',-2)+ridges(310,44,'#344d76',-1.3)+
  '<path d="M0 330L95 297 210 299 251 320 331 339 356 361 430 376 600 417V420H0" fill="#162f51"/>'+
  '<path d="M88 310v-64h155v64z" fill="url(#copper)"/><path d="M79 251v-12H252v12z" fill="#112742"/><path d="M88 238A77 77 0 0 1 242 238Z" fill="url(#copper)"/>'+
- '<g fill="none" stroke="#24334d" stroke-width="2">'+repeat(7,i=>'<path d="M165 161 Q'+(42+i*41)+' 189 '+(91+i*25)+' 238"/>')+'</g>'+
+ '<g fill="none" stroke="#24334d" stroke-width="2">'+repeat(7,i=>'<path d="M165 161 Q'+(87+i*26)+' 189 '+(91+i*25)+' 238"/>')+'</g>'+
  '<path d="M146 241Q146 184 171 160L201 168Q183 189 184 241Z" fill="#122039"/>'+
  '<g transform="translate(166 221) rotate(-32)"><rect x="-5" y="-12" width="121" height="24" fill="#192743"/><path fill="#fff1c3" d="M16-10h96v4H16Z"/><path fill="#12203a" d="M101-17h21v34h-21z"/><path fill="#dc9c61" d="M100-16h5v32h-5zM28-13h5v26h-5z"/></g>'+
  '<path d="M88 254H243" stroke="#fcd694" stroke-width="3"/>'+repeat(8,i=>'<rect x="'+(94+i*19)+'" y="267" width="8" height="21" fill="'+(i%3?'#ffd677':'#192343')+'"/>')+
@@ -182,7 +184,7 @@ function install(doc){
    if(!wide&&shelf.isConnected){marker.after(heading);nav.after(index);shelf.remove()}
    root.toggleAttribute('data-optics',wide);
    root.toggleAttribute('data-astro',enabled);
-   art.forEach((el,i)=>{if(enabled)entries[i].prepend(el);else el.remove()});
+   art.forEach((el,i)=>{if(!enabled)el.remove();else if(!el.isConnected)entries[i].prepend(el)});
    repaint()
  }
  breakpoint.addEventListener('change',()=>change(preview));
@@ -197,6 +199,9 @@ function install(doc){
    else route(i)
  });
  if(room.hidden)route(0);
+ const win=doc.defaultView;
+ const top=()=>win.scrollTo({top:0,behavior:'instant'});
+ top();win.requestAnimationFrame(()=>win.requestAnimationFrame(top));
  return true
 }
 frame.addEventListener('load',()=>{
