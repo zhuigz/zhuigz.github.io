@@ -1564,6 +1564,74 @@ h3.subsection-label:focus-visible { outline: 2px solid var(--sc); outline-offset
 .post-stop small{max-width:calc(100% - 12px);white-space:pre-line;word-break:keep-all}
 @container(min-width:791px) and (max-width:960px){.post-stop small{max-width:calc(100% - 6px);font-size:11px;word-break:normal}}
 </style>
+<style id="flavor-styles">
+#s5.fl-on .section-sub{margin-bottom:32px}
+#s5.fl-on .section-title{margin-bottom:12px}
+#s5 .flavors[hidden],#s5 .food-section[hidden]{display:none!important}
+.flavors{display:grid;grid-template-columns:44fr 51fr;gap:5%;align-items:stretch;--rim:#ecbc8290;--silk:#f3d4a8;--song:"Noto Serif SC","Songti SC",serif;isolation:isolate}
+.flavors button{font:inherit;cursor:pointer;margin:0;border:0;padding:0;text-align:left;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
+.flavors button:focus-visible{outline:2px solid #ffdc9f;outline-offset:3px}
+.fl-vista{margin:0;position:relative;min-height:0;align-self:stretch;touch-action:pan-y pinch-zoom;user-select:none;background:#251c19;border-radius:12px;box-shadow:0 20px 65px -28px #a84a1666}
+.fl-panes,.fl-vista:after,.fl-panes>.fl-crop{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.fl-crop{display:block;position:relative;overflow:hidden;isolation:isolate}
+.fl-crop:before{content:"";position:absolute;left:-.6%;top:-.6%;width:202.4%;height:202.4%;background-image:var(--fl-art);background-position:25% 25%;background-size:cover}
+.fl-c1:before,.fl-c3:before{left:-101.8%;background-position-x:75%}
+.fl-c2:before,.fl-c3:before{top:-101.8%;background-position-y:75%}
+.fl-panes>.fl-crop{opacity:0;transition:opacity .36s ease}
+.fl-panes>.is-lit{opacity:1}
+.fl-vista:after{content:"";background:linear-gradient(transparent 61%,#100c0b44 74%,#100c0bdf);box-shadow:inset 0 0 0 1px #f9db9a45;pointer-events:none}
+.fl-vista figcaption{position:absolute;inset:auto 6% 6%;display:flex;justify-content:space-between;align-items:end;gap:8px;z-index:1;color:white;text-shadow:0 1px 8px #30160f}
+.fl-vista small{display:block;font:500 12px/1.5 Outfit,sans-serif;letter-spacing:3px;color:#ffebc5;margin-bottom:4px}
+.fl-vista strong{display:block;font:600 clamp(19px,2.1vw,28px)/1.45 var(--song);letter-spacing:.05em}
+.fl-turn{display:flex;gap:10px}
+.fl-turn button{border:1px solid #ffedd388;border-radius:50%;display:grid;place-items:center;width:42px;height:42px;background:#18100d55;backdrop-filter:blur(8px);color:#fff8e9}
+.fl-turn svg{fill:none;stroke:currentColor;stroke-width:1.5;width:20px}
+.fl-list{display:grid;grid-template-rows:repeat(4,auto);border-top:1px solid #deb28242;min-height:clamp(424px,42vw,500px)}
+.fl-list button{position:relative;display:grid;grid-template-columns:clamp(58px,6vw,78px) 1fr 12px;align-items:center;gap:clamp(14px,1.65vw,24px);border-bottom:1px solid #deb28242;padding:16px 9px 16px 0;transition:background .2s}
+.fl-list .fl-crop{aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #ffebbc3d;filter:saturate(.8) brightness(.9)}
+.fl-cat{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:7px}
+.fl-cat b{font:600 clamp(18px,1.6vw,22px)/1.4 var(--song);letter-spacing:.04em}
+.fl-cat small{font:400 11px/1.35 Outfit,sans-serif;color:#b7a799;letter-spacing:1.7px}
+.fl-entries{display:flex;flex-wrap:wrap;column-gap:1.08em;font:400 15px/1.9 "Noto Sans SC",sans-serif;color:#c9c3be}
+.fl-entries span{position:relative;white-space:nowrap}
+.fl-entries span+span:before{content:"";position:absolute;top:50%;left:-.54em;transform:translate(-50%,-50%);background:#b18b63;width:2px;height:2px;border-radius:50%}
+.fl-copy{overflow:hidden;min-width:0}
+.fl-gem{height:8px;width:8px;border:1px solid #d7b58d77;transform:rotate(45deg);justify-self:end}
+.fl-list [aria-pressed=true] .fl-cat{color:var(--silk)}
+.fl-list [aria-pressed=true] small{color:#e7b57e}
+.fl-list [aria-pressed=true] .fl-entries{color:#f1eae2}
+.fl-list [aria-pressed=true] .fl-crop{filter:none;box-shadow:0 0 0 3px #0f0d0d,0 0 0 4px #f8c989}
+.fl-list [aria-pressed=true] .fl-gem{border-color:var(--silk);background:var(--silk);box-shadow:0 0 12px #ffb05599}
+@media(hover:hover){.fl-list button:hover .fl-cat{color:var(--silk)}.fl-list button:hover .fl-crop{filter:none}.fl-turn button:hover{background:#27160fc9}}
+@media(min-width:781px) and (max-width:980px){
+ .flavors{grid-template-columns:42fr 54fr;gap:4%}
+ .fl-list button{grid-template-columns:50px 1fr 8px;gap:14px;padding-block:11px}
+ .fl-entries{font-size:14px}.fl-vista figcaption{inset:auto 5% 5%}
+ .fl-list{min-height:390px}
+}
+@media(max-width:780px){
+ .flavors{grid-template-columns:minmax(0,1fr);gap:8px}
+ .fl-vista{height:clamp(204px,69vw,360px)}
+ #s5.fl-on .section-sub{margin-bottom:20px;font-size:14px;line-height:1.75}
+ #s5.fl-on .section-label{margin-bottom:9px}
+ #s5.fl-on .section-title{margin-bottom:9px}
+ .fl-vista figcaption{inset:auto 5% 7%}
+ .fl-vista:after{background:linear-gradient(transparent 48%,#100c0bd9)}
+ .fl-vista small{font-size:10px;margin-bottom:1px;letter-spacing:2px}
+ .fl-turn{gap:8px}.fl-turn button{width:38px;height:38px}
+ .fl-list{min-height:0;border-top:0}
+ .fl-list button{grid-template-columns:46px minmax(0,1fr) 8px;gap:14px;padding:13px 4px}
+ .fl-cat{gap:10px;margin-bottom:4px}.fl-cat b{font-size:17px}
+ .fl-cat small{letter-spacing:1.2px;font-size:10px}
+ .fl-entries{font-size:13px;line-height:1.75}
+ .fl-gem{height:6px;width:6px}
+}
+@media(max-width:369px){
+ .fl-list button{gap:10px;grid-template-columns:39px minmax(0,1fr) 6px}
+ .fl-vista strong{font-size:17px}.fl-turn{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.flavors *{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -3411,6 +3479,95 @@ function mountPostcards(doc){
 
 
 mountPostcards(document);
+})();
+</script>
+<script>
+(()=>{
+// The old comparison page still needs the original list.
+if(window.frameElement?.title==='生命底色 · 烟火人间试读')return;
+function mountTable(doc){
+ const room=doc.getElementById('s5');
+ if(!room||room.querySelector('.flavors'))return;
+ const orig=Array.from(room.querySelectorAll('.food-section'));
+ if(orig.length!==4)return;
+ const scenes=[
+  ['一盘热饺子','暮色下的山村，窗边的青花盘里是刚出锅的饺子。'],
+  ['桃子与柚子','夏天的窗台上，一盘粉红的桃子和剥开的柚子。'],
+  ['灯下的干酪蛋糕','夜色里，台灯照亮了干酪蛋糕和一小碟锅巴。'],
+  ['一杯安吉白茶','窗外茶山层叠，阳光穿过杯中舒展的茶叶。']
+ ];
+ const view=doc.createElement('div');
+ view.className='flavors';
+ view.innerHTML=`<figure class="fl-vista" id="fl-painting">
+   <div class="fl-panes" role="img"></div>
+   <figcaption><div aria-live="polite" aria-atomic="true"><small></small><strong></strong></div>
+    <div class="fl-turn">
+    <button type="button" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+    <button type="button" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+    </div></figcaption>
+  </figure><div class="fl-list" role="group" aria-label="按分类看插画"></div>`;
+ const frame=view.querySelector('figure'),panes=view.querySelector('.fl-panes'),list=view.querySelector('.fl-list');
+ const n=view.querySelector('small'),title=view.querySelector('strong');
+ function paint(i){
+  const p=doc.createElement('span');p.className='fl-crop fl-c'+i;p.setAttribute('aria-hidden','true');return p
+ }
+ const rows=orig.map((o,i)=>{
+  const label=o.querySelector('h3').cloneNode(true);
+  label.querySelector('.fs-emoji')?.remove();
+  const en=label.querySelector('small');en.remove();
+  const row=doc.createElement('button');
+  row.type='button';row.setAttribute('aria-controls','fl-painting');
+  row.innerHTML='<span class="fl-copy"><span class="fl-cat"><b></b><small></small></span><span class="fl-entries"></span></span><span class="fl-gem" aria-hidden="true"></span>';
+  row.querySelector('b').textContent=label.textContent.trim();
+  row.querySelector('small').textContent=en.textContent;
+  const entries=row.querySelector('.fl-entries');
+  o.querySelectorAll('.food-chip').forEach(x=>{const item=doc.createElement('span');item.textContent=x.textContent;entries.append(item)});
+  row.prepend(paint(i));list.append(row);panes.append(paint(i));
+  row.addEventListener('click',()=>show(i));
+  row.addEventListener('keydown',e=>{
+   const k={ArrowDown:i+1,ArrowUp:i-1,ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:3}[e.key];
+   if(typeof k!=='number'||e.altKey||e.ctrlKey||e.metaKey)return;
+   e.preventDefault();show(k);rows[current].focus({preventScroll:true})
+  });
+  return row
+ });
+ let current=-1;
+ function show(i){
+  const next=(i+4)%4;if(current===next)return;
+  current=next;
+  panes.setAttribute('aria-label',scenes[next][1]);
+  n.textContent='0'+(next+1)+'  /  04';title.textContent=scenes[next][0];
+  rows.forEach((btn,j)=>{btn.setAttribute('aria-pressed',String(j===next));panes.children[j].classList.toggle('is-lit',j===next)})
+ }
+ frame.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>show(current+(i?1:-1)));
+ let start=null;
+ frame.addEventListener('pointerdown',e=>{start=null;if(e.isPrimary&&!e.target.closest('button')){start=[e.clientX,e.clientY,e.pointerId];frame.setPointerCapture(e.pointerId)}});
+ frame.addEventListener('pointercancel',()=>{start=null});
+ frame.addEventListener('pointerup',e=>{if(!start||e.pointerId!==start[2])return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy))show(current+(dx<0?1:-1))});
+ show(0);
+ orig[0].before(view);
+ function select(on){view.hidden=!on;orig.forEach(o=>o.hidden=on);room.classList.toggle('fl-on',on)}
+ select(true);
+ return {view,select,room}
+}
+
+const table=mountTable(document);
+if(!table)return;
+const loadScenes=()=>{
+ const art=document.createElement('link');
+ art.rel='stylesheet';
+ art.href='assets/life/four-flavors-58bb2ce.css';
+ art.onerror=()=>table.select(false);
+ document.head.append(art);
+};
+// Load all four scenes in one request as the reader approaches chapter five.
+if(!('IntersectionObserver' in window)||location.hash==='#s5')loadScenes();
+else{
+ const watcher=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){watcher.disconnect();loadScenes()}
+ },{rootMargin:'1300px 0px'});
+ watcher.observe(table.room);
+}
 })();
 </script>
 </body>
