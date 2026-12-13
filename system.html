@@ -1175,8 +1175,59 @@ function decorate(doc,css){
 }
     decorate(doc,sceneCSS);
   }
+  function installFront(doc) {
+    if (doc.defaultView.frameElement?.title === '人生系统 · 一屏三境试用' || !doc.getElementById('folio')) return;
+    const style=doc.createElement('style');
+    style.id='ls-mobile-home';
+    style.textContent=`@media(max-width:760px) {
+ :root[data-front][data-cover] body[data-module-open=false] #folio{
+  --gap-small:clamp(10px,1.8svh,16px);
+  --entry-h:clamp(90px,min(36vw,calc((100svh - 300px)/3)),175px)
+ }
+ :root[data-front][data-cover] #folio .headpiece{margin:clamp(12px,2.55svh,24px) 0;gap:clamp(7px,1.6svh,15px)}
+ :root[data-front][data-cover] #folio .declaration{font-size:clamp(22px,7.2vw,38px);white-space:normal;line-height:1.29;text-wrap:balance}
+ :root[data-front][data-cover] #folio .declaration span{white-space:normal;overflow-wrap:anywhere}
+ :root[data-front][data-cover] #folio .colophon{margin-top:clamp(15px,2.5svh,26px);padding:14px 0 max(13px,env(safe-area-inset-bottom));line-height:1.8;text-wrap:pretty}
+ :root[data-front][data-cover=d] #folio .contents{gap:var(--gap-small)}
+ :root[data-front][data-cover=d] #folio .hub-entry{
+  --a:#102549;--b:#254b75;
+  display:flex;position:relative;isolation:isolate;overflow:hidden;justify-content:center;
+  align-items:flex-start;min-height:var(--entry-h);border-radius:9px;
+  gap:clamp(6px,1.35svh,14px);padding:13px 0 13px clamp(13px,4.6vw,25px);
+  background:linear-gradient(150deg,var(--a),var(--b));color:#fff9ec
+ }
+ :root[data-front][data-cover=d] #folio .hub-entry:nth-child(2){--a:#69212e;--b:#aa4931}
+ :root[data-front][data-cover=d] #folio .hub-entry:nth-child(3){--a:#033c47;--b:#106868}
+ :root[data-front][data-cover=d] #folio .art{position:absolute;inset:0 0 0 auto;width:51%;height:100%;z-index:-1;background:none;border-radius:0;mask-image:linear-gradient(to right,transparent,#000 40%);-webkit-mask-image:linear-gradient(to right,transparent,#000 40%)}
+ :root[data-front][data-cover=d] #folio .panel-art{top:48%;width:max(100cqw,100cqh);height:max(100cqw,100cqh)}
+ :root[data-front][data-cover=d] #folio .hub-entry-label{position:static;display:flex;gap:9px;align-items:baseline}
+ :root[data-front][data-cover=d] #folio .hub-entry-label strong{font-size:clamp(23px,7.05vw,33px)}
+ :root[data-front][data-cover=d] #folio .hub-entry-label em{font-size:clamp(14px,4.15vw,19px);color:#ffedc9}
+ :root[data-front][data-cover=d] #folio .hub-entry-topics{margin:0;color:#fffaf2;letter-spacing:0;word-spacing:0;font-size:clamp(12px,3.55vw,16px);text-shadow:0 1px 4px #051329,0 0 7px #061933;line-height:1.5}
+ :root[data-front][data-cover=d] #folio .hub-entry-arrow{top:9px;right:9px;width:26px;height:26px;backdrop-filter:blur(4px);border:1px solid #fff9;background:#10213561;color:#fff}
+ :root[data-front][data-cover=e] #folio .headpiece{margin-bottom:0}
+ :root[data-front][data-cover=e] #folio .declaration{font-size:clamp(26px,min(8.6vw,4.7svh),42px);line-height:1.14}
+ :root[data-front][data-cover=e] #folio .sprite{margin:-8px 0 2px;height:clamp(86px,min(56vw,calc(100svh - 550px)),252px)}
+ :root[data-front][data-cover=e] #folio .hub-entry{display:flex;position:relative;padding:clamp(9px,1.8svh,17px) 0;gap:4px}
+ :root[data-front][data-cover=e] #folio .hub-entry-label{display:flex;gap:10px;align-items:baseline}
+ :root[data-front][data-cover=e] #folio .hub-entry-label strong{font-size:clamp(23px,min(7vw,3.6svh),32px)}
+ :root[data-front][data-cover=e] #folio .hub-entry-arrow{top:calc(50% - 20px)}
+ :root[data-front][data-cover=e] #folio .hub-entry-topics{font-size:clamp(13px,3.55vw,16px);line-height:1.5;letter-spacing:.015em}
+ :root[data-front][data-cover] #folio .hub-entry:focus-visible{outline:2px solid var(--metal);outline-offset:3px}
+ @media(max-height:620px){
+  :root[data-front][data-cover=d] #folio .hub-entry{min-height:82px}
+  :root[data-front][data-cover=e] #folio .hub-entry{padding-block:8px}
+ }
+ @media(min-width:510px){
+  :root[data-front][data-cover=d] #folio .art{width:46%}
+  :root[data-front][data-cover=d] #folio .panel-art{top:44%}
+ }
+}`;
+    doc.head.append(style);
+    doc.documentElement.setAttribute('data-front','');
+  }
   function replacePage() {
-    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);(' + installChapterPanels.toString() + ')(document);(' + installCatalogScenes.toString() + ')(document);</' + 'script>';
+    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);(' + installChapterPanels.toString() + ')(document);(' + installCatalogScenes.toString() + ')(document);(' + installFront.toString() + ')(document);</' + 'script>';
     const closingTags = /<\/body\s*>\s*<\/html\s*>\s*$/i;
     // The older scroll tracker treated hidden chapters as being at the top of the viewport.
     // Keep the captions and create the illustrated cards without requesting old photos.
