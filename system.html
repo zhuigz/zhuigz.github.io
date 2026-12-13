@@ -929,6 +929,70 @@ html[data-zg-marks] .zg-symbol{pointer-events:none;animation:none;overflow:visib
     logo.insertAdjacentHTML('afterbegin', plane);
     footer.insertAdjacentHTML('afterbegin', seal);
     root.setAttribute('data-zg-marks', 'A-C2');
+    // Three coastal landmarks, rendered once after unlocking.
+    function coast(id){
+ let seed=1571;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),r=x=>+x.toFixed(1);
+ const I='var(--print)',P='var(--coast-page)',G='var(--brass)',F='var(--far)',M='var(--mid)',W='var(--warm)';
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const path=(d,c=I)=>'<path fill="'+c+'" d="'+d+'"/>';
+ const l=(d,w=1,c=I,a=1,attr='')=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+a+'" '+attr+' d="'+d+'"/>';
+ const dot=(x,y,z,c=G)=>'<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="'+c+'"/>';
+ const star=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+path('M0-1Q.1-.1 1 0Q.1.1 0 1Q-.1.1-1 0Q-.1-.1 0-1',G)+'</g>';
+ const at=(x,y,s,str)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+str+'</g>';
+ let t='<svg viewBox="0 0 800 154" class="shore" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><linearGradient id="beam'+id+'"><stop stop-color="var(--brass)" stop-opacity="0"/><stop offset="1" stop-color="var(--brass)" stop-opacity=".65"/></linearGradient></defs>';
+ // Twin shores and distant peaks
+ t+=dot(529,73,32,W)+l('M491 73a38 38 0 1 1 76 0',1,G,.73);
+ t+=many(28,i=>{let a=(i+1)/30*Math.PI,x=Math.cos(a),y=-Math.sin(a),d=i%4?46:51;return l('M'+r(529+41*x)+' '+r(73+41*y)+'L'+r(529+d*x)+' '+r(73+d*y),.95,G,.8)});
+ t+=many(15,i=>l('M'+(495+rand()*12|0)+' '+(58+i*3)+'h'+(rand()*50|0),.9,P,.68));
+ function mountains(pts,c,rough){
+ let a='M'+pts[0].join(' '),z=0;
+ for(let i=1;i<pts.length;i++){
+ const [x,y]=pts[i-1],[X,Y]=pts[i];for(let k=x;k<X;k+=3){z=z*.58+(rand()-.5)*rough;a+='L'+k+' '+r(Math.min(115,y+(Y-y)*(k-x)/(X-x)+z))}
+ }
+ return path(a+'L'+pts.at(-1)[0]+' 115Z',c)
+ }
+ t+=mountains([[16,115],[83,76],[124,82],[183,63],[215,71],[242,56],[309,88],[341,78],[368,93],[415,90],[465,82],[486,88],[531,94],[593,66],[618,76],[657,73],[731,102],[776,115]],F,5.5);
+ t+=mountains([[35,115],[110,75],[173,89],[217,78],[280,99],[301,92],[348,108],[411,99],[447,103],[490,95],[524,106],[570,90],[606,97],[668,72],[725,99],[789,115]],M,4);
+ t+=many(28,i=>l('M'+(218+i*3)+' '+r(79+i*.76+rand()*7)+'l-12 12',1,P,.32));
+ // Observatory, brass telescope and lantern windows
+ t+=path('M12 115L53 97L67 94L89 84L107 85H161L176 92L202 95L239 108L286 115Z');
+ t+=path('M93 88V64H165V91Z')+path('M97 84V68H151V84Z',P)+path('M108 84V68H148V84Z',F);
+ t+=many(6,i=>path('M'+(101+8*i)+' 72h4v9h-4Z',i%3===2?G:I))+path('M88 62H169V68H88Z')+l('M89 66H168',1.5,W);
+ t+=path('M93 61A34 34 0 0 1 161 61Z')+l('M104 60Q106 34 126 28M119 60Q117 38 129 28M161 60Q160 36 139 31',1.2,P,.55);
+ t+=path('M134 60L140 32Q159 41 160 61Z',P)+l('M137 61L141 33',3,I);
+ t+='<g transform="translate(128 48) rotate(-29)">'+path('M0 -4H50V5H0Z')+path('M44 -8H53V8H44Z')+l('M42-5V6M11-5V6',3,G)+l('M15 -2H40',1.3,P,.6)+'</g>';
+ t+=l('M30 109L94 90H151L181 99L198 101L233 113M69 107L95 98H137L160 108',1.3,P,.65);
+ t+=many(28,j=>l('M'+(72+j*4)+' '+r(104+rand()*8)+'l-6 5',.8,P,.43));
+ // Port cranes, loading pier and container ship
+ t+=path('M236 110H408V115H236Z')+l('M271 111H399',1,W);
+ const crane=path('M-14 0L-4 -35V-52H3V-37L16 0H9L1 -25H-1L-8 0Z')+l('M-9 -10H10L-5 -23H6L-9 -10M-22 -32L-2 -56L47 -44M-22 -34L47 -44',1.8)+path('M-25 -37h12v9h-12ZM-6 -42h14v9H-6Z')+l('M-20 -32L47 -42',2.8)+l('M39 -41V-16h-3',1.5)+path('M-4 -41H4V-37H-4Z',W);
+ t+=at(283,110,.81,crane)+at(343,110,1.07,crane);
+ t+=many(5,j=>path('M'+(300+j*15)+' 101h13v9h-13Z',j%2?G:I));
+ t+=path('M389 109H462L478 103L468 119H400Z')+l('M394 112H471',1.5,W)+path('M398 108V91H411V108ZM395 92V87H414V92Z')+l('M404 90V79M400 83H408',1.6)+l('M399 90H410',2,W);
+ t+=many(3,j=>path('M'+(414+j*16)+' 98h14v9h-14Z',j===1?G:I))+path('M428 97v-8h16v8Z');
+ // The lighthouse at the end of the bay
+ t+=path('M545 115L585 108L607 99L624 97L643 82L695 83L715 90L726 102L762 108L790 115Z');
+ t+=l('M577 113L621 102L647 90L657 91M610 109L624 106L644 96M684 94L704 101L715 110M700 92L720 106',1.2,P,.74);
+ t+=path('M647 91L655 42H676L684 94Z')+path('M652 88L658 45H670L674 90Z',P)+path('M656 59L671 54L672 64L654 71Z',G)+path('M660 90V78a3 3 0 0 1 6 0V90Z');
+ t+=path('M648 40h34v5h-34ZM654 40V24H676V40Z')+path('M657 37V27H673V37Z',W)+l('M665 27V37M651 40V35H679V40',1.4)+path('M650 25L665 14L680 25Z')+l('M665 15V9',2)+dot(665,9,2);
+ t+=path('M664 31L557 11V50L664 34Z','url(#beam'+id+')')+star(664,32,7);
+ t+=path('M690 86V74H714V92Z')+path('M686 75L701 64L719 75Z',I)+l('M695 79V83M702 79V83M709 79V83',3,W);
+ // Tide and reflections
+ t+=l('M4 115H787',1.5)+many(125,i=>{const y=118+rand()*29,x=(y-118)*4+rand()*(780-(y-118)*8);return l('M'+r(x)+' '+r(y)+'h'+r(3+rand()*24),r(.6+rand()),M,.8)});
+ t+=many(13,i=>l('M'+(495+i*2+rand()*12|0)+' '+(116+i*2.6)+'h'+(56-i*4),1.7,G,.9));
+ t+=l('M102 123H206M315 130H434M602 122H694M230 138H260M560 136H599M36 119H75M733 119H759',1.3,I,.74);
+ // The two wings and the star are the original mark
+ t+=l('M181 31C246 10 302 48 345 30C373 18 350 5 340 17C321 40 402 56 444 27',1.65,G,.97,'stroke-dasharray="4 5"');
+ t+='<g transform="translate(434 8) rotate(14 17 17) scale(.62)">'+logo.querySelector('.zg-symbol').innerHTML+'</g>';
+ t+=many(5,j=>at([210,224,235,595,611][j],[43,34,40,59,53][j],j%2?.73:1,l('M-6-2Q-1-2 0 2Q2-2 6-3',1.6)));
+ t+=star(67,53,6)+star(197,16,4)+star(306,61,4)+star(749,71,5)+star(715,26,3)+dot(87,27,1.6)+dot(267,19,1.6)+dot(735,43,1.7);
+ return t+'</svg>'
+}
+    const art=coast('footer');
+    style.textContent+='\n'+"html.module-view[data-zg-marks] footer.footer{\n grid-template-columns:39px max-content minmax(0,1fr) auto;align-items:center;row-gap:9px;\n --print:#c3def1;--mid:#4c6e8d;--far:#273e57;--warm:#ce8541;--brass:#ffc772;--coast-page:#101b2b\n}\nhtml[data-zg-marks][data-theme=light] footer.footer{--print:#193955;--mid:#7891a4;--far:#d0dae0;--warm:#ffd989;--brass:#cd782a;--coast-page:#f7f6ef}\nhtml[data-zg-marks] body:has(#work.studio:not([hidden])) footer.footer{--print:#ffd3b4;--mid:#936148;--far:#573929;--coast-page:#211b1b}\nhtml[data-zg-marks][data-theme=light] body:has(#work.studio:not([hidden])) footer.footer{--print:#713922;--mid:#c48a69;--far:#eedbc6;--coast-page:#fcf6eb}\nhtml[data-zg-marks] body:has(#life.studio:not([hidden])) footer.footer{--print:#b5ece0;--mid:#437972;--far:#214440;--coast-page:#0b2122}\nhtml[data-zg-marks][data-theme=light] body:has(#life.studio:not([hidden])) footer.footer{--print:#15504a;--mid:#79a59c;--far:#c7dcd5;--coast-page:#f5f7ee}\nhtml.module-view[data-zg-marks] footer.footer>.shore{display:block;pointer-events:none;grid-area:1/3/3/4;justify-self:center;width:92%;max-width:740px;min-width:0;height:auto;max-height:142px}\nhtml.module-view[data-zg-marks] footer.footer .footer-text{grid-column:2;grid-row:1;align-self:end}\nhtml.module-view[data-zg-marks] footer.footer .footer-line{grid-column:2;grid-row:2;align-self:start}\nhtml.module-view[data-zg-marks] footer.footer .back-up{grid-column:4;grid-row:1/3;white-space:nowrap}\n@media(max-width:760px){\n html.module-view[data-zg-marks] footer.footer{grid-template-columns:27px minmax(0,1fr) auto;gap:4px 7px}\n html.module-view[data-zg-marks] footer.footer>.shore{grid-area:1/1/2/-1;width:100%;max-width:520px;margin-bottom:10px}\n html.module-view[data-zg-marks] footer.footer>.zg-symbol{grid-area:2/1/4/2;width:27px;height:27px}\n html.module-view[data-zg-marks] footer.footer .footer-text{grid-area:2/2/3/3;font-size:clamp(13px,3.68vw,17px)}\n html.module-view[data-zg-marks] footer.footer .footer-line{grid-area:3/2/4/3;font-size:clamp(10px,2.55vw,12px);letter-spacing:.012em;line-height:1.5}\n html.module-view[data-zg-marks] footer.footer .back-up{grid-area:2/3/4/4;font-size:12px;padding-inline:0}\n}\n@media(max-width:355px){\n html.module-view[data-zg-marks] footer.footer{grid-template-columns:21px minmax(0,1fr) auto;column-gap:4px}\n html.module-view[data-zg-marks] footer.footer>.zg-symbol{width:21px;height:21px}\n html.module-view[data-zg-marks] footer.footer .footer-text{font-size:12px}\n html.module-view[data-zg-marks] footer.footer .footer-line{font-size:9px}\n html.module-view[data-zg-marks] footer.footer .back-up{font-size:11px}\n}";
+    footer.insertAdjacentHTML('beforeend',art);
   }
   function installMobileDirectory(doc) {
     if (doc.defaultView.frameElement?.title === '人生系统 · 掌上目录试用') return;
