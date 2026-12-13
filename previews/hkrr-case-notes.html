@@ -1,0 +1,368 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; form-action 'none'; base-uri 'none'">
+<title>HKRR · 四维批注｜写作案例</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root {
+  /* Surfaces — deep ink that breathes */
+  --ink-0:   #060608;
+  --ink-1:   #0a0a0d;
+  --ink-2:   #0f0f13;
+  --ink-3:   #15151a;
+  --ink-4:   #1c1c22;
+
+  /* Type colors */
+  --pap-0:   #f5f2e9;
+  --pap-1:   rgba(245,242,233,0.85);
+  --pap-2:   rgba(245,242,233,0.62);
+  --pap-3:   rgba(245,242,233,0.42);
+  --pap-4:   rgba(245,242,233,0.24);
+  --pap-5:   rgba(245,242,233,0.12);
+  --pap-6:   rgba(245,242,233,0.06);
+
+  /* Four principle colors — confident, saturated, but not garish */
+  --h:  #ffb86a;   /* Happiness — warm amber */
+  --k:  #7eb9f5;   /* Knowledge — ice sky */
+  --r1: #ff8a93;   /* Resonance — rose */
+  --r2: #6fe1b3;   /* Rhythm — teal */
+
+  --h-deep:  #cc8a3a;
+  --k-deep:  #4d8cd2;
+  --r1-deep: #d65a66;
+  --r2-deep: #2faa7e;
+
+  /* Single accent that ties everything */
+  --gold:    #f0c878;
+  --gold-2:  rgba(240,200,120,0.20);
+
+  /* Type */
+  --serif:    "Fraunces", "Instrument Serif", "Songti SC", Georgia, serif;
+  --italic:   "Instrument Serif", "Fraunces", "Songti SC", serif;
+  --sans:     "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --mono:     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Easings */
+  --ease:     cubic-bezier(.2,.8,.2,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+
+  /* Section tint — animated as you enter different chapters */
+  --tint:     transparent;
+}
+.case {
+  position: relative;
+  border: 1px solid var(--pap-6);
+  border-radius: 22px;
+  padding: 40px 44px;
+  background: color-mix(in oklab, var(--ink-2) 80%, transparent);
+  backdrop-filter: blur(8px);
+  transition: border-color .4s, transform .5s var(--ease), opacity .9s var(--ease-out);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 820px) { .case { grid-template-columns: 1fr; gap: 28px; padding: 28px; } }
+.case::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 100% at 0% 50%, color-mix(in oklab, var(--c, var(--gold)) 12%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity .5s;
+  pointer-events: none;
+}
+.case:hover { transform: translateY(-4px); border-color: var(--pap-5); }
+.case:hover::before { opacity: 1; }
+.case-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pap-3);
+  margin-bottom: 16px;
+}
+.case h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(32px, 3.4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--pap-0);
+}
+.case p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--pap-2);
+}
+
+.case-note {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--pap-6);
+  font-family: var(--italic);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--pap-2);
+  line-height: 1.65;
+}
+.case-note .lbl {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m);
+  margin-right: 10px;
+}
+
+.case-bar .ltr { color: var(--m); }
+.case-bar.in .fill { width: var(--w, 0%); }
+.case-bar.h  { --m: var(--h); }
+.case-bar.k  { --m: var(--k); }
+.case-bar.r1 { --m: var(--r1); }
+.case-bar.r2 { --m: var(--r2); }
+.case-1 { --c: var(--k); }   .case-1 .case-note .lbl { color: var(--k); }
+.case-2 { --c: var(--h); }   .case-2 .case-note .lbl { color: var(--h); }
+.case-3 { --c: var(--r2); }  .case-3 .case-note .lbl { color: var(--r2); }
+.case { align-items: start; }
+.case h3 { font-style: normal; }
+.case > *, .case-compare, .case-fragment { min-width: 0; }
+.case-compare { display: grid; gap: 18px; }
+.case-fragment { border-left: 2px solid var(--pap-5); padding-left: 18px; }
+.case-after { border-left-color: var(--c, var(--gold)); }
+.case-stage { display: block; margin-bottom: 8px; font-size: 12px; color: var(--pap-2); }
+.case-after .case-stage { color: var(--c, var(--gold)); }
+.case-fragment p { color: var(--pap-1); line-height: 1.9; overflow-wrap: anywhere; }
+.case .case-note { margin-top: 0; font-style: normal; }
+.case-4 { --c:var(--h); } .case-4 .case-note .lbl { color:var(--h); }
+.case-5 { --c:var(--gold); } .case-5 .case-note .lbl { color:var(--gold); }
+.case-dimensions { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:24px 0; border-bottom:1px solid var(--pap-6); }
+.case-dimensions dt { font:12px var(--mono); margin-bottom:8px; color:var(--h); }
+.case-dimensions div:nth-child(2) dt { color:var(--k); } .case-dimensions div:nth-child(3) dt { color:var(--r1); } .case-dimensions div:nth-child(4) dt { color:var(--r2); }
+.case-dimensions dd { font-size:14px; line-height:1.8; color:var(--pap-2); }
+@media(max-width:720px){.case-dimensions{grid-template-columns:1fr;gap:20px}}
+.hk-pass {
+ --tone:var(--r1);--sub:#b7b6b9;--edge:#ffffff22;
+ display:grid;align-items:start;grid-template-columns:minmax(0,0.79fr) minmax(0,1.46fr);
+ grid-template-areas:"intro read" "decision read";gap:30px clamp(24px,5vw,74px);grid-template-rows:auto 1fr;
+ color:var(--pap-0);font:400 16px/1.7 var(--sans);isolation:isolate;
+ border-block:1px solid var(--edge);padding:clamp(28px,4vw,56px) 0;
+}
+.hk-pass *{box-sizing:border-box}
+.hk-pass [hidden]{display:none!important}
+.hk-pass button{font:inherit;color:inherit;cursor:pointer;appearance:none;border:0;padding:0;background:none;touch-action:manipulation}
+.hk-pass :is(button,[role=button]):focus-visible{outline:2px solid var(--pap-0);outline-offset:3px}
+.hk-pass p,.hk-pass h3{margin:0;font-style:normal;text-wrap:pretty}
+.hk-pass .hp-intro{grid-area:intro}
+.hk-pass .hp-meta,.hk-pass .hp-lab,.hk-pass .hp-tag{font:550 13px/1.6 var(--mono);letter-spacing:.07em;color:var(--gold)}
+.hk-pass .hp-meta{font-size:12px;letter-spacing:.13em}
+.hk-pass h3{font:600 clamp(33px,3.7vw,55px)/1.26 var(--serif);letter-spacing:.01em;margin:16px 0 20px}
+.hk-pass h3 span{color:var(--tone)}
+.hk-pass p{font:400 15px/1.9 var(--sans);color:var(--sub)}
+.hk-pass em{font-style:normal;color:var(--pap-0)}
+.hk-pass .hp-before{padding:0 0 0 18px;border-left:2px solid #ffffff38;margin-top:30px}
+.hk-pass .hp-before .hp-lab{color:var(--sub);margin-bottom:6px}
+.hk-pass .hp-before p{font:400 17px/1.85 var(--serif);color:#d1d0cd}
+.hk-pass .hp-decision{grid-area:decision;padding-top:21px;border-top:1px dashed var(--edge)}
+.hk-pass .hp-decision p{margin-top:7px;font-size:14px}
+.hk-pass .hp-read{grid-area:read;min-width:0;padding:clamp(18px,2.7vw,38px);border-radius:16px;border:1px solid var(--edge);
+ background:radial-gradient(ellipse at 96% 0%,color-mix(in srgb,var(--tone) 8%,transparent),transparent 63%),#111115}
+.hk-pass .hp-top{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;gap:6px;flex-wrap:wrap}
+.hk-pass .hp-top .hp-lab{color:#e1dfd8}
+.hk-pass .hp-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:19px}
+.hk-pass .hp-choices button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:9px;
+ border:1px solid var(--edge);color:var(--color);font-size:14px;min-height:92px;line-height:1.5}
+.hk-pass button[data-dim] svg{width:32px;height:32px}
+.hk-pass button[data-dim] b{font:600 15px var(--mono)}
+.hk-pass button[data-dim]:hover{background:#ffffff09}
+.hk-pass button[data-dim][aria-pressed=true]{background:color-mix(in srgb,var(--color) 12%,transparent);border-color:var(--color);box-shadow:inset 0 -2px var(--color)}
+.hk-pass .hp-text{font:500 clamp(18px,1.57vw,22px)/2.03 var(--serif);margin:25px 0;overflow-wrap:anywhere;color:#e5e3e0}
+.hk-pass .hp-part{display:inline;cursor:pointer;text-align:left;letter-spacing:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:inherit;white-space:normal}
+.hk-pass .hp-part:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.hk-pass .hp-part[aria-pressed=true]{color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,transparent);box-shadow:inset 0 -1.5px var(--tone)}
+.hk-pass .hp-part[data-stage="1"],.hk-pass .hp-part[data-stage="3"]{background:transparent;box-shadow:inset 0 -1px #6fe1b39e}
+.hk-pass .hp-detail{border-top:1px solid var(--edge);padding-top:19px;min-height:110px}
+.hk-pass .hp-tag{color:var(--tone);font-size:15px;letter-spacing:.06em;margin-bottom:6px}
+.hk-pass .hp-tag:before{content:"";display:inline-block;width:16px;height:1px;vertical-align:middle;margin-right:11px;background:currentColor}
+.hk-pass .hp-explain{color:#e2dfdb;font-size:16px;line-height:1.8}
+.hk-pass .hp-beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+.hk-pass .hp-beats button{color:var(--r2);font-size:14px;min-height:41px;border:1px solid #6fe1b35c;border-radius:6px}
+.hk-pass .hp-beats button:hover{background:#6fe1b311}
+.hk-pass .hp-beats button[aria-pressed=true]{background:var(--r2);color:#10271d}
+.hk-pass .hp-comment{margin-top:10px;font-size:14px;line-height:1.7}
+@media(prefers-reduced-motion:no-preference){
+ .hk-pass :is(.hp-choices button,.hp-part,h3 span){transition:color .2s,background-color .2s,border-color .2s}
+}
+@media(max-width:880px){
+ .hk-pass{grid-template-columns:100%;grid-template-areas:"intro" "read" "decision";gap:23px}
+ .hk-pass h3{margin:10px 0 12px;font-size:clamp(24px,6.1vw,37px)}
+ .hk-pass h3 br{display:none}
+ .hk-pass .hp-goal{font-size:14px;line-height:1.75}
+ .hk-pass .hp-before{margin-top:16px;padding-left:12px}
+ .hk-pass .hp-before p{font-size:15px;line-height:1.7}
+ .hk-pass .hp-before .hp-lab{margin-bottom:3px}
+ .hk-pass .hp-decision{border:0;padding-top:0}
+}
+@media(max-width:540px){
+ .hk-pass{padding:22px 0;gap:19px}
+ .hk-pass .hp-read{padding:16px 14px;border-radius:12px}
+ .hk-pass .hp-choices{gap:5px;margin-top:12px}
+ .hk-pass .hp-choices button{min-height:70px;font-size:12px;gap:3px}
+ .hk-pass button[data-dim] b{font-size:13px}
+ .hk-pass button[data-dim] svg{width:25px;height:25px}
+ .hk-pass .hp-top,.hk-pass .hp-top .hp-lab{font-size:12px;letter-spacing:0}
+ .hk-pass .hp-text{font-size:17px;line-height:1.95;margin:17px 0}
+ .hk-pass .hp-detail{padding-top:13px;min-height:94px}
+ .hk-pass .hp-explain{font-size:15px}
+}
+html{color-scheme:dark}
+body{color:var(--pap-0);background:radial-gradient(ellipse at 9% 22%,#21191555,transparent 47%),var(--ink-0);font:400 16px/1.7 var(--sans);min-height:100vh;min-height:100svh}
+.wrap{width:min(1120px,90%);margin:auto;display:flex;flex-direction:column;min-height:100svh}
+nav,footer,.badge,.versions{display:flex;align-items:center}
+nav,footer{justify-content:space-between;gap:14px}
+nav{padding:clamp(24px,5vh,52px) 0 30px}
+.badge{font-size:16px;gap:19px}
+.logo{font:600 28px/1.15 var(--serif);letter-spacing:.03em;white-space:nowrap}
+.logo span:nth-child(1){color:var(--h)}.logo span:nth-child(2){color:var(--k)}.logo span:nth-child(3){color:var(--r1)}.logo span:nth-child(4){color:var(--r2)}
+.logo sub{font-size:.5em}
+#label{border-left:1px solid #fff3;padding-left:19px;letter-spacing:.1em}
+.versions{border:1px solid #fff3;border-radius:25px;padding:3px;background:#151519}
+.versions button{cursor:pointer;padding:0 22px;border-radius:23px;border:0;background:none;color:#b3b1af;min-height:36px;font:500 14px/1.2 var(--sans)}
+.versions button[aria-pressed=true]{background:var(--pap-0);color:#141416}
+.versions button:focus-visible,footer a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{margin:auto 0}
+footer{padding:24px 0 36px;font-size:13px;color:var(--pap-2);flex-wrap:wrap}
+footer a{color:var(--gold);text-decoration:none}footer a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.case em{color:var(--pap-0);font-style:normal}
+.case-meta{color:#b4b1af}
+@media(max-width:600px){
+ .wrap{width:92%}nav{padding:17px 0;gap:4px}.logo{font-size:21px}.badge{gap:10px}
+ #label{font-size:14px;letter-spacing:0;padding-left:10px}
+ .versions button{padding:0 13px;min-height:33px;font-size:13px}
+ footer{padding:16px 0 26px;gap:9px;font-size:12px}
+ .case{padding:20px 16px}.case h3{font-size:26px}
+}
+</style></head>
+<body><div class="wrap"><nav aria-label="预览设置">
+<div class="badge"><div class="logo" aria-label="HKRR"><span>H</span><span>K</span><span>R<sub>1</sub></span><span>R<sub>2</sub></span></div><span id="label">四维批注</span></div>
+<div class="versions" role="group" aria-label="案例版本对照"><button id="old" aria-pressed="true">原版</button><button id="new" aria-pressed="false">新版</button></div></nav>
+<main>
+<article class="case case-5">
+          <div>
+            <div class="case-meta">Case 05 · 同题四维 · Practice</div>
+            <h3>一次修改，四个视角。</h3>
+            <p>沿用“开始写文章”这个主题，面向有想法却迟迟没动笔的人。<em>希望读者看完能写下一个具体问题。四个变量共同服务这一件事。</em></p>
+          </div>
+          <div class="case-compare">
+            <div class="case-fragment"><span class="case-stage">修改前</span><p>“写作没有想象中那么难。相信自己，坚持输出，你会越写越好。”</p></div>
+            <div class="case-fragment case-after"><span class="case-stage">修改后 · 练习示例</span><p>“脑子里明明有想法，打开文档却只盯着光标。先别催自己写出一整篇，写下你最想回答的一个问题，比如‘我为什么买了书却不读？’再补一个具体情境。空白页不再催你交一篇成稿，只等你回答一个问题。”</p></div>
+            <dl class="case-dimensions">
+              <div><dt>H · 快乐</dt><dd>结尾把整篇成稿的压力落回一个问题，尝试带来释然。</dd></div>
+              <div><dt>K · 知识</dt><dd>“一个问题＋一个情境”，给出可尝试的起笔方法。</dd></div>
+              <div><dt>R₁ · 共鸣</dt><dd>“有想法却盯着光标”，让目标读者认出具体卡点。</dd></div>
+              <div><dt>R₂ · 节奏</dt><dd>卡点 → 方法 → 例子 → 收束，每句向前一步。</dd></div>
+            </dl>
+            <p class="case-note"><span class="lbl">本轮取舍</span>如果读者仍不知道怎样写，先改 K 的示范；如果方法已清楚但结尾重复，就删减 R₂。是否有效，留待实际阅读反馈检验。</p>
+          </div>
+        </article>
+</main>
+<footer><span>19　/　HKRR 第七章 · 自拟练习片段</span><a href="../hkrr.html#cases">回到完整案例 ↗</a></footer>
+</div>
+<script>
+function annotateCase(original){
+ const source=original.querySelector('.case-after p');
+ const notes=Array.from(original.querySelectorAll('.case-dimensions dd'),el=>el.textContent);
+ const words=[
+  '脑子里明明有想法，打开文档却只盯着光标。',
+  '先别催自己写出一整篇，',
+  '写下你最想回答的一个问题，',
+  '比如‘我为什么买了书却不读？’',
+  '再补一个具体情境。',
+  '空白页不再催你交一篇成稿，只等你回答一个问题。'
+ ];
+ if(!source||notes.length!==4||source.textContent!=='“'+words.join('')+'”')return null;
+ const root=document.createElement('article');
+ root.className='hk-pass';root.setAttribute('aria-label','同题四维 · 交互案例');
+ const glyph=[
+  '<circle cx="18" cy="18" r="6"/>'+Array.from({length:12},(_,i)=>'<path transform="rotate('+30*i+' 18 18)" d="M18 3v'+(i%3===0?5:3)+'"/>').join(''),
+  '<path d="m18 4 15 8-15 8-15-8zM3 18l15 8 15-8M3 24l15 8 15-8"/>',
+  '<circle cx="13" cy="18" r="10"/><circle cx="23" cy="18" r="10"/><path d="M18 9.4Q8 18 18 26.6Q28 18 18 9.4Z" fill="currentColor" fill-opacity=".36" stroke="none"/>',
+  '<path d="M3 16v4m5-10v16M13 5v26m5-18v10m5-15v20m5-15v10m5-7v4"/>'
+ ];
+ const dims=[['H','快乐','h'],['K','知识','k'],['R₁','共鸣','r1'],['R₂','节奏','r2']];
+ const beats=['卡点','方法','例子','收束'];
+ const comments=['打开文档，却只盯着光标。先让读者看见自己卡在哪一步。','把写完一篇文章缩小为写下一个问题。','用买书却不读的疑问，示范一个可以落笔的问题。','补一个情境，回到空白页，收住开头的压力。'];
+ const stages=[[0],[1,2],[3],[4,5]];
+ const btns=dims.map(([key,name,color],i)=>'<button type="button" data-dim="'+i+'" style="--color:var(--'+color+')"><svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+glyph[i]+'</svg><span><b>'+key+'</b> '+name+'</span></button>').join('');
+ const pieces=words.map((s,i)=>'<span role="button" tabindex="0" class="hp-part" data-piece="'+i+'">'+s+'</span>').join('');
+ root.innerHTML='<div class="hp-intro"><div class="hp-meta">CASE 05　/　同题四维</div><h3>一次修改，<br><span>四个视角。</span></h3><p class="hp-goal"></p><div class="hp-before"><div class="hp-lab">修改前</div><p></p></div></div>'+
+  '<div class="hp-read"><div class="hp-top"><span class="hp-lab">修改后 · 练习示例</span><span>点选维度或原句</span></div>'+
+  '<div class="hp-choices" role="group" aria-label="选择批注维度">'+btns+'</div>'+
+  '<div class="hp-text" role="group" aria-label="修改后，点选原句查看批注">“'+pieces+'”</div>'+
+  '<div class="hp-detail"><div aria-live="polite" aria-atomic="true"><div class="hp-tag"></div><p class="hp-explain"></p></div>'+
+  '<div class="hp-beats" role="group" aria-label="逐步查看节奏">'+beats.map((s,i)=>'<button type="button" data-beat="'+i+'">'+s+'</button>').join('')+'</div><p class="hp-comment" aria-live="polite"></p></div></div>'+
+  '<div class="hp-decision"><span class="hp-lab">本轮取舍</span><p></p></div>';
+ const q=s=>root.querySelector(s);
+ q('.hp-goal').append(...original.querySelector('h3 + p').cloneNode(true).childNodes);
+ q('.hp-before p').textContent=original.querySelector('.case-fragment p').textContent;
+ q('.hp-decision p').textContent=original.querySelector('.case-note').lastChild.textContent;
+ const choices=Array.from(root.querySelectorAll('[data-dim]')),phrases=Array.from(root.querySelectorAll('[data-piece]')),steps=Array.from(root.querySelectorAll('[data-beat]'));
+ 
+ function select(i,beat=-1){
+  
+  root.style.setProperty('--tone','var(--'+dims[i][2]+')');
+  const hit=i===3?(beat<0?[0,1,2,3,4,5]:stages[beat]):[[5],[2,4],[0]][i];
+  choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  phrases.forEach((p,n)=>{
+   p.setAttribute('aria-pressed',String(hit.includes(n)));
+   if(i===3&&beat<0)p.dataset.stage=String(stages.findIndex(group=>group.includes(n)));else delete p.dataset.stage;
+  });
+  q('.hp-tag').textContent=dims[i][0]+' · '+dims[i][1];
+  q('.hp-explain').textContent=notes[i];
+  q('.hp-beats').hidden=i!==3;
+  steps.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===beat)));
+  q('.hp-comment').hidden=i!==3||beat<0;
+  q('.hp-comment').textContent=beat<0?'':comments[beat];
+ }
+ choices.forEach((b,i)=>{
+  b.onclick=()=>select(i);
+  b.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const n=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowLeft'?3:1))%4;
+   choices[n].focus();select(n);
+  };
+ });
+ steps.forEach((b,i)=>b.onclick=()=>select(3,b.getAttribute('aria-pressed')==='true'?-1:i));
+ phrases.forEach((b,i)=>b.onclick=()=>{
+   const dim=[2,3,1,3,1,0][i];
+   if(dim===3)select(3,stages.findIndex(group=>group.includes(i)));else select(dim)
+ });
+ phrases.forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}});
+ select(2);
+ return root
+}
+const orig=document.querySelector('.case-5'), enhanced=annotateCase(orig);
+if(enhanced){
+ orig.after(enhanced);
+ const old=document.getElementById('old'),next=document.getElementById('new');
+ function show(value){
+  orig.hidden=value;enhanced.hidden=!value;
+  old.setAttribute('aria-pressed',String(!value));next.setAttribute('aria-pressed',String(value));
+ }
+ old.onclick=()=>show(false);next.onclick=()=>show(true);show(true)
+}
+const width=Number(new URLSearchParams(location.search).get('width'));
+if(width>=320&&width<=760&&window===window.top){
+ const iframe=document.createElement('iframe');iframe.title='手机端四维批注';
+ iframe.style.cssText='display:block;width:min(100%,'+width+'px);height:100dvh;border:0;margin:auto';
+ const u=new URL(location.href);u.searchParams.delete('width');iframe.src=u.href;document.body.replaceChildren(iframe)
+}
+</script></body></html>
