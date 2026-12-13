@@ -2245,6 +2245,83 @@ body.page-inactive *, body.page-inactive *::before, body.page-inactive *::after 
 }
 
 </style>
+<style id="case-notes-style">
+.hk-pass {
+ --tone:var(--r1);--sub:#b7b6b9;--edge:#ffffff22;
+ display:grid;align-items:start;grid-template-columns:minmax(0,0.79fr) minmax(0,1.46fr);
+ grid-template-areas:"intro read" "decision read";gap:30px clamp(24px,5vw,74px);grid-template-rows:auto 1fr;
+ color:var(--pap-0);font:400 16px/1.7 var(--sans);isolation:isolate;
+ border-block:1px solid var(--edge);padding:clamp(28px,4vw,56px) 0;
+}
+.hk-pass *{box-sizing:border-box}
+.hk-pass [hidden]{display:none!important}
+.hk-pass button{font:inherit;color:inherit;cursor:pointer;appearance:none;border:0;padding:0;background:none;touch-action:manipulation}
+.hk-pass :is(button,[role=button]):focus-visible{outline:2px solid var(--pap-0);outline-offset:3px}
+.hk-pass p,.hk-pass h3{margin:0;font-style:normal;text-wrap:pretty}
+.hk-pass .hp-intro{grid-area:intro}
+.hk-pass .hp-meta,.hk-pass .hp-lab,.hk-pass .hp-tag{font:550 13px/1.6 var(--mono);letter-spacing:.07em;color:var(--gold)}
+.hk-pass .hp-meta{font-size:12px;letter-spacing:.13em}
+.hk-pass h3{font:600 clamp(33px,3.7vw,55px)/1.26 var(--serif);letter-spacing:.01em;margin:16px 0 20px}
+.hk-pass h3 span{color:var(--tone)}
+.hk-pass p{font:400 15px/1.9 var(--sans);color:var(--sub)}
+.hk-pass em{font-style:normal;color:var(--pap-0)}
+.hk-pass .hp-before{padding:0 0 0 18px;border-left:2px solid #ffffff38;margin-top:30px}
+.hk-pass .hp-before .hp-lab{color:var(--sub);margin-bottom:6px}
+.hk-pass .hp-before p{font:400 17px/1.85 var(--serif);color:#d1d0cd}
+.hk-pass .hp-decision{grid-area:decision;padding-top:21px;border-top:1px dashed var(--edge)}
+.hk-pass .hp-decision p{margin-top:7px;font-size:14px}
+.hk-pass .hp-read{grid-area:read;min-width:0;padding:clamp(18px,2.7vw,38px);border-radius:16px;border:1px solid var(--edge);
+ background:radial-gradient(ellipse at 96% 0%,color-mix(in srgb,var(--tone) 8%,transparent),transparent 63%),#111115}
+.hk-pass .hp-top{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;gap:6px;flex-wrap:wrap}
+.hk-pass .hp-top .hp-lab{color:#e1dfd8}
+.hk-pass .hp-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:19px}
+.hk-pass .hp-choices button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:9px;
+ border:1px solid var(--edge);color:var(--color);font-size:14px;min-height:92px;line-height:1.5}
+.hk-pass button[data-dim] svg{width:32px;height:32px}
+.hk-pass button[data-dim] b{font:600 15px var(--mono)}
+.hk-pass button[data-dim]:hover{background:#ffffff09}
+.hk-pass button[data-dim][aria-pressed=true]{background:color-mix(in srgb,var(--color) 12%,transparent);border-color:var(--color);box-shadow:inset 0 -2px var(--color)}
+.hk-pass .hp-text{font:500 clamp(18px,1.57vw,22px)/2.03 var(--serif);margin:25px 0;overflow-wrap:anywhere;color:#e5e3e0}
+.hk-pass .hp-part{display:inline;cursor:pointer;text-align:left;letter-spacing:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:inherit;white-space:normal}
+.hk-pass .hp-part:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.hk-pass .hp-part[aria-pressed=true]{color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,transparent);box-shadow:inset 0 -1.5px var(--tone)}
+.hk-pass .hp-part[data-stage="1"],.hk-pass .hp-part[data-stage="3"]{background:transparent;box-shadow:inset 0 -1px #6fe1b39e}
+.hk-pass .hp-detail{border-top:1px solid var(--edge);padding-top:19px;min-height:110px}
+.hk-pass .hp-tag{color:var(--tone);font-size:15px;letter-spacing:.06em;margin-bottom:6px}
+.hk-pass .hp-tag:before{content:"";display:inline-block;width:16px;height:1px;vertical-align:middle;margin-right:11px;background:currentColor}
+.hk-pass .hp-explain{color:#e2dfdb;font-size:16px;line-height:1.8}
+.hk-pass .hp-beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+.hk-pass .hp-beats button{color:var(--r2);font-size:14px;min-height:41px;border:1px solid #6fe1b35c;border-radius:6px}
+.hk-pass .hp-beats button:hover{background:#6fe1b311}
+.hk-pass .hp-beats button[aria-pressed=true]{background:var(--r2);color:#10271d}
+.hk-pass .hp-comment{margin-top:10px;font-size:14px;line-height:1.7}
+@media(prefers-reduced-motion:no-preference){
+ .hk-pass :is(.hp-choices button,.hp-part,h3 span){transition:color .2s,background-color .2s,border-color .2s}
+}
+@media(max-width:880px){
+ .hk-pass{grid-template-columns:100%;grid-template-areas:"intro" "read" "decision";gap:23px}
+ .hk-pass h3{margin:10px 0 12px;font-size:clamp(24px,6.1vw,37px)}
+ .hk-pass h3 br{display:none}
+ .hk-pass .hp-goal{font-size:14px;line-height:1.75}
+ .hk-pass .hp-before{margin-top:16px;padding-left:12px}
+ .hk-pass .hp-before p{font-size:15px;line-height:1.7}
+ .hk-pass .hp-before .hp-lab{margin-bottom:3px}
+ .hk-pass .hp-decision{border:0;padding-top:0}
+}
+@media(max-width:540px){
+ .hk-pass{padding:22px 0;gap:19px}
+ .hk-pass .hp-read{padding:16px 14px;border-radius:12px}
+ .hk-pass .hp-choices{gap:5px;margin-top:12px}
+ .hk-pass .hp-choices button{min-height:70px;font-size:12px;gap:3px}
+ .hk-pass button[data-dim] b{font-size:13px}
+ .hk-pass button[data-dim] svg{width:25px;height:25px}
+ .hk-pass .hp-top,.hk-pass .hp-top .hp-lab{font-size:12px;letter-spacing:0}
+ .hk-pass .hp-text{font-size:17px;line-height:1.95;margin:17px 0}
+ .hk-pass .hp-detail{padding-top:13px;min-height:94px}
+ .hk-pass .hp-explain{font-size:15px}
+}
+#case-notes{scroll-margin-top:96px}
+</style>
 </head>
 <body>
 
@@ -3270,6 +3347,91 @@ paint();
   </div>
 </footer>
 
+<script>
+(function(){
+function annotateCase(original){
+ const source=original.querySelector('.case-after p');
+ const notes=Array.from(original.querySelectorAll('.case-dimensions dd'),el=>el.textContent);
+ const words=[
+  '脑子里明明有想法，打开文档却只盯着光标。',
+  '先别催自己写出一整篇，',
+  '写下你最想回答的一个问题，',
+  '比如‘我为什么买了书却不读？’',
+  '再补一个具体情境。',
+  '空白页不再催你交一篇成稿，只等你回答一个问题。'
+ ];
+ if(!source||notes.length!==4||source.textContent!=='“'+words.join('')+'”')return null;
+ const root=document.createElement('article');
+ root.className='hk-pass';root.setAttribute('aria-label','同题四维 · 交互案例');
+ const glyph=[
+  '<circle cx="18" cy="18" r="6"/>'+Array.from({length:12},(_,i)=>'<path transform="rotate('+30*i+' 18 18)" d="M18 3v'+(i%3===0?5:3)+'"/>').join(''),
+  '<path d="m18 4 15 8-15 8-15-8zM3 18l15 8 15-8M3 24l15 8 15-8"/>',
+  '<circle cx="13" cy="18" r="10"/><circle cx="23" cy="18" r="10"/><path d="M18 9.4Q8 18 18 26.6Q28 18 18 9.4Z" fill="currentColor" fill-opacity=".36" stroke="none"/>',
+  '<path d="M3 16v4m5-10v16M13 5v26m5-18v10m5-15v20m5-15v10m5-7v4"/>'
+ ];
+ const dims=[['H','快乐','h'],['K','知识','k'],['R₁','共鸣','r1'],['R₂','节奏','r2']];
+ const beats=['卡点','方法','例子','收束'];
+ const comments=['打开文档，却只盯着光标。先让读者看见自己卡在哪一步。','把写完一篇文章缩小为写下一个问题。','用买书却不读的疑问，示范一个可以落笔的问题。','补一个情境，回到空白页，收住开头的压力。'];
+ const stages=[[0],[1,2],[3],[4,5]];
+ const btns=dims.map(([key,name,color],i)=>'<button type="button" data-dim="'+i+'" style="--color:var(--'+color+')"><svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+glyph[i]+'</svg><span><b>'+key+'</b> '+name+'</span></button>').join('');
+ const pieces=words.map((s,i)=>'<span role="button" tabindex="0" class="hp-part" data-piece="'+i+'">'+s+'</span>').join('');
+ root.innerHTML='<div class="hp-intro"><div class="hp-meta">CASE 05　/　同题四维</div><h3>一次修改，<br><span>四个视角。</span></h3><p class="hp-goal"></p><div class="hp-before"><div class="hp-lab">修改前</div><p></p></div></div>'+
+  '<div class="hp-read"><div class="hp-top"><span class="hp-lab">修改后 · 练习示例</span><span>点选维度或原句</span></div>'+
+  '<div class="hp-choices" role="group" aria-label="选择批注维度">'+btns+'</div>'+
+  '<div class="hp-text" role="group" aria-label="修改后，点选原句查看批注">“'+pieces+'”</div>'+
+  '<div class="hp-detail"><div aria-live="polite" aria-atomic="true"><div class="hp-tag"></div><p class="hp-explain"></p></div>'+
+  '<div class="hp-beats" role="group" aria-label="逐步查看节奏">'+beats.map((s,i)=>'<button type="button" data-beat="'+i+'">'+s+'</button>').join('')+'</div><p class="hp-comment" aria-live="polite"></p></div></div>'+
+  '<div class="hp-decision"><span class="hp-lab">本轮取舍</span><p></p></div>';
+ const q=s=>root.querySelector(s);
+ q('.hp-goal').append(...original.querySelector('h3 + p').cloneNode(true).childNodes);
+ q('.hp-before p').textContent=original.querySelector('.case-fragment p').textContent;
+ q('.hp-decision p').textContent=original.querySelector('.case-note').lastChild.textContent;
+ const choices=Array.from(root.querySelectorAll('[data-dim]')),phrases=Array.from(root.querySelectorAll('[data-piece]')),steps=Array.from(root.querySelectorAll('[data-beat]'));
+ 
+ function select(i,beat=-1){
+  
+  root.style.setProperty('--tone','var(--'+dims[i][2]+')');
+  const hit=i===3?(beat<0?[0,1,2,3,4,5]:stages[beat]):[[5],[2,4],[0]][i];
+  choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  phrases.forEach((p,n)=>{
+   p.setAttribute('aria-pressed',String(hit.includes(n)));
+   if(i===3&&beat<0)p.dataset.stage=String(stages.findIndex(group=>group.includes(n)));else delete p.dataset.stage;
+  });
+  q('.hp-tag').textContent=dims[i][0]+' · '+dims[i][1];
+  q('.hp-explain').textContent=notes[i];
+  q('.hp-beats').hidden=i!==3;
+  steps.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===beat)));
+  q('.hp-comment').hidden=i!==3||beat<0;
+  q('.hp-comment').textContent=beat<0?'':comments[beat];
+ }
+ choices.forEach((b,i)=>{
+  b.onclick=()=>select(i);
+  b.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const n=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowLeft'?3:1))%4;
+   choices[n].focus();select(n);
+  };
+ });
+ steps.forEach((b,i)=>b.onclick=()=>select(3,b.getAttribute('aria-pressed')==='true'?-1:i));
+ phrases.forEach((b,i)=>b.onclick=()=>{
+   const dim=[2,3,1,3,1,0][i];
+   if(dim===3)select(3,stages.findIndex(group=>group.includes(i)));else select(dim)
+ });
+ phrases.forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}});
+ select(2);
+ return root
+}
+const source=document.querySelector('#cases .case-5');
+if(!source)return;
+const enhanced=annotateCase(source);
+if(enhanced){
+ enhanced.id='case-notes';
+ enhanced.tabIndex=-1;
+ source.replaceWith(enhanced);
+}
+})();
+</script>
 <script>
 window.HKRR = {
   sliders: [
