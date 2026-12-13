@@ -1101,8 +1101,41 @@ function installPocket(doc,css){
 }
     installPocket(doc,handCSS);
   }
+  function installChapterPanels(doc) {
+    if (doc.defaultView.frameElement?.title === '人生系统 · 三幅横卷试用') return;
+    const style=doc.createElement('style');
+    style.id='ls-compact-scenes';
+    style.textContent=`@media(max-width:760px){
+ html[data-panels] #learning.studio{--page-paint:url("assets/life-system/observatory-mobile-27a3b18.webp");--sky:#102b56;--anchor:21%}
+ html[data-panels] #work.studio{--page-paint:url("assets/life-system/harbor-mobile-27a3b18.webp");--sky:#491d2c;--anchor:13%}
+ html[data-panels] #life.studio{--page-paint:url("assets/life-system/beacon-mobile-27a3b18.webp");--sky:#053b4a;--anchor:9%}
+ html.module-view[data-panels] :is(#learning,#work,#life).studio .room-heading{
+  --band-h:clamp(84px,26vw,126px);--indent:clamp(17px,5.4vw,36px);
+  position:relative;isolation:isolate;display:grid;grid-template-columns:100%;grid-template-rows:var(--band-h) auto;
+  align-items:center;justify-content:start;min-height:var(--band-h);height:auto;gap:0;margin:0;padding:0;border:0;background:none;
+ }
+ html.module-view[data-panels] :is(#learning,#work,#life).studio .room-heading .room-land{
+  display:block;position:absolute;inset:0 0 auto;z-index:-1;height:var(--band-h);border-radius:9px;mask:none;
+  background:linear-gradient(90deg,rgba(5,17,31,.43),transparent 57%),var(--page-paint) center var(--anchor)/cover no-repeat var(--sky)
+ }
+ html.module-view[data-panels] :is(#learning,#work,#life).studio .room-heading .section-title{
+  grid-area:1/1;align-self:center;justify-self:start;letter-spacing:.09em;margin:0 0 21px var(--indent);padding:0;
+  font:650 clamp(26px,7.8vw,38px)/1.15 var(--serif);text-shadow:0 1px 5px #08112157;color:#fffaf0
+ }
+ html.module-view[data-panels] :is(#learning,#work,#life).studio .room-heading .section-label{
+  display:block;grid-area:1/1;align-self:center;justify-self:start;letter-spacing:.045em;text-transform:none;
+  margin:clamp(37px,11vw,50px) 0 0 calc(var(--indent) + 1px);padding:0;font:italic clamp(15px,4.3vw,20px)/1 Georgia,serif;
+  color:#ffebc0;text-shadow:0 1px 3px #081121af
+ }
+ html.module-view[data-panels] #work.studio .room-heading .work-intro{
+  grid-area:2/1;max-width:none;margin:11px 0 2px;color:var(--soft,var(--ink));font:400 14px/1.65 system-ui,sans-serif
+ }
+}`;
+    doc.head.append(style);
+    doc.documentElement.setAttribute('data-panels','');
+  }
   function replacePage() {
-    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);</' + 'script>';
+    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);(' + installChapterPanels.toString() + ')(document);</' + 'script>';
     const closingTags = /<\/body\s*>\s*<\/html\s*>\s*$/i;
     // The older scroll tracker treated hidden chapters as being at the top of the viewport.
     // Keep the captions and create the illustrated cards without requesting old photos.
