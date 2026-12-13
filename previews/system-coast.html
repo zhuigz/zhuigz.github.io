@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-room="学习">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>山海落款 · 人生系统</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f4f;--zg-ink:var(--ink);--zg-mid:#336089;--zg-sun:#cf8026;--quiet:#48596c;--song:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+body{margin:0;background:#e8e6de;color:var(--ink);font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:2px solid #be6b21;outline-offset:3px}
+[hidden]{display:none!important}
+main{width:min(92%,1500px);margin:0 auto;padding:clamp(20px,4vh,55px) 0 28px}
+header,.brand,nav,.pair,.tag,footer,.signature,.versions{display:flex;align-items:center}
+header,.pair,footer{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid #1a334c33}
+.brand{gap:10px;font-weight:700;font-size:20px;letter-spacing:.04em}
+.brand svg{width:32px;height:32px}
+.versions{padding:4px;background:#dcdad2;border-radius:6px}
+.versions button{border-radius:4px;padding:6px 21px;font-size:14px}
+.versions [aria-pressed=true]{background:#fffcf4;box-shadow:0 1px 4px #4e401d25;font-weight:600}
+.pair{margin:clamp(28px,6vh,74px) 0 30px;align-items:end}
+.tag{letter-spacing:.13em;font:500 12px/1.5 ui-monospace,Consolas,monospace;color:#855025}
+.tag:before{content:"";background:currentColor;width:26px;height:1px;margin-right:12px}
+h1{margin:7px 0 0;font:700 clamp(35px,4vw,60px)/1.24 var(--song);letter-spacing:.055em}
+nav{gap:clamp(16px,2vw,36px);color:var(--quiet);margin-bottom:3px}
+nav button{border-bottom:2px solid transparent;padding:8px 6px}
+nav button[aria-pressed=true]{border-color:currentColor;color:var(--zg-mid);font-weight:650}
+.leaf{--paper:#f7f6ef;--print:#193955;--mid:#7891a4;--far:#d0dae0;--warm:#ffd989;--brass:#cd782a;--zg-ink:var(--ink);--zg-paper:var(--paper);--zg-inset:#ffbc53;--rule:#21395033;background:var(--paper);border-radius:10px;margin-top:19px;box-shadow:0 2px 4px #241d0b0a;padding:22px 3.3% 0}
+.night{--paper:#101b2b;--ink:#f1eee4;--print:#c3def1;--mid:#4c6e8d;--far:#273e57;--warm:#ce8541;--brass:#ffc772;--zg-sun:#ffd078;--zg-inset:#b55317;--zg-mid:#92c6ef;--rule:#eef5ff36;--quiet:#afbbc5;color:var(--ink)}
+html[data-room=工作]{--zg-mid:#994427}
+html[data-room=工作] .day{--print:#713922;--mid:#c48a69;--far:#eedbc6;--paper:#fcf6eb;--ink:#412617}
+html[data-room=工作] .night{--print:#ffd3b4;--mid:#936148;--far:#573929;--paper:#211b1b;--zg-mid:#ffb69a}
+html[data-room=生活]{--zg-mid:#176c62}
+html[data-room=生活] .day{--print:#15504a;--mid:#79a59c;--far:#c7dcd5;--paper:#f5f7ee;--ink:#112f31}
+html[data-room=生活] .night{--print:#b5ece0;--mid:#437972;--far:#214440;--paper:#0b2122;--zg-mid:#88dcc8}
+.mode{display:flex;align-items:center;gap:9px;font:500 12px/1.3 ui-monospace,monospace;letter-spacing:.12em;color:var(--quiet);margin-bottom:17px}
+.mode svg{width:17px;height:17px}
+footer{border-top:1px solid var(--rule);padding:clamp(24px,3vw,46px) 0;gap:4%;min-height:clamp(137px,13vw,204px)}
+.signature{flex:none;gap:15px}
+.signature svg{width:39px;height:39px}
+.signature strong{display:block;font:500 clamp(18px,1.5vw,24px)/1.5 var(--song);letter-spacing:.02em}
+.signature small{display:block;font-size:clamp(11px,.86vw,13px);margin-top:9px;color:var(--quiet);letter-spacing:.04em}
+.home{font-size:14px;flex:none;color:var(--zg-mid);line-height:44px}
+.home:hover{text-decoration:underline;text-underline-offset:6px}
+.shore{display:block;min-width:0;max-height:142px;width:100%;max-width:815px;flex:auto;pointer-events:none}
+.line{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:20px;color:var(--quiet);gap:12px}
+.line span:last-child{font:12px ui-monospace,monospace;letter-spacing:.09em}
+@media(max-width:940px){
+ footer{gap:2%}.signature{gap:8px}.signature strong{font-size:17px}.signature svg{width:32px;height:32px}.home{font-size:13px}
+}
+@media(max-width:760px){
+ main{padding:17px 0 24px}header{padding-bottom:14px}.brand{font-size:17px;gap:6px}.brand svg{width:25px;height:25px}
+ .versions button{padding:5px 12px;font-size:13px}
+ .tag{font-size:10px;letter-spacing:.08em}.tag:before{width:13px;margin-right:7px}
+ .pair{margin:23px 0 18px}h1{font-size:clamp(26px,7vw,36px)}
+ nav{gap:9px;font-size:14px;margin-bottom:0}nav button{padding:7px 3px}
+ .leaf{padding:14px 4% 0;margin-top:14px}
+ .mode{font-size:10px;margin-bottom:10px;gap:5px}.mode svg{width:15px;height:15px}
+ footer{display:grid;grid-template-columns:1fr auto;gap:14px 0;padding:16px 0 18px;min-height:0}
+ .shore{grid-column:1/-1;grid-row:1;max-width:520px;justify-self:center}
+ .signature{gap:7px}.signature svg{width:27px;height:27px}
+ .signature strong{font-size:clamp(13px,3.68vw,17px);letter-spacing:0}.signature small{font-size:clamp(10px,2.55vw,12px);margin-top:5px;letter-spacing:.012em}
+ .home{font-size:12px}.line{font-size:12px;margin-top:16px}.line span:last-child{display:none}
+}
+@media(max-width:355px){.signature svg{width:21px;height:21px}.signature{gap:4px}.signature strong{font-size:12px}.signature small{letter-spacing:0;font-size:9px}.home{font-size:11px}.pair nav{gap:5px;font-size:13px}}
+</style>
+</head>
+<body><main><header><div class="brand"><svg class="zg-symbol" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M3 32L44 17 23 36Q22 37 20 36.5Z" fill="var(--zg-mid)" fill-rule="evenodd"/><path d="M25 39L47 20 39 60 30 46 19 53Z" fill="var(--zg-ink)" fill-rule="evenodd"/><g transform="translate(51 12) scale(0.96)"><path d="M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z" fill="var(--zg-sun)" fill-rule="evenodd"/></g></svg>人生系统</div><div class="versions" role="group" aria-label="版本对照"><button aria-pressed="false">原版</button><button aria-pressed="true">新版</button></div></header>
+<div class="pair"><div><div class="tag">20　/　页脚预览</div><h1>山海落款</h1></div>
+<nav aria-label="板块配色"><button aria-pressed="true">学习</button><button aria-pressed="false">工作</button><button aria-pressed="false">生活</button></nav></div>
+<section class="leaf day"><div class="mode"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" fill="none"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3M18 18l2 2M4 20l2-2M18 6l2-2"/></svg>浅色</div><footer><div class="signature"><svg class="zg-symbol" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M15 4H50Q60 4 60 15V49Q60 60 49 60H14Q4 60 4 49V15Q4 4 15 4Z" fill="var(--zg-ink)" fill-rule="evenodd"/><path d="M28.8 11H35V28H53V34H41V45Q41 47 43 47H48Q49 47 49 45V41L54 43V48Q54 53 49 53H40Q35 53 35 48V34H29Q28 49 14 54L10 49Q22 45 23 34H11V28H28.8Z" fill="var(--zg-paper)" fill-rule="evenodd"/><path d="M11 16L16 12 24 22 19 26Z" fill="var(--zg-paper)" fill-rule="evenodd"/><g transform="translate(46 18) scale(0.81)"><path d="M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z" fill="var(--zg-inset)" fill-rule="evenodd"/></g><path d="M3 29V12Q3 3 12 3H30M61 35V52Q61 61 52 61H34" fill="none" stroke="var(--zg-paper)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 26V11Q2 2 11 2H26V5H13Q5 5 5 13V26Z M62 38V53Q62 62 53 62H38V59H51Q59 59 59 51V38Z" fill="var(--zg-sun)" fill-rule="evenodd"/></svg><div><strong>追光的人，终将光芒万丈</strong><small>追光者 · 曹宗昱 · 人生系统 2.0 · 2026</small></div></div><a class="home" href="../system.html#top">返回首页 ↑</a></footer></section>
+<section class="leaf night"><div class="mode"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M11 2A10 10 0 1 0 22 14 9 9 0 0 1 11 2Z"/></svg>深色</div><footer><div class="signature"><svg class="zg-symbol" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M15 4H50Q60 4 60 15V49Q60 60 49 60H14Q4 60 4 49V15Q4 4 15 4Z" fill="var(--zg-ink)" fill-rule="evenodd"/><path d="M28.8 11H35V28H53V34H41V45Q41 47 43 47H48Q49 47 49 45V41L54 43V48Q54 53 49 53H40Q35 53 35 48V34H29Q28 49 14 54L10 49Q22 45 23 34H11V28H28.8Z" fill="var(--zg-paper)" fill-rule="evenodd"/><path d="M11 16L16 12 24 22 19 26Z" fill="var(--zg-paper)" fill-rule="evenodd"/><g transform="translate(46 18) scale(0.81)"><path d="M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z" fill="var(--zg-inset)" fill-rule="evenodd"/></g><path d="M3 29V12Q3 3 12 3H30M61 35V52Q61 61 52 61H34" fill="none" stroke="var(--zg-paper)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 26V11Q2 2 11 2H26V5H13Q5 5 5 13V26Z M62 38V53Q62 62 53 62H38V59H51Q59 59 59 51V38Z" fill="var(--zg-sun)" fill-rule="evenodd"/></svg><div><strong>追光的人，终将光芒万丈</strong><small>追光者 · 曹宗昱 · 人生系统 2.0 · 2026</small></div></div><a class="home" href="../system.html#top">返回首页 ↑</a></footer></section>
+<div class="line"><span>切换学习、工作、生活，查看三种配色。</span><span>LIFE SYSTEM　/　2.0</span></div>
+</main><script>
+function coast(id){
+ let seed=1571;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),r=x=>+x.toFixed(1);
+ const I='var(--print)',P='var(--paper)',G='var(--brass)',F='var(--far)',M='var(--mid)',W='var(--warm)';
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const path=(d,c=I)=>'<path fill="'+c+'" d="'+d+'"/>';
+ const l=(d,w=1,c=I,a=1,attr='')=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+a+'" '+attr+' d="'+d+'"/>';
+ const dot=(x,y,z,c=G)=>'<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="'+c+'"/>';
+ const star=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+path('M0-1Q.1-.1 1 0Q.1.1 0 1Q-.1.1-1 0Q-.1-.1 0-1',G)+'</g>';
+ const at=(x,y,s,str)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+str+'</g>';
+ let t='<svg viewBox="0 0 800 154" class="shore" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><linearGradient id="beam'+id+'"><stop stop-color="var(--brass)" stop-opacity="0"/><stop offset="1" stop-color="var(--brass)" stop-opacity=".65"/></linearGradient></defs>';
+ // Twin shores and distant peaks
+ t+=dot(529,73,32,W)+l('M491 73a38 38 0 1 1 76 0',1,G,.73);
+ t+=many(28,i=>{let a=(i+1)/30*Math.PI,x=Math.cos(a),y=-Math.sin(a),d=i%4?46:51;return l('M'+r(529+41*x)+' '+r(73+41*y)+'L'+r(529+d*x)+' '+r(73+d*y),.95,G,.8)});
+ t+=many(15,i=>l('M'+(495+rand()*12|0)+' '+(58+i*3)+'h'+(rand()*50|0),.9,P,.68));
+ function mountains(pts,c,rough){
+ let a='M'+pts[0].join(' '),z=0;
+ for(let i=1;i<pts.length;i++){
+ const [x,y]=pts[i-1],[X,Y]=pts[i];for(let k=x;k<X;k+=3){z=z*.58+(rand()-.5)*rough;a+='L'+k+' '+r(Math.min(115,y+(Y-y)*(k-x)/(X-x)+z))}
+ }
+ return path(a+'L'+pts.at(-1)[0]+' 115Z',c)
+ }
+ t+=mountains([[16,115],[83,76],[124,82],[183,63],[215,71],[242,56],[309,88],[341,78],[368,93],[415,90],[465,82],[486,88],[531,94],[593,66],[618,76],[657,73],[731,102],[776,115]],F,5.5);
+ t+=mountains([[35,115],[110,75],[173,89],[217,78],[280,99],[301,92],[348,108],[411,99],[447,103],[490,95],[524,106],[570,90],[606,97],[668,72],[725,99],[789,115]],M,4);
+ t+=many(28,i=>l('M'+(218+i*3)+' '+r(79+i*.76+rand()*7)+'l-12 12',1,P,.32));
+ // Observatory, brass telescope and lantern windows
+ t+=path('M12 115L53 97L67 94L89 84L107 85H161L176 92L202 95L239 108L286 115Z');
+ t+=path('M93 88V64H165V91Z')+path('M97 84V68H151V84Z',P)+path('M108 84V68H148V84Z',F);
+ t+=many(6,i=>path('M'+(101+8*i)+' 72h4v9h-4Z',i%3===2?G:I))+path('M88 62H169V68H88Z')+l('M89 66H168',1.5,W);
+ t+=path('M93 61A34 34 0 0 1 161 61Z')+l('M104 60Q106 34 126 28M119 60Q117 38 129 28M161 60Q160 36 139 31',1.2,P,.55);
+ t+=path('M134 60L140 32Q159 41 160 61Z',P)+l('M137 61L141 33',3,I);
+ t+='<g transform="translate(128 48) rotate(-29)">'+path('M0 -4H50V5H0Z')+path('M44 -8H53V8H44Z')+l('M42-5V6M11-5V6',3,G)+l('M15 -2H40',1.3,P,.6)+'</g>';
+ t+=l('M30 109L94 90H151L181 99L198 101L233 113M69 107L95 98H137L160 108',1.3,P,.65);
+ t+=many(28,j=>l('M'+(72+j*4)+' '+r(104+rand()*8)+'l-6 5',.8,P,.43));
+ // Port cranes, loading pier and container ship
+ t+=path('M236 110H408V115H236Z')+l('M271 111H399',1,W);
+ const crane=path('M-14 0L-4 -35V-52H3V-37L16 0H9L1 -25H-1L-8 0Z')+l('M-9 -10H10L-5 -23H6L-9 -10M-22 -32L-2 -56L47 -44M-22 -34L47 -44',1.8)+path('M-25 -37h12v9h-12ZM-6 -42h14v9H-6Z')+l('M-20 -32L47 -42',2.8)+l('M39 -41V-16h-3',1.5)+path('M-4 -41H4V-37H-4Z',W);
+ t+=at(283,110,.81,crane)+at(343,110,1.07,crane);
+ t+=many(5,j=>path('M'+(300+j*15)+' 101h13v9h-13Z',j%2?G:I));
+ t+=path('M389 109H462L478 103L468 119H400Z')+l('M394 112H471',1.5,W)+path('M398 108V91H411V108ZM395 92V87H414V92Z')+l('M404 90V79M400 83H408',1.6)+l('M399 90H410',2,W);
+ t+=many(3,j=>path('M'+(414+j*16)+' 98h14v9h-14Z',j===1?G:I))+path('M428 97v-8h16v8Z');
+ // The lighthouse at the end of the bay
+ t+=path('M545 115L585 108L607 99L624 97L643 82L695 83L715 90L726 102L762 108L790 115Z');
+ t+=l('M577 113L621 102L647 90L657 91M610 109L624 106L644 96M684 94L704 101L715 110M700 92L720 106',1.2,P,.74);
+ t+=path('M647 91L655 42H676L684 94Z')+path('M652 88L658 45H670L674 90Z',P)+path('M656 59L671 54L672 64L654 71Z',G)+path('M660 90V78a3 3 0 0 1 6 0V90Z');
+ t+=path('M648 40h34v5h-34ZM654 40V24H676V40Z')+path('M657 37V27H673V37Z',W)+l('M665 27V37M651 40V35H679V40',1.4)+path('M650 25L665 14L680 25Z')+l('M665 15V9',2)+dot(665,9,2);
+ t+=path('M664 31L557 11V50L664 34Z','url(#beam'+id+')')+star(664,32,7);
+ t+=path('M690 86V74H714V92Z')+path('M686 75L701 64L719 75Z',I)+l('M695 79V83M702 79V83M709 79V83',3,W);
+ // Tide and reflections
+ t+=l('M4 115H787',1.5)+many(125,i=>{const y=118+rand()*29,x=(y-118)*4+rand()*(780-(y-118)*8);return l('M'+r(x)+' '+r(y)+'h'+r(3+rand()*24),r(.6+rand()),M,.8)});
+ t+=many(13,i=>l('M'+(495+i*2+rand()*12|0)+' '+(116+i*2.6)+'h'+(56-i*4),1.7,G,.9));
+ t+=l('M102 123H206M315 130H434M602 122H694M230 138H260M560 136H599M36 119H75M733 119H759',1.3,I,.74);
+ // The two wings and the star are the original mark
+ t+=l('M181 31C246 10 302 48 345 30C373 18 350 5 340 17C321 40 402 56 444 27',1.65,G,.97,'stroke-dasharray="4 5"');
+ t+='<g transform="translate(434 8) rotate(14 17 17) scale(.62)">'+document.querySelector('.brand svg').innerHTML+'</g>';
+ t+=many(5,j=>at([210,224,235,595,611][j],[43,34,40,59,53][j],j%2?.73:1,l('M-6-2Q-1-2 0 2Q2-2 6-3',1.6)));
+ t+=star(67,53,6)+star(197,16,4)+star(306,61,4)+star(749,71,5)+star(715,26,3)+dot(87,27,1.6)+dot(267,19,1.6)+dot(735,43,1.7);
+ return t+'</svg>'
+}
+document.querySelectorAll('.signature').forEach((e,i)=>e.insertAdjacentHTML('afterend',coast(i)));
+function group(sel,handle){
+ const buttons=document.querySelectorAll(sel+' button');
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));handle(b,i)
+ })
+}
+group('nav',b=>document.documentElement.dataset.room=b.textContent);
+group('.versions',(b,i)=>document.querySelectorAll('.shore').forEach(e=>e.toggleAttribute('hidden',!i)));
+const width=Number(new URLSearchParams(location.search).get('width'));
+if(width>=320&&width<=1024&&window===window.top){
+ const check=document.createElement('iframe');
+ check.title='指定屏宽预览';
+ check.style.cssText='display:block;margin:auto;border:none;width:min(100%,'+width+'px);height:100dvh';
+ const u=new URL(location.href);u.searchParams.delete('width');check.src=u.href;
+ document.body.replaceChildren(check)
+}
+</script></body></html>
