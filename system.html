@@ -1134,8 +1134,41 @@ function installPocket(doc,css){
     doc.head.append(style);
     doc.documentElement.setAttribute('data-panels','');
   }
+  function installCatalogScenes(doc) {
+    if (doc.defaultView.frameElement?.title === '人生系统 · 三景目录试用') return;
+    const sceneCSS="#ls-catalog-panel[data-scenes] {\n --star:#b76711;--star-bg:#ffeed1;\n padding:10px;gap:10px;border-radius:14px\n}\nhtml:not([data-theme=\"light\"]) #ls-catalog-panel[data-scenes]{--star:#ffd27b;--star-bg:#4b3822}\n#ls-catalog-panel[data-scenes] article {\n --ac:#245689;--night:#a3d0ff;--image:url(\"/assets/life-system/observatory-mobile-27a3b18.webp\");--ground:#102b56;\n padding:0 6px 6px;overflow:hidden;border-radius:8px;border:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 96%,var(--ac))\n}\n#ls-catalog-panel[data-scenes] article:nth-child(2){\n --ac:#98411c;--night:#ffb387;--image:url(\"/assets/life-system/harbor-mobile-27a3b18.webp\");--ground:#491d2c\n}\n#ls-catalog-panel[data-scenes] article:nth-child(3){\n --ac:#09695d;--night:#87dccd;--image:url(\"/assets/life-system/beacon-mobile-27a3b18.webp\");--ground:#053b4a\n}\nhtml:not([data-theme=light]) #ls-catalog-panel[data-scenes] article{--ac:var(--night)}\n#ls-catalog-panel[data-scenes] h2 {\n display:flex;flex-direction:column;align-items:start;justify-content:center;gap:3px;\n padding:0 0 0 15px;height:76px;margin:0 -6px 6px;color:#fffaf0;letter-spacing:.07em;\n font:650 23px/1.2 var(--serif);text-shadow:0 1px 4px #06132188;border:0;\n background:linear-gradient(90deg,#07152970,transparent 60%),var(--image) center 12%/cover no-repeat var(--ground)\n}\n#ls-catalog-panel[data-scenes] .sc-en{font:italic 14px/1 Georgia,serif;letter-spacing:.03em;color:#ffebc0}\n#ls-catalog-panel[data-scenes] a{\n padding:0 10px;min-height:42px;gap:11px;color:var(--ink);justify-content:flex-start;font:500 15px/1.45 system-ui,sans-serif;\n border-radius:5px;letter-spacing:.025em\n}\n#ls-catalog-panel[data-scenes] .sc-icon{flex:none;width:18px;height:18px;color:var(--ac)}\n#ls-catalog-panel[data-scenes] .card-nav__arrow{margin-inline-start:auto;color:var(--quiet)}\n#ls-catalog-panel[data-scenes] a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ac) 8%,transparent);color:var(--ac)}\n#ls-catalog-panel[data-scenes] a:focus-visible{outline:2px solid var(--ac);outline-offset:-1px}\n#ls-catalog-panel[data-scenes] a[aria-current]{color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,var(--paper));font-weight:700}\n#ls-catalog-panel[data-scenes] a[aria-current] .card-nav__arrow{display:none}\n#ls-catalog-panel[data-scenes] .sc-star{display:none;margin-left:auto;width:16px;height:16px;fill:var(--star)}\n#ls-catalog-panel[data-scenes] a[aria-current] .sc-star{display:block}\n#ls-catalog-panel:not([data-scenes]) :is(.sc-en,.sc-icon,.sc-star){display:none}\n@media(max-height:480px){\n #ls-catalog-panel[data-scenes] h2{height:54px;font-size:20px;background-position:center 23%}\n #ls-catalog-panel[data-scenes] a{min-height:35px}\n}\n@media(forced-colors:active){#ls-catalog-panel[data-scenes] a[aria-current]{outline:2px solid currentColor;outline-offset:-3px}}";
+function decorate(doc,css){
+ const panel=doc.getElementById('ls-catalog-panel');
+ if(!panel||panel.querySelector('.sc-star'))return;
+ const cards=Array.from(panel.querySelectorAll('article'));
+ if(cards.length!==3||cards.some(c=>!c.querySelector('h2')||c.querySelectorAll('a').length!==3))return;
+ const art=[
+  '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.4 5.6L8 16l2.4-5.6Z"/>',
+  '<path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/>',
+  '<path d="m12 3 10 5-10 5L2 8Zm-9.5 9.5L12 17l9.5-4.5M2.5 17l9.5 4.5 9.5-4.5"/>',
+  '<path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>',
+  '<path d="M3 10v4l5 1 11 4V5L8 9Zm5-1v6l1 5h3l-1-4m11-6v4"/>',
+  '<path d="M3 20h18M5 16v-3m6 3v-5m6 5V9M4 9l5-4 4 2 7-5m-5 0h5v5"/>',
+  '<path d="M3.1 11a5.35 5.35 0 0 1 8.9-5.4 5.35 5.35 0 0 1 8.9 5.4M2 13h5l2-4 3 7 2-4 1 1h7m-17 2 7 6 7-6"/>',
+  '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>',
+  '<path d="M2 15h20M6 15a6 6 0 0 1 12 0M12 3v2m-8 2 1.5 1.5M20 7l-1.5 1.5M4 19q2-1.4 4 0t4 0 4 0 4 0"/>'
+ ];
+ const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ cards.forEach((card,i)=>{
+  const en=doc.createElement('span');en.className='sc-en';en.lang='en';en.setAttribute('aria-hidden','true');
+  en.textContent=['Learning','Work','Life'][i];card.querySelector('h2').append(en);
+  card.querySelectorAll('a').forEach((a,j)=>{
+   a.insertAdjacentHTML('afterbegin','<svg class="sc-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+art[i*3+j]+'</svg>');
+   a.insertAdjacentHTML('beforeend','<svg class="sc-star" aria-hidden="true" viewBox="-12 -12 24 24"><path d="M0 -12C1.9 -3.9 3.9 -1.9 12 0C3.9 1.9 1.9 3.9 0 12C-1.9 3.9 -3.9 1.9 -12 0C-3.9 -1.9 -1.9 -3.9 0 -12Z"/></svg>');
+  })
+ });
+ panel.setAttribute('data-scenes','');
+ return panel
+}
+    decorate(doc,sceneCSS);
+  }
   function replacePage() {
-    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);(' + installChapterPanels.toString() + ')(document);</' + 'script>';
+    const adapter = document.getElementById('system-landscape').outerHTML + '<style>' + lightViewStyles + '</style><script>(' + moduleViewSource + ')();(' + installLearningObservatory.toString() + ')(document);(' + installWorkHarbor.toString() + ')(document);(' + installLifeSymbols.toString() + ')(document);(' + installMobileDirectory.toString() + ')(document);(' + installChapterPanels.toString() + ')(document);(' + installCatalogScenes.toString() + ')(document);</' + 'script>';
     const closingTags = /<\/body\s*>\s*<\/html\s*>\s*$/i;
     // The older scroll tracker treated hidden chapters as being at the top of the viewport.
     // Keep the captions and create the illustrated cards without requesting old photos.
