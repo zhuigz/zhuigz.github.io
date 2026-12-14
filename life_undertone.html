@@ -1632,6 +1632,84 @@ h3.subsection-label:focus-visible { outline: 2px solid var(--sc); outline-offset
 }
 @media(prefers-reduced-motion:reduce){.flavors *{transition:none!important}}
 </style>
+<style id="dawn-style">
+#s4 .romance-grid[hidden],.dawn[hidden],.dawn-box:not([open]){display:none!important}
+.dawn,.dawn-box{--ds-serif:"Noto Serif SC",STSong,SimSun,serif;--ds-warm:#f5d4a5;--ds-ink:#f9f1e6;--ds-hair:#f6d3b839;color:var(--ds-ink);font:400 15px/1.6 "Outfit",system-ui,sans-serif;text-align:left;letter-spacing:0}
+.dawn{margin:0;position:relative}
+:is(.dawn,.dawn-box) button{padding:0;margin:0;background:transparent;border:0;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:is(.dawn,.dawn-box) button:focus-visible{outline:2px solid #ffdbab;outline-offset:3px}
+:is(.dawn,.dawn-box) svg{stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;fill:none;width:22px;height:22px;flex:none}
+.dawn .dn-pan{position:relative;display:block;cursor:zoom-in;width:100%;height:auto;aspect-ratio:3;overflow:hidden;border-radius:12px;background:#161b36;box-shadow:0 19px 55px -37px #b87ba18a}
+.dawn .dn-pan img{display:block;width:100%;height:100%;object-fit:cover}
+.dawn .dn-pan::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff2d42e}
+.dawn .dn-expand{display:flex;position:absolute;right:14px;bottom:14px;align-items:center;justify-content:center;background:#0d102091;color:#fff9eb;border:1px solid #fffbdf52;border-radius:50%;width:37px;height:37px}
+.dawn .dn-expand svg{width:18px;height:18px}
+.dawn .dn-pan:hover .dn-expand{background:#0b1022d9}
+.dawn .dn-track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0 0 6px}
+.dawn .dn-track:before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(90deg,transparent,#829ad9 17%,#cea9d4 46%,#ffb475 83%,transparent);opacity:.58}
+.dawn .dn-stop{--lit:#adcaff;position:relative;display:flex;align-items:center;justify-content:center;text-align:left;gap:16px;min-width:0;padding:46px 4px 10px}
+.dawn .dn-stop:nth-child(2){--lit:#d4bdea}
+.dawn .dn-stop:nth-child(3){--lit:#ffb381}
+.dawn .dn-stop:before{content:"";width:7px;height:7px;background:var(--lit);position:absolute;left:50%;top:22px;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 14px var(--lit)}
+.dawn .dn-stop svg{width:41px;height:41px;color:var(--lit)}
+.dawn .dn-stop small{display:flex;align-items:center;gap:10px;font:500 12px/1.36 "Outfit",sans-serif;letter-spacing:.14em;color:var(--lit);margin-bottom:5px}
+.dawn .dn-stop b{font:500 clamp(18px,1.65vw,23px)/1.45 var(--ds-serif);letter-spacing:.025em}
+.dawn .dn-stop:hover b,.dawn .dn-stop:focus-visible b{color:var(--lit)}
+.dawn .dn-stop small:after{content:"↗";font:14px/1 system-ui}
+.dawn .dn-stop:hover:before{box-shadow:0 0 22px 3px var(--lit)}
+.dawn-box{position:fixed;inset:0;background:transparent;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;margin:auto;border:0;padding:12px;width:min(94vw,940px);max-width:none;max-height:100vh;max-height:100dvh}
+.dawn-box[data-shot="3"]{width:min(97vw,calc((100dvh - 182px)*3),1840px)}
+.dawn-box::backdrop{background:#05050af5;backdrop-filter:blur(12px)}
+html:has(.dawn-box[open]){overflow:hidden}
+.dawn-box .dn-top,.dawn-box .dn-bottom,.dawn-box .dn-jump{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dawn-box .dn-top{margin-bottom:12px}
+.dawn-box .dn-top strong{font:500 clamp(17px,1.6vw,24px)/1.5 var(--ds-serif);letter-spacing:.08em}
+.dawn-box .dn-top .dn-label{display:flex;align-items:center;gap:15px}
+.dawn-box .dn-label:before{content:"✦";color:var(--ds-warm)}
+.dawn-box .dn-close,.dawn-box .dn-wide,.dawn-box .dn-jump button{height:44px;min-width:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--ds-hair)}
+.dawn-box .dn-wide{padding:0 15px;border-radius:24px;color:var(--ds-warm);font-size:14px;display:flex;gap:7px}
+.dawn-box .dn-wide svg{width:18px;height:18px}
+.dawn-box button:hover{background:#fff1dd13;border-color:#eec28e9c}
+.dawn-box .dn-window{border-radius:8px;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;width:100%;height:min(62vw,68vh);height:min(62vw,68dvh);max-height:700px;background:#101525}
+.dawn-box .dn-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--at,0%) var(--y,50%);pointer-events:none}
+.dawn-box[data-shot="3"] .dn-window{aspect-ratio:3;height:auto}
+.dawn-box .dn-bottom{margin-top:16px}
+.dawn-box .dn-bottom small{font-size:13px;color:var(--ds-warm);letter-spacing:.1em;display:block;margin-bottom:3px}
+.dawn-box .dn-bottom strong{font:500 clamp(19px,1.9vw,26px)/1.45 var(--ds-serif)}
+.dawn-box .dn-jump{gap:9px}
+.dawn-box .dn-view{flex:1}
+.dawn-box .dn-mini{display:block;position:relative;width:100%;height:4px;margin-top:18px;background:#eee2}
+.dawn-box .dn-mini:after{content:"";position:absolute;top:0;bottom:0;left:var(--ix);width:33.3333%;background:var(--ds-warm)}
+.dawn-box[data-shot="3"] .dn-mini:after{width:100%;background:linear-gradient(90deg,#98bfee,#d3aad8,#ffb475)}
+@media(min-width:701px){.dawn-box:not([data-shot="3"]){width:min(94vw,calc(102dvh + 24px),940px)}}
+@media(max-width:700px){
+ .dawn .dn-pan{border-radius:7px}.dawn .dn-expand{width:27px;height:27px;right:7px;bottom:7px}.dawn .dn-expand svg{width:14px;height:14px}
+ .dawn .dn-stop{flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:32px 1px 5px;text-align:center}
+ .dawn .dn-stop small{font-size:11px;margin-bottom:6px;letter-spacing:.035em;gap:4px;justify-content:center}
+ .dawn .dn-stop svg{width:33px;height:33px}.dawn .dn-stop b{font-size:clamp(13px,3.8vw,18px);letter-spacing:0}
+ .dawn .dn-stop:before,.dawn .dn-track:before{top:14px}
+ .dawn-box,.dawn-box[data-shot="3"]{width:100%;padding:16px}
+ .dawn-box .dn-window{height:min(92vw,59vh);height:min(92vw,59dvh)}
+ .dawn-box .dn-bottom{gap:6px}
+ .dawn-box .dn-jump{gap:5px}.dawn-box .dn-wide{padding:0 10px;font-size:13px}
+ .dawn-box .dn-wide svg{display:none}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .dawn-box,.dawn-box[data-shot="3"]{padding:5px 10px;width:min(97vw,calc((100dvh - 98px)*3))}
+ .dawn-box:not([data-shot="3"]){width: min(96vw,calc((100dvh - 98px)*1.57 + 20px))}
+ .dawn-box .dn-top{margin:0 0 3px}.dawn-box .dn-bottom{margin:3px 0 0}
+ .dawn-box .dn-window{height:calc(100dvh - 110px)}
+ .dawn-box .dn-bottom small,.dawn-box .dn-mini,.dawn-box .dn-wide svg{display:none}
+ .dawn-box .dn-bottom strong{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dawn-box:not([data-shot="3"]) .dn-window img{transition:object-position .66s cubic-bezier(.22,.72,.2,1)}
+ .dawn .dn-stop svg{transition:transform .24s}.dawn .dn-stop:hover svg{transform:translateY(-3px)}
+}
+#s4-romance .dn-name{order:5;color:#ecd9c4;letter-spacing:.13em;font:500 15px/1.6 "Noto Serif SC",serif}
+#s4-romance:after{order:3}
+@media(max-width:450px){#s4-romance{gap:7px}#s4-romance .dn-name{font-size:13px;letter-spacing:.05em}}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -3568,6 +3646,84 @@ else{
  },{rootMargin:'1300px 0px'});
  watcher.observe(table.room);
 }
+})();
+</script>
+<script id="dawn-story">
+(()=>{
+function mountDawn(doc,src){
+ const title=doc.getElementById('s4-romance');
+ if(!title||!title.nextElementSibling?.matches('.romance-grid')||doc.querySelector('.dawn'))return;
+ const before=title.nextElementSibling;
+ const entries=Array.from(before.querySelectorAll('.romance-card'),card=>[card.querySelector('.ro-type').textContent,card.querySelector('.ro-text').innerText.replace(/\s+/g,' ').trim()]);
+ if(entries.length!==3)return;
+ const svg=(d,v=24)=>'<svg aria-hidden="true" viewBox="0 0 '+v+' '+v+'"><path d="'+d+'"/></svg>';
+ const marks=[
+ svg('M2 36 16 13l13 23H2Zm20-12 7-9 13 21H29M11 21l4 1 2-3 3 2M26 9a5 5 0 0 1 10 0q0 2-1 3M31 1v1m8 1-2 2M42 10h-3M23 3l2 2',44),
+ svg('M6 7l22 9-4 10L2 17ZM8 8l-4 10M27 18l10 4-2 6-10-4m11 0 5 2-1 3-5-2M21 25a3 3 0 1 1-6-1.7M19 29v12M10 41l7-12m10 12-7-12M34 4q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4ZM24 5v3m-1.5-1.5h3',44),
+ svg('M6 14h7l3-5h12l3 5h7q3 0 3 3v17q0 3-3 3H6q-3 0-3-3V17q0-3 3-3ZM8 10h3m21 9h4M14 25a8 8 0 1 0 16 0 8 8 0 1 0-16 0Zm4 0a4 4 0 0 1 4-4',44)
+ ];
+ const wide=svg('M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5');
+ const caption=['脚灯照亮蜿蜒的山路，背着行囊的人正走向山顶。','木质三脚架上的天文望远镜指向星空。','云海上升起太阳，相机的取景屏里也有一轮朝阳。','从左侧的星空与山路，到山顶望远镜，再到右侧云海日出与相机。'];
+ const box=doc.createElement('dialog');
+ if(typeof box.showModal!=='function')return;
+ const view=doc.createElement('figure');view.className='dawn';view.setAttribute('aria-label','从星夜到晨光');
+ view.innerHTML='<button type="button" class="dn-pan" aria-label="放大长卷，从星夜到晨光"><img width="2172" height="724" alt="'+caption[3]+'" decoding="async" draggable="false"><span class="dn-expand">'+wide+'</span></button><figcaption class="dn-track"></figcaption>';
+ const track=view.querySelector('figcaption');
+ const stops=entries.map(([kind,text],i)=>{
+  const button=doc.createElement('button');button.type='button';button.className='dn-stop';button.innerHTML=marks[i]+'<span><small></small><b></b></span>';button.querySelector('small').textContent='0'+(i+1)+'  '+kind;button.querySelector('b').textContent=text;button.setAttribute('aria-label',text+'，查看近景');track.append(button);return button
+ });
+ box.className='dawn-box';box.setAttribute('aria-label','从星夜到晨光');
+ box.innerHTML='<div class="dn-top"><div class="dn-label"><strong>从星夜到晨光</strong></div><button type="button" class="dn-close" aria-label="关闭长卷" autofocus>'+svg('M5 5l14 14M19 5 5 19')+'</button></div>'+
+ '<div class="dn-window"><img draggable="false" alt=""></div>'+
+ '<div class="dn-bottom"><div class="dn-view" aria-live="polite" aria-atomic="true"><small></small><strong></strong></div>'+
+ '<div class="dn-jump"><button type="button" class="dn-wide">'+wide+'<span>全景</span></button><button type="button" aria-label="上一处">'+svg('M14 5l-7 7 7 7')+'</button><button type="button" aria-label="下一处">'+svg('M10 5l7 7-7 7')+'</button></div></div><div class="dn-mini"></div>';
+ const image=box.querySelector('img'),jump=box.querySelectorAll('.dn-jump button'),large=box.querySelector('.dn-window'),pan=view.querySelector('.dn-pan');
+ let n=3,prev=0;
+ function go(num){
+  n=num;
+  if(n!==3)prev=n;
+  const full=n===3;
+  box.dataset.shot=n;
+  box.style.setProperty('--at',['0%','39%','100%','50%'][n]);
+  box.style.setProperty('--ix',(full?0:n*100/3)+'%');
+  image.alt=caption[n];
+  box.querySelector('small').textContent=full?'04　浪漫':'0'+(n+1)+'　'+entries[n][0];
+  box.querySelector('.dn-view strong').textContent=full?'全景':entries[n][1];
+  jump[0].querySelector('span').textContent=full?'近景':'全景'
+ }
+ function open(num){
+  go(num);if(!image.hasAttribute('src'))image.src=src;
+  box.showModal()
+ }
+ const turn=delta=>go(n===3?(delta===1?0:2):(n+delta+3)%3);
+ stops.forEach((b,i)=>b.onclick=()=>open(i));
+ pan.onclick=()=>open(3);
+ box.querySelector('.dn-close').onclick=()=>box.close();
+ box.addEventListener('click',e=>{if(e.target===box)box.close()});
+ jump[0].onclick=()=>go(n===3?prev:3);
+ jump[1].onclick=()=>turn(-1);jump[2].onclick=()=>turn(1);
+ box.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
+ });
+ let start;
+ large.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ large.addEventListener('touchcancel',()=>{start=null});
+ large.addEventListener('touchend',e=>{
+  if(!start||e.touches.length)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;
+  if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.35)turn(dx>0?-1:1)
+ },{passive:true});
+ const tag=doc.createElement('span');tag.className='dn-name';tag.textContent='从星夜到晨光';
+ const choose=on=>{before.hidden=on;view.hidden=!on;tag.hidden=!on;if(!on&&box.open)box.close()};
+ title.append(tag);before.after(view);doc.body.append(box);choose(true);
+ const photo=view.querySelector('img');
+ photo.onerror=()=>{choose(false)};
+ if(!location.hash.startsWith('#s4'))photo.loading='lazy';
+ photo.src=src;
+ return {choose,title,box,view}
+}
+
+mountDawn(document,'assets/life/dawn-342b85f.webp');
 })();
 </script>
 </body>
