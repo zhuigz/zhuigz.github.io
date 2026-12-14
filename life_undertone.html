@@ -1801,6 +1801,79 @@ html:has(.ci-box[open]){overflow:hidden}
 @media(max-width:375px){.cine .ci-film{grid-template-columns:41% 1fr;gap:9px}.ci-stamps small{font-size:8px}.ci-stamps span{font-size:13px}.ci-bottom strong{font-size:16px}.ci-bottom span{font-size:12px}}
 @media(max-height:420px){.ci-box{padding:4px 10px;width:min(100%,calc(250dvh - 260px))}.ci-bottom{margin-top:4px}.ci-tools{margin-bottom:4px}.ci-bottom strong{font-size:16px;margin-bottom:0}.ci-bottom span{font-size:12px}}
 </style>
+<style id="flight-style">
+#s1 .school-path[hidden],#s7 .friends-timeline[hidden],.flight[hidden]{display:none!important}
+.fp-title,.flight .fp-stop{scroll-margin-top:108px}
+.flight{--book:"Noto Serif SC","Songti SC",STSong,SimSun,serif;--ui:"Outfit",system-ui,sans-serif;display:grid;position:relative;color:#faf2e6;font:400 15px/1.45 var(--ui);letter-spacing:0;isolation:isolate}
+.flight .fp-stop{position:relative;display:grid;min-width:0;color:inherit;text-decoration:none;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.flight .fp-stop:focus-visible{outline:2px solid var(--light,#ffddb7)}
+.flight svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fp-scene{position:relative;display:block;overflow:hidden;background:#201f25;isolation:isolate}
+.fp-scene>span{position:absolute;inset:-.85%;background-image:var(--fp-pictures);background-size:200% 200%;background-position:var(--px) var(--py);background-repeat:no-repeat}
+.fp-scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #fffbec26;border-radius:inherit}
+.flight .fp-step,.flight .fp-jump{display:flex;align-items:center;gap:9px;color:var(--light);white-space:nowrap}
+.flight .fp-step{font:500 16px/1.5 var(--book);letter-spacing:.08em}
+.flight .fp-step>span{font:500 13px/1 var(--ui);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.flight strong{font:600 clamp(19px,1.7vw,24px)/1.5 var(--book);letter-spacing:.035em}
+.flight .fp-jump{font-size:13px;letter-spacing:.06em;color:#d9ccbd;min-height:36px}
+.flight .fp-jump svg{width:20px;height:17px;color:var(--light)}
+.fp-path{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+.fp-path .fp-stop{align-content:start;border-radius:7px;padding-bottom:10px}
+.fp-path .fp-scene{aspect-ratio:1.5;border-radius:7px;width:100%}
+.fp-path .fp-step{position:relative;margin:18px 0 6px}
+.fp-path .fp-step:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--light),transparent);opacity:.5;margin-left:6px}
+.fp-path .fp-jump{justify-self:start}
+.flight .fp-stop:is(:hover,.fp-now,:focus-visible) .fp-jump{color:var(--light)}
+.flight .fp-stop:is(.fp-now,:focus-visible) .fp-scene{box-shadow:0 0 0 2px #100f15,0 0 0 3px var(--light)}
+.flight .fp-stop.fp-now strong{color:var(--light)}
+.fp-friends{grid-template-columns:1fr;border-block:1px solid #acc6ac33}
+.fp-friends .fp-stop{grid-template-columns:100px minmax(156px,22%) 1fr 105px;align-items:center;gap:24px;padding:17px 20px 17px 8px}
+.fp-friends .fp-stop+.fp-stop{border-top:1px solid #acc6ac25}
+.fp-friends .fp-scene{height:78px;width:78px;border-radius:50%;justify-self:center;box-shadow:0 0 0 3px #111016,0 0 0 4px #ead9bb4d}
+.fp-friends .fp-scene>span{inset:-1% -26%}
+.fp-friends .fp-stop:nth-child(2) .fp-scene>span{left:-48%;right:-4%}
+.fp-friends .fp-stop:nth-child(4) .fp-scene>span{left:-9%;right:-43%}
+.fp-friends .fp-step{font-size:18px}
+.fp-stage small{display:block;text-transform:uppercase;font:400 12px/1.5 var(--ui);letter-spacing:.15em;color:#bcb8b4;margin-top:6px}
+.fp-names{display:flex;align-items:center;gap:clamp(14px,3vw,46px);flex-wrap:wrap}
+.fp-names strong{white-space:nowrap;position:relative}
+.fp-names strong:before{content:'✦';display:inline-block;vertical-align:middle;font:14px/1 serif;color:var(--light);margin:0 13px 4px 0}
+.fp-friends .fp-jump{justify-self:end}
+.fp-friends .fp-jump svg{transform:scaleX(-1);order:-1}
+.fp-friends .fp-stop:is(.fp-now,:focus-visible){background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--light) 9%,transparent) 22%,transparent)}
+@media(max-width:960px){
+ .fp-friends .fp-stop{grid-template-columns:78px 155px 1fr 100px;gap:14px;padding:16px 6px}
+ .fp-friends .fp-scene{height:66px;width:66px}
+ .fp-names{gap:15px}.fp-names strong:before{margin-right:6px}
+ .flight strong{font-size:18px}.fp-path .fp-step{margin-top:12px}
+}
+@media(max-width:780px){
+ .fp-path{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .fp-path .fp-step{margin:11px 0 4px;font-size:15px;gap:7px}
+ .fp-path .fp-stop{padding-bottom:0}
+ .fp-path strong{font-size:clamp(15px,4.25vw,21px);letter-spacing:.01em}
+ .flight .fp-jump{min-height:30px;font-size:12px}
+ .fp-friends .fp-stop{grid-template-columns:66px minmax(0,1fr) auto;gap:8px 14px;padding:17px 3px}
+ .fp-friends .fp-scene{grid-area:1/1/3/2;width:58px;height:58px}
+ .fp-friends .fp-step{font-size:15px;gap:6px}
+ .fp-friends .fp-stage{grid-area:1/2;display:flex;gap:12px;align-items:center}
+ .fp-friends .fp-stage small{margin:0;font-size:10px}
+ .fp-friends .fp-jump{grid-area:1/3}
+ .fp-names{grid-area:2/2/3/4;gap:16px}
+ .fp-names strong{font-size:clamp(16px,4.1vw,20px);letter-spacing:.02em}
+ .fp-names strong:before{font-size:11px;margin:0 6px 3px 0}
+}
+@media(max-width:535px){.fp-friends .fp-stage small{display:none}.fp-friends .fp-stop{gap:3px 10px}.fp-path .fp-step svg{width:19px}.fp-names{gap:12px}}
+@media(max-width:370px){.fp-friends .fp-stop{grid-template-columns:52px minmax(0,1fr) auto;gap:2px 8px}.fp-friends .fp-scene{width:46px;height:46px}.fp-names{gap:9px}.fp-names strong{font-size:15px}.fp-names strong:before{margin-right:4px}.fp-path strong{font-size:14px}.fp-path{column-gap:10px}}
+@media(prefers-reduced-motion:no-preference){
+ .fp-stop .fp-scene>span,.fp-stop .fp-jump{transition:transform .45s ease}
+ .fp-stop:hover .fp-scene>span{transform:scale(1.04)}
+ .fp-path .fp-stop:hover .fp-jump{transform:translateX(4px)}
+ .fp-friends .fp-stop:hover .fp-jump{transform:translateX(-4px)}
+ .flight .fp-now .fp-scene{animation:fp-arrive .65s ease-out}
+ @keyframes fp-arrive{from{filter:brightness(1.35)}to{filter:brightness(1)}}
+}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -3879,6 +3952,99 @@ function mountCinema(doc,url){
 }
 
 mountCinema(document,'assets/life/cinema-4adfb9d.webp');
+})();
+</script>
+<script id="flight-story">
+(()=>{
+function mountFlight(doc,url){
+ const orig=[doc.querySelector('#s1 .school-path'),doc.querySelector('#s7 .friends-timeline')];
+ if(orig.some(e=>!e)||doc.querySelector('.flight'))return;
+ const win=doc.defaultView;
+ const headings=orig.map(el=>el.previousElementSibling);
+ const schools=[...orig[0].querySelectorAll('.school-node')].map(el=>el.textContent.trim());
+ const years=[...orig[1].querySelectorAll('.friend-stage')].map(row=>({
+  label:row.querySelector('.stage-name').textContent.trim(),
+  en:row.querySelector('.stage-en').textContent.trim(),
+  names:[...row.querySelectorAll('.friend-chip')].map(el=>el.textContent.trim())
+ }));
+ if(schools.length!==4||years.length!==4||years.some(year=>!year.names.length))return;
+ const svg=(content,view='0 0 24 24')=>'<svg viewBox="'+view+'" aria-hidden="true">'+content+'</svg>';
+ const plane=svg('<path d="M2 11 28 2l-8 21-6-8-5 4 1-6zM10 13 28 2 14 15M9 19l5-4"/>','0 0 31 25');
+ const times=[
+  '<path d="M2 17h20M5 20h14M6 17a6 6 0 0 1 12 0M12 2v6m-3-3 3-3 3 3M4 9l2 2m14-2-2 2"/>',
+  '<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/>',
+  '<path d="M2 15h20M4 18h16M8 21h8M6 15a6 6 0 1 1 12 0M12 2v3M3 6l2 2m16-2-2 2"/>',
+  '<path d="M9 3a9.3 9.3 0 1 0 12 12A9 9 0 0 1 9 3Z"/><path d="M17 2q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z"/>'
+ ].map(x=>svg(x));
+ const route=['s1-school','s7-friends'];
+ const cards=[[],[]],colors=['#ffd180','#8bcff8','#ffa58e','#bdb4ff'];
+ const pic=i=>'<span class="fp-scene" aria-hidden="true"><span style="--px:'+(i%2*100)+'%;--py:'+(i>1?100:0)+'%"></span></span>';
+ const views=orig.map((old,k)=>{
+  const list=doc.createElement('div');
+  list.className='flight '+(k?'fp-friends':'fp-path');
+  list.setAttribute('role','group');list.setAttribute('aria-label',k?'挚友 · 人生四章':'成长轨迹');
+  const h=headings[k];h.id=route[k];h.classList.add('fp-title');h.tabIndex=-1;
+  years.forEach(({label,en,names},i)=>{
+   const a=doc.createElement('a');
+   a.id=route[k]+'-'+(i+1);a.className='fp-stop';a.style.setProperty('--light',colors[i]);a.href='#'+route[1-k]+'-'+(i+1);
+   const step='<span class="fp-step">'+times[i]+'<span>0'+(i+1)+'</span>'+label+'</span>';
+   const move='<span class="fp-jump">'+(k?'回到学校':'看挚友')+plane+'</span>';
+   a.innerHTML=k?pic(i)+'<span class="fp-stage">'+step+'<small></small></span><span class="fp-names"></span>'+move:
+     pic(i)+step+'<strong></strong>'+move;
+   if(k){
+    a.querySelector('small').textContent=en;
+    names.forEach(str=>{const item=doc.createElement('strong');item.textContent=str;a.querySelector('.fp-names').append(item)})
+   }else a.querySelector('strong').textContent=schools[i];
+   a.setAttribute('aria-label',label+'，'+(k?names.join('、'):schools[i])+'，'+(k?'回到第一章的学校':'查看第七章的挚友'));
+   a.onclick=e=>{
+    if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;
+    e.preventDefault();
+    const dest=cards[1-k][i];
+    try{win.history.pushState(null,'','#'+dest.id)}catch{}
+    show(1-k,i,true)
+   };
+   cards[k].push(a);list.append(a)
+  });
+  old.after(list);return list
+ });
+ let here=0;
+ function show(k,i,focus){
+  here=k;
+  const dest=cards[k][i];
+  cards.flat().forEach(a=>a.classList.toggle('fp-now',a===dest));
+  const top=doc.querySelector('.nav').getBoundingClientRect().bottom+24;
+  let y=headings[k].getBoundingClientRect().top;
+  if(dest&&dest.getBoundingClientRect().bottom-y>win.innerHeight-top-12)y=dest.getBoundingClientRect().top-12;
+  win.scrollTo({top:y+win.scrollY-top,behavior:'instant'});
+  if(dest&&focus)dest.focus({preventScroll:true})
+ }
+ function restore(){
+  const hit=win.location.hash.match(/^#(s1-school|s7-friends)(?:-([1-4]))?$/);
+  if(hit&&!views[0].hidden)show(route.indexOf(hit[1]),Number(hit[2])-1,false);
+  else cards.flat().forEach(a=>a.classList.remove('fp-now'))
+ }
+ win.addEventListener('hashchange',restore);
+ const choose=on=>{orig.forEach((e,k)=>{e.hidden=on;views[k].hidden=!on})};
+ choose(true);
+ const load=()=>{const img=doc.createElement('img');img.onerror=()=>choose(false);img.src=url;views.forEach(v=>v.style.setProperty('--fp-pictures','url("'+url+'")'))};
+ if(!win.IntersectionObserver||/^#s[17]/.test(win.location.hash))load();
+ else{
+  const watch=new win.IntersectionObserver(items=>{
+   if(items.some(x=>x.isIntersecting)){watch.disconnect();load()}
+  },{rootMargin:'1500px 0px'});
+  views.forEach(v=>watch.observe(v));
+ }
+ if(/^#s1-school|^#s7-friends/.test(win.location.hash)){
+  restore();
+  let moved=false;
+  for(const type of ['wheel','touchstart','pointerdown','keydown'])doc.addEventListener(type,()=>{moved=true},{once:true,passive:true});
+  const align=()=>{if(!moved)restore()};
+  doc.fonts.ready.then(align);win.addEventListener('load',align,{once:true})
+ }
+ return {views,headings,choose,show,restore,get here(){return here}}
+}
+
+mountFlight(document,'assets/life/flight-64bb635.webp');
 })();
 </script>
 </body>
