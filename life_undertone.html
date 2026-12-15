@@ -1997,6 +1997,59 @@ html:has(.gear-box[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.gear .g-pin span,.gear .g-num{transition:background .18s,box-shadow .18s}.gear .g-tip{animation:g-arrive .16s ease-out}@keyframes g-arrive{from{opacity:0;translate:0 3px}}}
 
 </style>
+<style id="coda-style">
+#s7-numbers{scroll-margin-top:106px}
+#s7.with-finale{padding-bottom:0}
+.with-finale .cipher-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,30px)}
+.with-finale .cipher-card{--wash:#ffd2ad;box-shadow:none;border:0;padding:0;background:none;overflow:visible;border-radius:0;transform:none;transition:none}
+.with-finale .cipher-card:nth-child(2){--wash:#cddeff}
+.with-finale .cipher-card:nth-child(3){--wash:#fbd4a0}
+.with-finale .cipher-card:nth-child(4){--wash:#b3e2da}
+.with-finale .cipher-num{position:relative;font-size:inherit;letter-spacing:normal;color:inherit;background:none;-webkit-text-fill-color:currentColor}
+.with-finale .cipher-num svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 12px 36px #0003}
+.with-finale .cipher-name{margin:17px 0 6px;font-weight:700;font-size:18px;color:var(--wash);letter-spacing:.09em}
+.with-finale .cipher-desc{color:#cbc6c2;font-size:15px;line-height:1.85;letter-spacing:.015em;text-wrap:pretty}
+.with-finale .cipher-desc em{color:var(--wash)}
+.l-footer.with-coda{padding:clamp(55px,5vw,88px) 20px 38px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 66%,#b2794720,transparent 65%)}
+.l-footer.with-coda:before{display:none}
+.coda-head{display:flex;align-items:center;gap:18px;max-width:1100px;margin:auto auto 33px;justify-content:center;font:500 14px/1.65 'Noto Serif SC',serif;letter-spacing:.25em;color:#dfc8a8}
+.coda-head:before,.coda-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#eac99568)}
+.coda-head:after{transform:scaleX(-1)}
+.coda-track{display:flex;justify-content:center;flex-wrap:wrap;max-width:1090px;margin:auto;gap:22px 2%;position:relative}
+.coda-track a{display:flex;flex-direction:column;align-items:center;gap:15px;width:12.5%;color:#e1dad0;text-decoration:none;font:500 clamp(14px,1.2vw,16px)/1.5 'Noto Serif SC',serif;outline-offset:4px;border-radius:6px}
+.coda-track .coda-scene{width:92%;display:block;aspect-ratio:1;position:relative;padding:5px;border:1px solid color-mix(in srgb,var(--tint) 58%,transparent);border-radius:50%;background:#0c0c10;box-shadow:0 0 19px color-mix(in srgb,var(--tint) 9%,transparent)}
+.coda-track canvas{width:100%;height:100%;display:block;border-radius:50%;background:var(--tint)}
+.coda-track .coda-scene:before{position:absolute;content:'';inset:-4px;border:1px dashed color-mix(in srgb,var(--tint) 36%,transparent);border-radius:50%}
+.coda-track a:is(:hover,:focus-visible){color:#fff0cc}
+.coda-track a:is(:hover,:focus-visible) .coda-scene{border-color:var(--tint);box-shadow:0 0 26px color-mix(in srgb,var(--tint) 30%,transparent)}
+.coda-track .coda-scene:after{content:'';position:absolute;width:8px;height:8px;bottom:-4px;left:calc(50% - 4px);transform:rotate(45deg);background:var(--tint);box-shadow:0 0 0 2px #110f10}
+.l-footer.with-coda .closing{margin:34px auto 18px;font-size:clamp(22px,2.2vw,32px);letter-spacing:.08em;line-height:1.8;color:#fff5df;text-wrap:balance}
+.l-footer.with-coda .closing em{font-weight:700;background:linear-gradient(100deg,#fed299,#efb2a3,#dcbeff,#ffc697,#a9dede,#c2e79f);background-clip:text;-webkit-background-clip:text;animation:none}
+.with-coda .signature{color:#bfb4a8;letter-spacing:.22em}
+.coda-light{display:block;width:175px;height:27px;margin:0 auto 10px}
+@media(min-width:740px){.with-coda .closing br{display:none}}
+@media(max-width:840px){
+ .with-finale .cipher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+ .coda-track{max-width:580px;gap:26px 3%}
+ .coda-track a{width:22%;font-size:14px}
+}
+@media(max-width:520px){
+ .with-finale .cipher-grid{gap:22px 13px}
+ .with-finale .cipher-name{font-size:16px;margin:12px 0 4px}
+ .with-finale .cipher-desc{font-size:14px;line-height:1.75;letter-spacing:0}
+ .coda-head{font-size:13px;margin-bottom:24px;letter-spacing:.14em}
+ .coda-track a{font-size:13px;gap:12px}
+ .coda-track .coda-scene{padding:3px}
+ .with-coda .signature{font-size:11px;letter-spacing:.12em}
+ .l-footer.with-coda{padding:48px 14px 28px}
+ .l-footer.with-coda .closing{margin-top:28px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .coda-track .coda-scene{transition:transform .28s,box-shadow .28s}
+ .coda-track a:is(:hover,:focus-visible) .coda-scene{transform:translateY(-5px)}
+}
+
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -2072,9 +2125,9 @@ html:has(.gear-box[open]){overflow:hidden}
 
 <script>
 (() => {
-function illustrate(canvas,chapter){
+function illustrate(canvas,chapter,side=1120){
  const c=canvas.getContext('2d',{alpha:false});if(!c)return false;
- const size=canvas.width=canvas.height=1120;
+ const size=canvas.width=canvas.height=side;
  c.scale(size/800,size/800);
  let seed=932+chapter*1709;const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
  const tau=2*Math.PI;
@@ -2273,6 +2326,84 @@ function install(doc){
  hero.classList.add('seven');
 }
 install(document);
+function mountCoda(doc,paint){
+ const section=doc.getElementById('s7'),grid=section?.querySelector('.cipher-grid'),foot=doc.querySelector('.l-footer'),links=[...doc.querySelectorAll('.hero-toc a')],win=doc.defaultView;
+ if(!grid||!foot||links.length!==7||section.classList.contains('with-finale'))return;
+ const nums=[...grid.querySelectorAll('.cipher-num')],names=[...grid.querySelectorAll('.cipher-name')],originals=nums.map(n=>n.textContent),labels=names.map(n=>n.textContent);
+ if(originals.join()!=='525,209,882,659'||labels.length!==4)return;
+ const title=grid.previousElementSibling;
+ title.id='s7-numbers';title.tabIndex=-1;
+ function plaque(num,k){
+  let seed=+num;
+  const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const [a,b,c,d,e]=[
+    ['#29162d','#8e4254','#ffb47a','#461d37','#ffdfae'],
+    ['#101b3b','#293f76','#aa9fd3','#0e1b39','#dfedff'],
+    ['#22373e','#597876','#f3ba68','#192d38','#ffe2a5'],
+    ['#081f33','#145058','#78ad97','#082331','#d2f4db']
+  ][k];
+  const id='life-'+num;
+  const star=(x,y,r)=>'<path transform="translate('+x+' '+y+') scale('+r+')" d="M0 -1.3 Q.08 -.1 1 0 Q.08 .1 0 1.3 Q-.08 .1 -1 0 Q-.08 -.1 0 -1.3" fill="#fff6d9"/>';
+  const ridge=(y,h,col,alpha)=>'<path fill="'+col+'" opacity="'+alpha+'" d="M0 194 '+loop(41,i=>'L'+i*8+' '+(y+Math.sin(i*.32+k*3)*h*.5+rnd()*h*.55).toFixed(1))+'V195Z"/>';
+  const filigree='M24 10H296Q297 23 310 24V166Q297 167 296 180H24Q23 167 10 166V24Q23 23 24 10Z';
+  let scene='',symbol='';
+  if(k===0){
+   symbol='<path d="M160 39 C131 21 156 14 160 25 C164 14 189 21 160 39" fill="'+e+'"/>';
+   scene='<circle cx="160" cy="161" r="33" fill="#ffebaa"/>'+loop(9,i=>'<path d="M0 '+(145+i*4)+'H320" stroke="'+b+'" opacity=".33"/>')+ridge(135,16,d,.5)+ridge(151,13,d,.9)+'<path d="M111 161H209M134 165H185M150 169H170" stroke="#ffd6a1" opacity=".65"/>';
+  }else if(k===1){
+   symbol=star(160,30,10)+star(145,32,3)+star(175,28,3);
+   const points=[[19,67],[42,40],[69,57],[105,20],[127,38],[193,36],[223,19],[242,50],[278,40],[301,69]];
+   scene='<path d="M19 67L42 40 69 57 105 20 127 38M193 36L223 19 242 50 278 40 301 69" fill="none" stroke="#c4e0ff" stroke-width=".8" opacity=".65"/>'+points.map(([x,y],i)=>star(x,y,3+i%3)).join('')+'<path d="M0 174L44 127 64 148 99 136 146 162 200 138 234 149 280 121 320 158V190H0" fill="#435187"/><path d="M23 150L44 127 56 140 43 135 41 141 37 138ZM257 140L280 121 305 144 278 131 276 136 273 133Z" fill="#c3d8ff" opacity=".82"/>'+ridge(151,12,d,.73)+ridge(160,13,d,1);
+  }else if(k===2){
+   symbol=loop(3,i=>'<ellipse cx="160" cy="30" rx="14" ry="5" transform="rotate('+i*60+' 160 30)" stroke="'+e+'" fill="none"/>')+'<circle cx="160" cy="30" r="2" fill="'+e+'"/>';
+   scene=ridge(139,19,d,.52)+'<g fill="'+d+'"><path d="M0 150H96V142H129V133H191V142H224V150H320V190H0Z"/><path d="M123 134L160 122 197 134Z"/><path fill="none" stroke="'+e+'" stroke-width="1.3" d="M125 134L160 123 195 134M129 137H191M89 142H129M191 142H231"/><circle cx="160" cy="146" r="7" fill="'+e+'"/><path d="M160 141V146L164 148" stroke="'+d+'" stroke-width="1.5" fill="none"/>'+loop(26,i=>'<rect x="'+(7+i*12)+'" y="158" width="6" height="10" fill="'+(rnd()<.42?c:b)+'"/>')+'</g>';
+  }else{
+   symbol='<path d="M164 18A12 12 0 1 0 172 35A12 12 0 0 1 164 18" fill="'+e+'"/>'+star(168,25,4);
+   scene=ridge(131,18,d,.48)+'<path d="M0 137H100V160H212V127H320V190H0Z" fill="'+d+'"/>'+loop(2,j=>loop(14,i=>{
+    if(i>=4&&i<=9)return '';
+    const x=i*23+5,y=146+j*18-(i>=10?10:0),light=i===11&&j===0;
+    return (light?'<circle cx="'+(x+6)+'" cy="'+(y+5)+'" r="34" fill="url(#'+id+'-light)"/>':'')+'<rect x="'+x+'" y="'+y+'" width="13" height="11" fill="'+(light?'#fff1a1':rnd()<.32?'#416469':'#1d424c')+'"/><path d="M'+(x+6)+' '+y+'v11" stroke="'+d+'"/>'}))+'<path d="M0 137H100M212 127H320" stroke="'+e+'" opacity=".6"/>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="'+id+'-sky" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset=".52" stop-color="'+b+'"/><stop offset=".81" stop-color="'+c+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient><radialGradient id="'+id+'-light"><stop stop-color="#ffc04d" stop-opacity=".85"/><stop offset="1" stop-color="#ffac41" stop-opacity="0"/></radialGradient><linearGradient id="'+id+'-gold" x2="0" y2="1"><stop stop-color="#fffcec"/><stop offset="1" stop-color="'+e+'"/></linearGradient></defs>'+
+  '<rect width="320" height="190" fill="url(#'+id+'-sky)"/>'+loop(98,()=>'<circle cx="'+~~(rnd()*320)+'" cy="'+~~(rnd()*135)+'" r="'+(.3+rnd()*.9).toFixed(1)+'" fill="#fff7e4" opacity="'+(.16+rnd()*.7).toFixed(1)+'"/>')+scene+
+  '<g stroke="'+e+'" stroke-width="1" fill="none"><path d="'+filigree+'" opacity=".77"/><rect x="5" y="5" width="310" height="180" rx="11" opacity=".4"/><path d="M61 30H134M186 30H259" opacity=".6"/></g>'+symbol+
+  star(44,97,5)+star(276,97,5)+'<text x="160" y="117" fill="url(#'+id+'-gold)" style="font:600 100px Georgia,Times New Roman,serif;letter-spacing:3px;text-anchor:middle;paint-order:stroke;stroke:'+a+';stroke-width:1.4px;text-shadow:0 3px 5px '+a+'77">'+num+'</text></svg>';
+ }
+ const plaques=originals.map(plaque);
+ const coda=doc.createElement('div');
+ coda.className='coda';
+ coda.innerHTML='<div class="coda-head">尾声 · 七色微光</div><nav class="coda-track" aria-label="回看七章"></nav>';
+ const nav=coda.querySelector('nav');
+ const canvases=links.map((link,i)=>{
+  const a=doc.createElement('a'),name=link.textContent.slice(2).trim();
+  a.href=link.hash;a.style.setProperty('--tint','var(--c'+(i+1)+')');
+  a.setAttribute('aria-label','回看第'+(i+1)+'章，'+name);
+  a.innerHTML='<span class="coda-scene" aria-hidden="true"><canvas width="256" height="256"></canvas></span>';
+  a.append(name);nav.append(a);
+  a.onclick=ev=>{if(!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!ev.shiftKey)doc.getElementById(link.hash.slice(1))?.focus({preventScroll:true})};
+  return a.querySelector('canvas')
+ });
+ foot.prepend(coda);
+ function choose(on){
+  section.classList.toggle('with-finale',on);foot.classList.toggle('with-coda',on);coda.hidden=!on;
+  nums.forEach((n,i)=>{
+   if(on){n.innerHTML=plaques[i];n.setAttribute('role','img');n.setAttribute('aria-label',originals[i]);names[i].textContent=labels[i].split(' · ')[0]}
+   else{n.textContent=originals[i];n.removeAttribute('role');n.removeAttribute('aria-label');names[i].textContent=labels[i]}
+  });
+ }
+ choose(true);
+ const draw=()=>canvases.forEach((el,i)=>paint(el,i));
+ if(!win.IntersectionObserver)draw();
+ else{
+  const watch=new win.IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){watch.disconnect();draw()}},{rootMargin:'1100px 0px'});
+  watch.observe(foot)
+ }
+ return {title,view:coda,choose}
+}
+
+
+document.addEventListener("DOMContentLoaded",()=>mountCoda(document,(canvas,i)=>illustrate(canvas,i,256)),{once:true});
 })();
 </script>
 
@@ -3390,7 +3521,7 @@ install(document);
   </div>
 
   <div class="reveal">
-    <h3 class="subsection-label">数字密码 <small>SECRET NUMBERS · 4</small></h3>
+    <h3 id="s7-numbers" tabindex="-1" class="subsection-label">数字密码 <small>SECRET NUMBERS · 4</small></h3>
     <div class="cipher-grid">
       <div class="cipher-card special">
         <div class="cipher-num" data-target="525">525</div>
