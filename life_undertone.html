@@ -2050,6 +2050,53 @@ html:has(.gear-box[open]){overflow:hidden}
 }
 
 </style>
+<style id="window-scene">
+#s4-creatures+.aes-grid[hidden],.sill[hidden],.sill-dialog:not([open]){display:none!important}
+.sill{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate}
+.sill-image{width:100%;display:block;aspect-ratio:3/1;border-radius:14px;position:absolute;top:0;left:0;pointer-events:none}
+.sill button,.sill-dialog button{appearance:none;cursor:pointer;color:#f7ede2;background:transparent;border:none;padding:0;touch-action:manipulation}
+.sill button:focus-visible,.sill-dialog button:focus-visible{outline:2px solid #ffd1a3;outline-offset:2px}
+.sill button{position:relative;grid-row:1;display:grid;grid-template-rows:auto 1fr;align-self:stretch;align-items:end;z-index:1;border-radius:12px}
+.sill button:before{content:'';display:block;width:100%;aspect-ratio:1}
+.sill button:nth-of-type(1){grid-column:1;--tone:#abcdf0}
+.sill button:nth-of-type(2){grid-column:2;--tone:#ffb99e}
+.sill button:nth-of-type(3){grid-column:3;--tone:#afcfac}
+.sill-label{display:flex;flex-direction:column;align-items:center;padding:18px 4px 10px;position:relative;gap:5px}
+.sill-label:after{content:"";width:32px;height:1px;background:var(--tone);opacity:.46;position:absolute;bottom:0}
+.sill-kind{font:400 12px/1.5 Outfit,system-ui,sans-serif;letter-spacing:.16em;color:var(--tone)}
+.sill-name,.sill-dialog strong{font:600 clamp(18px,1.7vw,22px)/1.6 'Noto Serif SC',serif;letter-spacing:.05em}
+.sill-name small{font-size:.75em;font-weight:500;color:var(--tone);margin-left:8px}
+.sill svg,.sill-dialog svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.sill-zoom{position:absolute;right:12px;top:12px;padding:7px;border-radius:50%;background:#0e112270;border:1px solid #ffefd65c;color:#fff}
+@media(hover:hover) and (pointer:fine){
+ .sill button:not(:last-of-type) .sill-zoom{opacity:0}
+ .sill button:is(:hover,:focus-visible) .sill-zoom{opacity:1;background:#0e1122a8}
+ .sill button:is(:hover,:focus-visible) .sill-label:after{width:85px;opacity:1}
+ .sill button:is(:hover,:focus-visible) .sill-name{color:var(--tone)}
+}
+.sill-dialog{padding:0;position:fixed;inset:0;margin:auto;max-width:none;max-height:98dvh;width:min(92vw,76vh,710px);width:min(92vw,calc(96dvh - 80px),710px);background:#121116;color:#fff5e3;border:1px solid #e6c29942;border-radius:16px;box-shadow:0 22px 90px #0009;overflow:hidden}
+.sill-dialog::backdrop{background:#050509de}
+html:has(.sill-dialog[open]){overflow:hidden}
+.sill-close{position:absolute;right:12px;top:12px;background:#0c0b1088!important;border:1px solid #fff4!important}
+.sill-dialog button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.sill-dialog button:hover{background:#f5ce9921}
+.sill-page{aspect-ratio:1;background-size:300% 100%;background-repeat:no-repeat;touch-action:pan-y pinch-zoom}
+.sill-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.sill-bar strong{font-size:18px}
+@media(max-width:600px){
+ .sill-image{border-radius:9px}
+ .sill-label{gap:3px;padding:12px 0 8px}
+ .sill-kind{font-size:11px;letter-spacing:.07em}
+ .sill-name{font-size:15px;letter-spacing:0}
+ .sill-name small{font-size:12px;margin-left:4px}
+ .sill-zoom{right:5px;top:5px;padding:4px}
+ .sill svg{width:14px;height:14px}
+ .sill button:not(:last-of-type) .sill-zoom{display:none}
+}
+@media(max-width:350px){.sill-name{font-size:14px}.sill-name small{font-size:11px;margin-left:3px}}
+@media(prefers-reduced-motion:no-preference){.sill-label:after,.sill-zoom{transition:opacity .2s,width .2s}}
+
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -4502,6 +4549,64 @@ function mountGear(doc,url){
 
 
 mountGear(document,'assets/life/gear-4054ce2.webp');
+})();
+</script>
+<script>
+(()=>{
+
+function mountWindowScene(doc,url){
+ const title=doc.getElementById('s4-creatures'),original=title?.nextElementSibling,win=doc.defaultView;
+ if(!original||doc.querySelector('.sill'))return;
+ const cards=[...original.querySelectorAll('.pet-card')],dlg=doc.createElement('dialog');
+ if(cards.length!==3||!dlg.showModal)return;
+ const meta=cards.map(card=>{
+  const n=card.querySelector('.pet-name');
+  return [card.querySelector('.pet-cat').textContent.trim(),n.firstChild.textContent.trim(),n.querySelector('.nickname')?.textContent.trim()]
+ });
+ const labels=meta.map(([,name,nick])=>name+(nick?' · '+nick:''));
+ const alts=['蓝眼睛的布偶猫歪着头，两只前爪搭在窗台上。','戴红项圈的英短蓝白汤圆微微吐着舌头。','落日余晖里，白瓷盆中的多肉叶尖泛着粉色。'];
+ const view=doc.createElement('div'),pic=doc.createElement('img');
+ view.className='sill';view.setAttribute('role','group');view.setAttribute('aria-label','暮色窗台，点选查看近景');
+ pic.className='sill-image';pic.width=2172;pic.height=724;pic.style.height='auto';pic.alt='湖面映着夕阳，布偶猫和汤圆趴在窗台，旁边摆着一盆多肉。';pic.decoding='async';
+ view.append(pic);
+ const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+ dlg.className='sill-dialog';dlg.setAttribute('aria-label','窗台近景');
+ dlg.innerHTML='<button type="button" autofocus class="sill-close" aria-label="关闭近景">'+icon('M5 5L19 19M19 5L5 19')+'</button><div class="sill-page" role="img"></div><div class="sill-bar"><button type="button" aria-label="上一张近景">'+icon('M15 5L8 12L15 19')+'</button><strong aria-live="polite"></strong><button type="button" aria-label="下一张近景">'+icon('M9 5L16 12L9 19')+'</button></div>';
+ const page=dlg.querySelector('.sill-page'),[close,prev,next]=dlg.querySelectorAll('button');
+ let index=0;
+ function show(n){
+  index=(n+3)%3;page.style.backgroundPosition=['3% center','54% center','100% center'][index];
+  page.setAttribute('aria-label',alts[index]);dlg.querySelector('strong').textContent=labels[index]
+ }
+ close.onclick=()=>dlg.close();prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);
+ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+ dlg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}};
+ let start;
+ page.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+ page.ontouchcancel=()=>start=null;
+ page.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY;start=null;if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.35)show(index+(dx<0?1:-1))};
+ meta.forEach(([cat,name,nick],i)=>{
+  const btn=doc.createElement('button');btn.type='button';btn.setAttribute('aria-label','放大查看'+labels[i]);btn.setAttribute('aria-haspopup','dialog');
+  btn.innerHTML='<span class="sill-zoom" aria-hidden="true">'+icon('M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15')+'</span><span class="sill-label"><span class="sill-kind"></span><span class="sill-name"></span></span>';
+  btn.querySelector('.sill-kind').textContent=cat;
+  const caption=btn.querySelector('.sill-name');caption.textContent=name;
+  if(nick){const tag=doc.createElement('small');tag.textContent=nick;caption.append(tag)}
+  btn.onclick=()=>{page.style.backgroundImage='url("'+url+'")';show(i);dlg.showModal()};
+  view.append(btn)
+ });
+ const choose=on=>{original.hidden=on;view.hidden=!on;if(dlg.open)dlg.close()};
+ original.after(view);doc.body.append(dlg);choose(true);
+ pic.onerror=()=>choose(false);
+ if(!win.IntersectionObserver||win.location.hash==='#s4-creatures')pic.src=url;
+ else{
+  const watch=new win.IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){watch.disconnect();pic.src=url}},{rootMargin:'1000px 0px'});
+  watch.observe(view)
+ }
+ return {title,view,choose}
+}
+
+
+mountWindowScene(document,'assets/life/window-3c8d598.webp');
 })();
 </script>
 </body>
