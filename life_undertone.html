@@ -1946,6 +1946,57 @@ body .sl-back{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));lef
  @keyframes sl-in{from{opacity:.55;transform:scale(.96)}}
 }
 </style>
+<style id="gear-style">
+#s6 .spec-grid[hidden],.gear[hidden],.gear [hidden],.gear-box:not([open]){display:none!important}
+#s6-gear{scroll-margin-top:110px}
+.gear,.gear-box{--g-sans:"Outfit",system-ui,sans-serif;--g-song:"Noto Serif SC",STSong,SimSun,serif;--g-ink:#f2efe8;--accent:#9ed4df;color:var(--g-ink);letter-spacing:0;font:400 16px/1.5 var(--g-sans)}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,42px)}
+.gear .g-group{min-width:0;margin:0}
+.gear .g-1{--accent:#f5c48a}
+:is(.gear,.gear-box) button{cursor:pointer;color:inherit;background:transparent;border:none;padding:0;text-align:left;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:is(.gear,.gear-box) button:focus-visible{outline:2px solid #ffdda6;outline-offset:3px}
+:is(.gear,.gear-box) svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gear figcaption,.gear-box .g-bar{display:flex;align-items:center;gap:14px;margin-bottom:13px}
+.gear figcaption strong,.gear-box strong{font:600 clamp(21px,1.85vw,27px)/1.4 var(--g-song);letter-spacing:.05em}
+.gear figcaption small{font:400 13px/1.4 var(--g-sans);text-transform:uppercase;letter-spacing:.15em;color:var(--accent)}
+.gear .g-open,.gear-box button{display:grid;place-items:center;border-radius:50%;color:var(--accent);height:44px;width:44px;border:1px solid #add4dc4a}
+.gear .g-open{margin-left:auto}
+.gear .g-open:hover,.gear-box button:hover{background:#fff1}
+.gear .g-scene,.gear-box .g-full{position:relative;width:100%;aspect-ratio:1.5;isolation:isolate;overflow:hidden;border-radius:10px;background:#152033}
+.g-art{display:block;position:absolute;inset:-.35% 0;background-image:var(--gear-art);background-size:100% 200%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #fff1de2b}
+.g-img1{background-position:center bottom}
+.gear .g-pin{display:grid;place-items:center;position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.gear .g-pin span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#0a1422d9;color:#fff8eb;border:1px solid #fff8ebde;box-shadow:0 0 0 4px #0002,0 2px 8px #0006;font:500 13px/1 var(--g-sans);font-variant-numeric:tabular-nums}
+.gear .g-pin:is(:hover,[aria-pressed=true],:focus-visible) span{color:#10171d;background:var(--accent);box-shadow:0 0 0 5px #fffe,0 2px 18px #1117}
+.gear .g-pin[aria-pressed=true]{z-index:3}
+.gear .g-tip{position:absolute;left:clamp(min(46%,108px),var(--x),max(54%,100% - 108px));bottom:calc(100% - var(--y) + 25px);transform:translateX(-50%);font:500 14px/1.4 var(--g-sans);padding:8px 13px;border-radius:6px;color:#fff4e5;background:#0c1323f5;border:1px solid #fff5;box-shadow:0 5px 20px #08121b59;white-space:nowrap;pointer-events:none;z-index:4}
+.gear .g-index{display:grid;margin-top:14px}
+.gear .g-row{display:grid;width:100%;grid-template-columns:34px 76px minmax(0,1fr);align-items:center;gap:10px;padding:12px 6px 12px 1px;min-height:53px;border-bottom:1px solid #afc3cc29}
+.gear .g-num{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.06em;display:grid;place-items:center;width:28px;height:28px;border:1px solid #f1e9d83d;border-radius:50%;color:var(--accent)}
+.gear .g-kind{font:500 17px/1.5 var(--g-song);letter-spacing:.05em}
+.gear .g-model{color:#d6d7d9;text-align:right;font-size:16px}
+.gear .g-row:is([aria-pressed=true],:focus-visible) .g-num{background:var(--accent);color:#0c1320}
+.gear .g-row:is(:hover,[aria-pressed=true],:focus-visible) .g-model{color:var(--accent)}
+.gear .g-row[aria-pressed=true]{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 10%,transparent),transparent)}
+.gear-box{position:fixed;inset:0;box-sizing:border-box;width:min(96vw,1120px,calc(150dvh - 150px));max-width:none;max-height:100dvh;overscroll-behavior:contain;border:none;padding:10px;margin:auto;background:none}
+.gear-box::backdrop{background:#05070bf5;backdrop-filter:blur(9px)}
+html:has(.gear-box[open]){overflow:hidden}
+.gear-box .g-swap{margin-left:auto;border-radius:22px;width:auto;padding:0 15px;font-size:14px}
+.gear-box .g-full{touch-action:pan-y pinch-zoom}
+@media(max-width:930px){.gear .g-row{gap:7px;grid-template-columns:30px 61px minmax(0,1fr)}.gear .g-model{font-size:14px}.gear .g-kind{font-size:16px}}
+@media(max-width:760px){
+ .gear{grid-template-columns:1fr;gap:28px}
+ .gear .g-index{margin-top:7px}.gear .g-row{min-height:48px;padding:9px 1px}
+ .gear .g-pin span,.gear .g-num{width:25px;height:25px;font-size:12px}
+ .gear figcaption{margin-bottom:9px;gap:10px}
+ .gear figcaption small{font-size:11px}
+ .gear .g-tip{font-size:13px;padding:6px 10px}
+ .gear-box{width:100%}.gear-box strong{font-size:18px}.gear-box .g-bar{gap:8px}
+}
+@media(max-width:370px){.gear .g-model{font-size:13px}.gear .g-row{grid-template-columns:27px 50px minmax(0,1fr);gap:5px}.gear .g-kind{font-size:14px}.gear-box .g-swap{font-size:13px;padding:0 9px}}
+@media(prefers-reduced-motion:no-preference){.gear .g-pin span,.gear .g-num{transition:background .18s,box-shadow .18s}.gear .g-tip{animation:g-arrive .16s ease-out}@keyframes g-arrive{from{opacity:0;translate:0 3px}}}
+
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -4226,6 +4277,100 @@ function mountSeals(doc,url){
 
 
 mountSeals(document,'assets/life/seals-73c26f0.webp');
+})();
+</script>
+<script>
+(()=>{
+
+function mountGear(doc,url){
+ const grid=doc.querySelector('#s6 .spec-grid');
+ if(!grid||doc.querySelector('.gear'))return;
+ const title=grid.previousElementSibling,win=doc.defaultView;
+ const items=[...grid.querySelectorAll('.spec-card')].map(n=>[n.querySelector('.sp-cat').textContent.trim(),n.querySelector('.sp-name').textContent.trim()]);
+ if(items.length!==8)return;
+ const groups=[
+  ['桌面创作','On my desk','夜色里的创作桌上放着电脑、平板、云台相机与麦克风。',[[1,25,62],[2,78,38],[6,71,71],[7,88,83]]],
+  ['随身出行','On the go','日光下的背包旁摆着手机、耳机、手环与充电宝。',[[0,23,59],[3,49,34],[4,52,72],[5,77,57]]]
+ ];
+ const view=doc.createElement('div'),dlg=doc.createElement('dialog');
+ if(!dlg.showModal)return;
+ view.className='gear';view.setAttribute('aria-label','桌面与随身设备');view.setAttribute('role','group');
+ const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const zoom=svg('M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5'),cross=svg('M5 5l14 14M5 19 19 5');
+ const art=k=>'<span class="g-art g-img'+k+'" role="img" aria-label="'+groups[k][2]+'"></span>';
+ dlg.className='gear-box';dlg.setAttribute('aria-label','设备插画');
+ dlg.innerHTML='<div class="g-bar"><strong></strong><button type="button" class="g-swap"></button><button type="button" aria-label="关闭插画" autofocus>'+cross+'</button></div><div class="g-full"></div>';
+ const [swap,exit]=dlg.querySelectorAll('button'),full=dlg.querySelector('.g-full');
+ let active=0;
+ function show(k){active=k;dlg.querySelector('strong').textContent=groups[k][0];swap.textContent=groups[1-k][0]+' ⇄';full.innerHTML=art(k)}
+ exit.onclick=()=>dlg.close();swap.onclick=()=>show(1-active);
+ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+ dlg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(1-active)}};
+ let pressed=null;
+ full.addEventListener('touchstart',e=>{pressed=e.touches.length===1?e.touches[0]:null},{passive:true});
+ full.addEventListener('touchcancel',()=>pressed=null);
+ full.addEventListener('touchend',e=>{if(!pressed)return;const t=e.changedTouches[0],dx=t.clientX-pressed.clientX,dy=t.clientY-pressed.clientY;pressed=null;if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.35)show(1-active)},{passive:true});
+ const pairs=[];
+ let selected=-1;
+ function select(n){
+  selected=n;
+  pairs.forEach(([pin,row,tip],i)=>{
+   const on=n===i;
+   for(const b of [pin,row])b.setAttribute('aria-pressed',String(on));
+   tip.hidden=!on
+  })
+ }
+ groups.forEach(([name,en,desc,objs],k)=>{
+  const fig=doc.createElement('figure');fig.className='g-group g-'+k;
+  fig.innerHTML='<figcaption><strong>'+name+'</strong><small>'+en+'</small><button class="g-open" type="button" aria-label="放大'+name+'插画">'+zoom+'</button></figcaption><div class="g-scene">'+art(k)+'</div><div class="g-index"></div>';
+  const scene=fig.querySelector('.g-scene'),list=fig.querySelector('.g-index');
+  fig.querySelector('.g-open').onclick=()=>{select(-1);show(k);dlg.showModal()};
+  objs.forEach(([id,x,y],i)=>{
+   const n=k*4+i,num='0'+(n+1),[category,model]=items[id];
+   const pin=doc.createElement('button'),row=doc.createElement('button'),tip=doc.createElement('span');
+   pin.className='g-pin';row.className='g-row';tip.className='g-tip';tip.hidden=true;
+   for(const e of [pin,tip]){e.style.setProperty('--x',x+'%');e.style.setProperty('--y',y+'%')}
+   pin.innerHTML='<span>'+num+'</span>';
+   row.innerHTML='<span class="g-num">'+num+'</span><span class="g-kind"></span><span class="g-model"></span>';
+   row.querySelector('.g-kind').textContent=category;row.querySelector('.g-model').textContent=model;
+   tip.textContent=model;tip.setAttribute('aria-hidden','true');
+   pin.setAttribute('aria-label','查看'+category+'型号，'+model);
+   row.setAttribute('aria-label','定位'+category+'，'+model);
+   for(const b of [pin,row]){
+    b.type='button';b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{
+     select(selected===n?-1:n);
+     if(b===row&&selected===n){
+      const top=doc.querySelector('.nav').getBoundingClientRect().bottom+14;
+      if(tip.getBoundingClientRect().top<top)win.scrollBy({top:tip.getBoundingClientRect().top-top,behavior:'instant'})
+     }
+    };
+    b.onkeydown=e=>{if(e.key==='Escape')select(-1)}
+   }
+   pairs.push([pin,row,tip]);scene.append(pin,tip);list.append(row)
+  });
+  scene.onclick=e=>{if(!e.target.closest('button'))select(-1)};
+  view.append(fig)
+ });
+ const choose=on=>{grid.hidden=on;view.hidden=!on;select(-1);if(dlg.open)dlg.close()};
+ title.id='s6-gear';title.tabIndex=-1;
+ grid.after(view);doc.body.append(dlg);choose(true);
+ const preload=()=>{
+  const image=doc.createElement('img');image.onerror=()=>choose(false);image.src=url;
+  [view,dlg].forEach(el=>el.style.setProperty('--gear-art','url("'+url+'")'))
+ };
+ if(!win.IntersectionObserver||win.location.hash==='#s6-gear'||win.location.hash==='#s6')preload();
+ else{
+  const observer=new win.IntersectionObserver(entries=>{
+   if(entries.some(item=>item.isIntersecting)){observer.disconnect();preload()}
+  },{rootMargin:'1000px 0px'});
+  observer.observe(view)
+ }
+ return {view,choose,title}
+}
+
+
+mountGear(document,'assets/life/gear-4054ce2.webp');
 })();
 </script>
 </body>
