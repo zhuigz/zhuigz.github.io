@@ -2767,17 +2767,17 @@ document.addEventListener("DOMContentLoaded",()=>mountCoda(document,(canvas,i)=>
     <h3 id="s2-mentors" tabindex="-1" class="subsection-label">人生人物 <small>PEOPLE · 10</small></h3>
     <p class="mentor-note">排名不分先后</p>
     <div class="mentor-grid">
-      <div class="mentor-card">
+      <div class="mentor-card" data-seal="2">
+        <div class="mentor-name">老王</div>
+        <div class="mentor-detail">浪前</div>
+      </div>
+      <div class="mentor-card" data-seal="0">
         <div class="mentor-name">习总书记</div>
         <div class="mentor-detail">《习近平的七年知青岁月》</div>
       </div>
-      <div class="mentor-card">
+      <div class="mentor-card" data-seal="1">
         <div class="mentor-name">树林</div>
         <div class="mentor-detail">树成林</div>
-      </div>
-      <div class="mentor-card">
-        <div class="mentor-name">老王</div>
-        <div class="mentor-detail">浪前</div>
       </div>
       <div class="mentor-card">
         <div class="mentor-name">李笑来</div>
@@ -4378,7 +4378,11 @@ function mountSeals(doc,url){
  }).filter(Boolean));
  const svg=p=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+p+'"/></svg>';
  const prev=svg('M15 5l-7 7 7 7'),next=svg('M9 5l7 7-7 7'),close=svg('M5 5l14 14M5 19 19 5'),go=svg('M5 12h14m-6-6 6 6-6 6');
- const pic=i=>'<span class="sl-pic" aria-hidden="true"><span style="--x:'+(i%5*25)+'%;--y:'+(i<5?'0':'100')+'%"></span></span>';
+ const sealIndex=[...old.querySelectorAll('.mentor-card')].map((card,i)=>Number(card.dataset.seal ?? i));
+ const pic=position=>{
+  const i=sealIndex[position];
+  return '<span class="sl-pic" aria-hidden="true"><span style="--x:'+(i%5*25)+'%;--y:'+(i<5?'0':'100')+'%"></span></span>';
+ };
  const view=doc.createElement('div');view.className='seal-set';view.setAttribute('role','group');view.setAttribute('aria-label','人生人物藏书章');
  const hint=doc.createElement('span');hint.className='sl-tip';hint.textContent='点开藏书章，翻看人物与作品';
  const buttons=data.map(([name,desc],i)=>{
